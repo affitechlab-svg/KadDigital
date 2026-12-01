@@ -265,3 +265,17 @@
 - **Diuji:** Playwright: ralat 6 medan, link wa.me/601136898377 terbuka, tiada ralat JS.
 - **Belum siap / TODO:** gambar AI sebenar, testimoni sebenar, hosting sebenar (belum dipilih).
 - **Beza dari dokumen:** tiada
+
+## [2026-12-01 05:00] — Guest's POV: templat Blogger XML
+- **Fasa:** luar fasa
+- **Buat apa:** Skrip `jana-xml.py` menukar `index.html` kepada tema Blogger v2: CSS dalam
+  `<b:skin>` CDATA, JS dalam CDATA, tag kosong ditutup, atribut boolean penuh, `&` dieskap,
+  `b:section main` + `Blog1` tersembunyi, `b:css='false'`. Slot gambar dikawal objek `GAMBAR` (URL).
+- **Fail disentuh:** `landing/guests-pov/blogger/jana-xml.py`, `landing/guests-pov/blogger/guests-pov-blogger.xml`,
+  `landing/guests-pov/blogger/README.md`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** `xmllint --noout` lulus. Salinan tanpa tag `b:` dirender Playwright: tiada scroll mendatar
+  360/390/1280px, borang (6 ralat, ringkasan RM199, link wa.me/601136898377), tiada ralat JS.
+- **Belum siap / TODO:** uji upload sebenar di Blogger (perlu akaun pemilik).
+- **Beza dari dokumen:** tiada

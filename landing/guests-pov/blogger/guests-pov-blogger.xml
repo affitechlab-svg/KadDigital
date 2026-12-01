@@ -1,0 +1,1001 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:version='2' expr:dir='data:blog.languageDirection' lang='ms' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<!-- Templat Blogger Guest's POV — DIJANA AUTOMATIK oleh jana-xml.py daripada ../index.html. Jangan edit terus. -->
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title>Guest's POV — Gambar &amp; Ucapan Tetamu Majlis Anda</title>
+<meta name="description" content="Satu kod QR di majlis anda. Tetamu scan, hantar gambar berserta caption &amp; ucapan, semuanya terkumpul dalam galeri peribadi anda."/>
+<meta name="theme-color" content="#ff6f61"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23ff6f61'/%3E%3Crect x='10' y='16' width='28' height='20' rx='6' fill='white'/%3E%3Crect x='18' y='12' width='12' height='6' rx='3' fill='white'/%3E%3Cpath d='M24 32c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z' fill='%23ff6f61'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin='anonymous'/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<b:skin><![CDATA[
+:root{
+  --bg:#fff8f2;
+  --bg-alt:#fff0e6;
+  --surface:#ffffff;
+  --ink:#2d1b3d;
+  --ink-soft:#6b5a73;
+  --line:#f1e2d8;
+  --coral:#ff6f61;
+  --coral-deep:#e5513f;
+  --peach:#ffd9c7;
+  --butter:#ffe7a1;
+  --mint:#c9eedc;
+  --lilac:#e7ddff;
+  --sky:#d4ebff;
+  --plum:#3d2352;
+  --plum-2:#4e2f68;
+  --wa:#1fa855;
+  --radius:22px;
+  --shadow:0 20px 40px -22px rgba(61,35,82,.45);
+  --font-head:"Fredoka","Nunito",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,sans-serif;
+  --font-hand:"Caveat",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-head);line-height:1.12;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,8vw,4.1rem);font-weight:700}
+h2{font-size:clamp(1.9rem,5.4vw,2.8rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;scroll-margin-top:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:.9rem;font-weight:600;color:var(--coral-deep);background:#ffe5dd;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.lead{font-size:1.1rem;color:var(--ink-soft);max-width:58ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.hand{font-family:var(--font-hand);font-weight:700}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+
+/* Ruang gambar: <img> AI menutup ilustrasi SVG jika fail wujud */
+.ph{position:relative;overflow:hidden;background:var(--peach)}
+.ph>svg{width:100%;height:100%}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Butang */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-family:var(--font-head);font-weight:600;font-size:1.02rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 22px -10px rgba(31,168,85,.9)}
+.btn-wa:hover{background:#1a944a}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 22px -10px rgba(229,81,63,.9)}
+.btn-coral:hover{background:var(--coral-deep)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;transform:rotate(-6deg);transition:transform .25s}
+.logo:hover svg{transform:rotate(4deg) scale(1.05)}
+.logo-text{font-family:var(--font-head);font-weight:700;font-size:1.45rem;letter-spacing:-.02em;line-height:1}
+.logo-text b{color:var(--coral);font-weight:700}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,248,242,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav-links{display:none;gap:30px;font-weight:700;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--coral-deep)}
+.nav .btn{padding:10px 18px;font-size:.92rem}
+@media (min-width:900px){.nav-links{display:flex}}
+
+/* Hero */
+.hero{position:relative;padding:44px 0 80px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+.blob.b1{width:420px;height:420px;background:var(--peach);top:-140px;right:-120px}
+.blob.b2{width:260px;height:260px;background:var(--mint);bottom:-80px;left:-90px}
+.blob.b3{width:160px;height:160px;background:var(--butter);top:40%;right:42%}
+.hero .wrap{display:grid;gap:52px;align-items:center}
+.hl{position:relative;color:var(--coral);white-space:nowrap}
+.hl svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.hero-trust li{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700}
+@media (min-width:980px){.hero .wrap{grid-template-columns:1.02fr 1fr}.hero{padding:76px 0 104px}}
+
+/* Kolaj hero */
+.stage{position:relative;min-height:500px;max-width:470px;margin:0 auto;width:100%}
+.tape{position:absolute;top:-11px;left:50%;width:70px;height:22px;background:rgba(255,231,161,.85);transform:translateX(-50%) rotate(-4deg);border-radius:3px}
+.qr-card{position:absolute;left:0;top:30px;width:164px;background:var(--surface);border-radius:18px;padding:16px 14px 14px;box-shadow:var(--shadow);transform:rotate(-7deg);text-align:center;z-index:1}
+.qr-card small{display:block;font-family:var(--font-head);font-size:.68rem;font-weight:600;color:var(--coral-deep)}
+.qr-card strong{display:block;font-family:var(--font-hand);font-size:1.35rem;line-height:1.1;margin:2px 0 8px}
+.qr-card .qr{background:#fff;border-radius:10px;padding:6px;border:2px dashed var(--peach)}
+.qr-card p{font-size:.68rem;color:var(--ink-soft);margin:8px 0 0;line-height:1.35;font-weight:700}
+.phone{position:absolute;right:0;top:0;width:236px;background:var(--plum);border-radius:38px;padding:10px;box-shadow:0 34px 60px -26px rgba(61,35,82,.75);z-index:2}
+.screen{background:#fff;border-radius:29px;overflow:hidden;padding:14px 14px 16px}
+.notch{width:70px;height:6px;border-radius:6px;background:#efe6ef;margin:0 auto 12px}
+.screen-title{font-family:var(--font-hand);font-size:1.4rem;text-align:center;line-height:1}
+.screen-sub{font-size:.64rem;text-align:center;color:var(--ink-soft);margin:2px 0 10px;font-weight:700}
+.screen .ph{border-radius:14px;height:120px}
+.field{margin-top:9px}
+.field label{display:block;font-size:.6rem;font-weight:800;color:var(--ink-soft);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.field div{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font-size:.72rem;background:var(--bg);font-weight:600}
+.field .caption{min-height:42px;line-height:1.35}
+.cursor{display:inline-block;width:1.5px;height:.85em;background:var(--coral);vertical-align:-1px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.send{margin-top:10px;background:var(--coral);color:#fff;text-align:center;border-radius:999px;padding:8px;font-size:.76rem;font-family:var(--font-head);font-weight:600}
+.polaroid{background:var(--surface);padding:10px 10px 12px;border-radius:6px;box-shadow:var(--shadow);position:relative}
+.polaroid .ph{aspect-ratio:4/3;border-radius:3px}
+.polaroid q{display:block;font-family:var(--font-hand);font-size:1.25rem;line-height:1.1;margin:8px 2px 2px;quotes:none}
+.polaroid span{display:block;font-size:.72rem;color:var(--ink-soft);font-weight:700;padding:0 2px}
+.stage .polaroid{position:absolute;left:10px;bottom:0;width:214px;z-index:3;transform:rotate(4deg)}
+.badge-new{position:absolute;top:-12px;right:-10px;background:var(--wa);color:#fff;font-size:.68rem;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;transform:rotate(6deg);z-index:2}
+.float-heart{position:absolute;z-index:4;font-size:1.6rem;animation:floaty 3.5s ease-in-out infinite}
+.float-heart.h1{right:-4px;top:58%;animation-delay:.4s}
+.float-heart.h2{left:46%;top:-14px}
+@keyframes floaty{50%{transform:translateY(-10px) rotate(8deg)}}
+@media (max-width:560px){
+  .stage{min-height:640px}
+  .stage .polaroid{bottom:0;left:4px}
+}
+@media (max-width:400px){
+  .qr-card{width:142px}
+  .phone{width:212px}
+  .stage .polaroid{width:192px}
+}
+
+/* Masalah */
+.problem{background:var(--plum);color:#f6eefa;position:relative;overflow:hidden}
+.problem h2{color:#fff}
+.problem .lead{color:#d9c9e3}
+.problem .eyebrow{background:rgba(255,255,255,.12);color:var(--butter)}
+.compare{display:grid;gap:18px;margin-top:40px}
+.compare-box{border-radius:var(--radius);padding:26px}
+.compare-box.bad{background:var(--plum-2)}
+.compare-box.good{background:var(--surface);color:var(--ink)}
+.compare-box h3{margin-bottom:16px}
+.compare-box.bad h3{color:#fff}
+.compare-box ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:.98rem;font-weight:600}
+.compare-box.bad ul{color:#e3d5ec}
+.compare-box li{display:flex;gap:12px}
+.compare-box li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.bad li b{background:#6b3f5d;color:#ffb3a8}
+.good li b{background:var(--coral);color:#fff}
+@media (min-width:820px){.compare{grid-template-columns:1fr 1fr}}
+
+/* Langkah */
+.steps{display:grid;gap:20px;margin-top:44px}
+.step{border-radius:var(--radius);padding:28px;position:relative}
+.step:nth-child(1){background:var(--peach)}
+.step:nth-child(2){background:var(--butter)}
+.step:nth-child(3){background:var(--mint)}
+.step-num{width:52px;height:52px;border-radius:16px;background:var(--surface);color:var(--coral-deep);font-family:var(--font-head);font-weight:700;font-size:1.5rem;display:grid;place-items:center;margin-bottom:18px;transform:rotate(-6deg);box-shadow:0 8px 16px -10px rgba(61,35,82,.5)}
+.step p{color:var(--ink);opacity:.82;margin:0;font-size:.98rem}
+@media (min-width:880px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* Sorotan caption */
+.spotlight{background:var(--bg-alt)}
+.spotlight .wrap{display:grid;gap:48px;align-items:center}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wall .polaroid:nth-child(1){transform:rotate(-3deg)}
+.wall .polaroid:nth-child(2){transform:rotate(3deg) translateY(22px)}
+.wall .polaroid:nth-child(3){transform:rotate(2deg)}
+.wall .polaroid:nth-child(4){transform:rotate(-2deg) translateY(22px)}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;font-weight:600}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:24px;height:24px;margin-top:1px;border-radius:8px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+@media (min-width:920px){.spotlight .wrap{grid-template-columns:1fr 1fr}}
+
+/* Ciri */
+.features{display:grid;gap:16px;margin-top:44px}
+.feature{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.feature .ico svg{width:24px;height:24px;stroke:var(--ink)}
+.feature:nth-child(4n+1) .ico{background:var(--peach)}
+.feature:nth-child(4n+2) .ico{background:var(--mint)}
+.feature:nth-child(4n+3) .ico{background:var(--lilac)}
+.feature:nth-child(4n+4) .ico{background:var(--butter)}
+.feature h3{font-size:1.12rem;margin-bottom:6px}
+.feature p{margin:0;font-size:.95rem;color:var(--ink-soft)}
+.feature.star{background:var(--coral);border-color:var(--coral);color:#fff}
+.feature.star p{color:#fff3ef}
+.feature.star .ico{background:rgba(255,255,255,.22)}
+.feature.star .ico svg{stroke:#fff}
+@media (min-width:640px){.features{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.features{grid-template-columns:repeat(4,1fr)}}
+
+/* Majlis */
+.occasions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.occasions span{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;transition:transform .15s}
+.occasions span:nth-child(odd){transform:rotate(-2deg)}
+.occasions span:nth-child(even){transform:rotate(2deg)}
+.occasions span:hover{transform:rotate(0) scale(1.05)}
+
+/* Harga */
+.pricing{background:var(--bg-alt)}
+.plans{display:grid;gap:22px;margin-top:48px;align-items:stretch}
+.plan{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:30px 24px;display:flex;flex-direction:column;position:relative}
+.plan.pop{background:var(--plum);color:#fff;border-color:var(--plum);box-shadow:0 30px 50px -28px rgba(61,35,82,.8)}
+.pop-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--butter);color:var(--ink);font-family:var(--font-head);font-size:.82rem;font-weight:600;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:1.45rem;margin-bottom:2px}
+.plan .for{font-size:.92rem;color:var(--ink-soft);margin-bottom:18px;font-weight:600}
+.plan.pop .for{color:#d9c9e3}
+.price{font-family:var(--font-head);font-size:2.9rem;font-weight:700;line-height:1}
+.price small{font-family:var(--font-body);font-size:.9rem;font-weight:700;color:var(--ink-soft)}
+.plan.pop .price small{color:#d9c9e3}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:.95rem;flex:1;font-weight:600}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--coral);font-weight:800;flex:none}
+.plan li.no{color:#b3a6b8}
+.plan li.no::before{content:"—";color:#cdbfd1}
+.plan.pop li.no{color:#9c84ad}
+.plan .btn{width:100%}
+.price-note{text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:26px;font-weight:600}
+@media (min-width:920px){.plans{grid-template-columns:repeat(3,1fr)}}
+
+/* Borang tempahan */
+.booking .wrap{display:grid;gap:36px;align-items:start}
+.booking-info .checks{margin-top:24px}
+.booking-doodle{margin-top:28px;max-width:300px}
+.booking-doodle .polaroid{transform:rotate(-4deg)}
+.form{background:var(--surface);border-radius:28px;padding:26px 20px;box-shadow:var(--shadow);border:1.5px solid var(--line)}
+.form fieldset{border:0;padding:0;margin:0 0 24px}
+.form legend{font-family:var(--font-head);font-size:1.2rem;font-weight:600;margin-bottom:12px;padding:0;display:flex;align-items:center;gap:10px}
+.form legend i{font-style:normal;width:28px;height:28px;border-radius:9px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.grid2{display:grid;gap:14px}
+@media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:.88rem;font-weight:800}
+.fld label i{color:var(--coral-deep);font-style:normal}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px #ffe5dd}
+.fld .err{display:none;font-size:.82rem;color:#c2412f;font-weight:700}
+.fld.invalid input,.fld.invalid select{border-color:#e5513f}
+.fld.invalid .err{display:block}
+.pkg-pick{display:grid;gap:10px}
+@media (min-width:600px){.pkg-pick{grid-template-columns:repeat(3,1fr)}}
+.pkg-pick label{position:relative;display:block;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s,transform .15s}
+.pkg-pick label:hover{transform:translateY(-2px)}
+.pkg-pick input{position:absolute;opacity:0;pointer-events:none}
+.pkg-pick b{display:block;font-family:var(--font-head);font-weight:600}
+.pkg-pick span{display:block;font-family:var(--font-head);font-size:1.6rem;font-weight:700;line-height:1.2}
+.pkg-pick small{display:block;font-size:.8rem;color:var(--ink-soft);font-weight:600}
+.pkg-pick label:has(input:checked){border-color:var(--coral);background:#ffeee8}
+.pkg-pick label:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.form .btn{width:100%;margin-top:6px}
+.form-sent{background:var(--mint);border-radius:14px;padding:12px 14px;font-weight:700;font-size:.92rem;margin:12px 0 0}
+.form-sent a{color:var(--plum)}
+.form-note{font-size:.84rem;color:var(--ink-soft);text-align:center;margin:12px 0 0;font-weight:600}
+.summary{background:var(--butter);border-radius:16px;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.summary strong{font-family:var(--font-head);font-size:1.5rem}
+@media (min-width:980px){.booking .wrap{grid-template-columns:.8fr 1.2fr}.form{padding:34px}}
+
+/* Testimoni */
+.quotes{display:grid;gap:18px;margin-top:44px}
+.quote{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px;margin:0;display:flex;flex-direction:column}
+.quote p{font-size:1.04rem;font-weight:600;line-height:1.55;flex:1}
+.quote footer{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--ink-soft);font-weight:600}
+.quote footer b{color:var(--ink);display:block;font-family:var(--font-head);font-weight:600;font-size:1rem}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;flex:none}
+.stars{color:#ffb020;letter-spacing:2px;margin-bottom:10px;font-size:1.1rem}
+@media (min-width:880px){.quotes{grid-template-columns:repeat(3,1fr)}}
+
+/* FAQ */
+.faq{max-width:780px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:0 22px;transition:background .2s}
+.faq details[open]{background:#fffaf6;border-color:var(--peach)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-family:var(--font-head);font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:10px;background:var(--peach);color:var(--coral-deep);display:grid;place-items:center;font-size:1.3rem;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink-soft);margin:0 0 18px;font-weight:600}
+
+/* CTA akhir */
+.final{position:relative;overflow:hidden;background:linear-gradient(135deg,#ff6f61,#ff9a76);color:#fff;text-align:center;border-radius:32px;padding:60px 24px;margin:0 20px}
+.final::before,.final::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.final::before{width:240px;height:240px;top:-90px;left:-60px}
+.final::after{width:180px;height:180px;bottom:-70px;right:-40px}
+.final>*{position:relative}
+.final h2{color:#fff}
+.final p{color:#fff1ec;max-width:52ch;margin:0 auto 28px;font-weight:600}
+.final .eyebrow{background:rgba(255,255,255,.2);color:#fff}
+.final .btn{background:#fff;color:var(--coral-deep);box-shadow:0 12px 24px -12px rgba(0,0,0,.35)}
+@media (min-width:1180px){.final{max-width:1100px;margin:0 auto}}
+
+footer.site{padding:52px 0 100px;text-align:center;font-size:.9rem;color:var(--ink-soft);font-weight:600}
+footer.site .logo{margin-bottom:12px}
+
+/* WhatsApp terapung */
+.wa-float{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);z-index:60;transition:transform .15s}
+.wa-float:hover{transform:scale(1.08) rotate(-6deg)}
+.wa-float svg{width:30px;height:30px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Sembunyikan elemen lalai Blogger */
+#navbar,#navbar-iframe,.navbar,#Navbar1,.blogger-hidden{display:none!important}
+body{margin:0!important}
+]]></b:skin>
+</head>
+<body>
+<!-- ============ Simbol SVG: ikon, logo &amp; ilustrasi ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient>
+  </defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.5-.6-.6-1.1-1.3-1.2-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+
+  <!-- Logo: kamera dengan kanta berbentuk hati -->
+  <symbol id="logo-mark" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="14" fill="url(#g-logo)"/>
+    <rect x="9" y="16" width="30" height="21" rx="7" fill="#fff"/>
+    <rect x="17" y="11.5" width="14" height="7" rx="3.5" fill="#fff"/>
+    <path d="M24 33c-6.2-4.1-8.4-7.2-8.4-9.8a3.8 3.8 0 0 1 8.4-1.6 3.8 3.8 0 0 1 8.4 1.6c0 2.6-2.2 5.7-8.4 9.8z" fill="#ff6f61"/>
+    <circle cx="34" cy="20.5" r="1.7" fill="#ffd166"/>
+    <path d="M41 4l1.2 2.8L45 8l-2.8 1.2L41 12l-1.2-2.8L37 8l2.8-1.2z" fill="#ffe7a1"/>
+  </symbol>
+
+  <!-- Ilustrasi: pengantin di pelamin -->
+  <symbol id="il-pelamin" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#ffe3d6"/>
+    <path d="M70 300V150a130 130 0 0 1 260 0v150z" fill="#fff6f0"/>
+    <g>
+      <circle cx="78" cy="160" r="16" fill="#ff8fa3"/><circle cx="92" cy="118" r="13" fill="#ffd166"/><circle cx="116" cy="82" r="15" fill="#ff6f61"/>
+      <circle cx="150" cy="56" r="12" fill="#b8e0c8"/><circle cx="182" cy="40" r="15" fill="#ff8fa3"/><circle cx="218" cy="40" r="15" fill="#ffd166"/>
+      <circle cx="250" cy="56" r="12" fill="#b8e0c8"/><circle cx="284" cy="82" r="15" fill="#ff6f61"/><circle cx="308" cy="118" r="13" fill="#ffd166"/><circle cx="322" cy="160" r="16" fill="#ff8fa3"/>
+      <circle cx="104" cy="100" r="7" fill="#8fd1a8"/><circle cx="166" cy="46" r="7" fill="#8fd1a8"/><circle cx="234" cy="46" r="7" fill="#8fd1a8"/><circle cx="296" cy="100" r="7" fill="#8fd1a8"/>
+    </g>
+    <rect x="60" y="262" width="280" height="38" rx="8" fill="#f4b9a3"/>
+    <!-- pengantin lelaki -->
+    <path d="M138 270v-72c0-16 12-26 28-26s28 10 28 26v72z" fill="#3d2352"/>
+    <rect x="138" y="226" width="56" height="18" fill="#ffc857"/>
+    <circle cx="166" cy="150" r="22" fill="#e9b48f"/>
+    <rect x="146" y="122" width="40" height="15" rx="3" fill="#2d1b3d"/>
+    <circle cx="159" cy="152" r="2.4" fill="#2d1b3d"/><circle cx="173" cy="152" r="2.4" fill="#2d1b3d"/>
+    <path d="M159 160q7 6 14 0" stroke="#2d1b3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- pengantin perempuan -->
+    <path d="M206 270l8-80c2-14 14-22 28-22s26 8 28 22l8 80z" fill="#fff"/>
+    <path d="M206 270l8-80c2-14 14-22 28-22s26 8 28 22l8 80z" fill="none" stroke="#f1d3c6" stroke-width="2"/>
+    <path d="M214 160a28 28 0 0 1 56 0v34h-56z" fill="#fde9f0"/>
+    <circle cx="242" cy="155" r="17" fill="#e9b48f"/>
+    <circle cx="236" cy="156" r="2.4" fill="#2d1b3d"/><circle cx="249" cy="156" r="2.4" fill="#2d1b3d"/>
+    <path d="M236 163q6 5 12 0" stroke="#2d1b3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="231" cy="162" r="3.5" fill="#ff9fb0" opacity=".7"/><circle cx="254" cy="162" r="3.5" fill="#ff9fb0" opacity=".7"/>
+    <circle cx="232" cy="216" r="9" fill="#ff6f61"/><circle cx="246" cy="212" r="9" fill="#ff8fa3"/><circle cx="240" cy="224" r="8" fill="#ffd166"/>
+    <path d="M330 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd166"/>
+    <path d="M60 230c-6-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-3 6-9 10z" fill="#ff6f61"/>
+    <path d="M350 210c-5-3-7-6-7-8a3.4 3.4 0 0 1 7-1 3.4 3.4 0 0 1 7 1c0 2-2 5-7 8z" fill="#ff8fa3"/>
+  </symbol>
+
+  <!-- Ilustrasi: rakan-rakan bergambar selfie -->
+  <symbol id="il-selfie" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#cdeedd"/>
+    <circle cx="330" cy="60" r="46" fill="#fff3c4"/>
+    <path d="M40 300c0-50 26-80 66-80s66 30 66 80z" fill="#b9a2f0"/>
+    <path d="M60 160a46 46 0 0 1 92 0v56H60z" fill="#7b5cc4"/>
+    <circle cx="106" cy="166" r="30" fill="#c98f6b"/>
+    <circle cx="96" cy="166" r="3" fill="#2d1b3d"/><circle cx="116" cy="166" r="3" fill="#2d1b3d"/>
+    <path d="M94 178q12 10 24 0" stroke="#2d1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M140 300c0-58 28-92 70-92s70 34 70 92z" fill="#ff6f61"/>
+    <circle cx="210" cy="150" r="34" fill="#e9b48f"/>
+    <path d="M176 146c0-24 14-36 34-36s34 12 34 36c-8-10-20-14-34-14s-26 4-34 14z" fill="#2d1b3d"/>
+    <path d="M198 150l6 0M216 150l6 0" stroke="#2d1b3d" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M196 164q14 14 28 0z" fill="#2d1b3d"/>
+    <path d="M250 300c0-50 26-80 66-80s66 30 66 80z" fill="#ffc857"/>
+    <path d="M270 168a46 46 0 0 1 92 0v52h-92z" fill="#ff8fa3"/>
+    <circle cx="316" cy="172" r="30" fill="#e3a47e"/>
+    <circle cx="306" cy="172" r="3" fill="#2d1b3d"/><circle cx="326" cy="172" r="3" fill="#2d1b3d"/>
+    <path d="M305 184q11 8 22 0" stroke="#2d1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M150 240l-30-130" stroke="#ff6f61" stroke-width="16" stroke-linecap="round"/>
+    <rect x="98" y="70" width="40" height="64" rx="8" fill="#3d2352" transform="rotate(-12 118 102)"/>
+    <rect x="104" y="78" width="28" height="44" rx="4" fill="#9fd8ff" transform="rotate(-12 118 100)"/>
+    <path d="M40 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+    <path d="M250 40l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#ff6f61"/>
+  </symbol>
+
+  <!-- Ilustrasi: meja kek &amp; pencuci mulut -->
+  <symbol id="il-kek" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#fff0c2"/>
+    <path d="M0 30q50 34 100 0t100 0 100 0 100 0" stroke="#e8b04b" stroke-width="2" fill="none"/>
+    <path d="M30 40l12 24 12-26zM90 34l12 24 12-24zM150 38l12 24 12-26zM210 34l12 24 12-24zM270 38l12 24 12-26zM330 34l12 24 12-24z" fill="#ff6f61"/>
+    <path d="M60 37l12 24 12-25zM120 36l12 24 12-25zM180 36l12 24 12-25zM240 36l12 24 12-25zM300 36l12 24 12-25zM360 36l12 24 12-25z" fill="#8fd1a8"/>
+    <rect x="30" y="250" width="340" height="50" fill="#ffd9c7"/>
+    <rect x="30" y="244" width="340" height="12" rx="6" fill="#ffc2ad"/>
+    <rect x="150" y="226" width="100" height="18" rx="4" fill="#e7ddff"/>
+    <rect x="140" y="180" width="120" height="48" rx="8" fill="#fff"/>
+    <path d="M140 188h120v8c-10 10-20 0-30 8s-20-4-30 4-20-6-30 2-20-4-30 0z" fill="#ff8fa3"/>
+    <rect x="158" y="138" width="84" height="44" rx="8" fill="#fff"/>
+    <path d="M158 146h84v6c-8 8-14 0-21 6s-14-2-21 4-14-4-21 2-14-2-21-1z" fill="#ffd166"/>
+    <rect x="176" y="104" width="48" height="36" rx="8" fill="#fff"/>
+    <path d="M200 98c-8-5-11-9-11-12a5 5 0 0 1 11-2 5 5 0 0 1 11 2c0 3-3 7-11 12z" fill="#ff6f61"/>
+    <rect x="60" y="210" width="40" height="34" rx="5" fill="#b8e0c8"/>
+    <circle cx="80" cy="206" r="18" fill="#fff"/><circle cx="80" cy="190" r="5" fill="#ff6f61"/>
+    <rect x="300" y="210" width="40" height="34" rx="5" fill="#e7ddff"/>
+    <circle cx="320" cy="206" r="18" fill="#ffe3ec"/><circle cx="320" cy="190" r="5" fill="#ffd166"/>
+    <path d="M110 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ff6f61"/>
+    <path d="M290 110l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#8fd1a8"/>
+  </symbol>
+
+  <!-- Ilustrasi: keluarga dengan belon -->
+  <symbol id="il-keluarga" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#e7ddff"/>
+    <path d="M300 160C300 120 330 96 330 70" stroke="#6b5a73" stroke-width="1.6" fill="none"/>
+    <path d="M300 160C300 120 286 100 280 84" stroke="#6b5a73" stroke-width="1.6" fill="none"/>
+    <path d="M300 160C300 120 360 104 362 92" stroke="#6b5a73" stroke-width="1.6" fill="none"/>
+    <ellipse cx="330" cy="50" rx="22" ry="26" fill="#ff6f61"/><ellipse cx="278" cy="64" rx="20" ry="24" fill="#ffd166"/><ellipse cx="364" cy="72" rx="20" ry="24" fill="#8fd1a8"/>
+    <path d="M50 300c0-56 28-86 68-86s68 30 68 86z" fill="#3d7f6b"/>
+    <circle cx="118" cy="160" r="32" fill="#c98f6b"/>
+    <path d="M86 156c0-22 14-34 32-34s32 12 32 34c-6-8-18-12-32-12s-26 4-32 12z" fill="#2d1b3d"/>
+    <circle cx="108" cy="162" r="3" fill="#2d1b3d"/><circle cx="128" cy="162" r="3" fill="#2d1b3d"/>
+    <path d="M107 174q11 9 22 0" stroke="#2d1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M176 300c0-56 28-86 68-86s68 30 68 86z" fill="#ff8fa3"/>
+    <path d="M206 168a38 38 0 0 1 76 0v58h-76z" fill="#ffc857"/>
+    <circle cx="244" cy="168" r="27" fill="#e9b48f"/>
+    <circle cx="235" cy="169" r="3" fill="#2d1b3d"/><circle cx="253" cy="169" r="3" fill="#2d1b3d"/>
+    <path d="M234 180q10 8 20 0" stroke="#2d1b3d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M150 300c0-34 16-52 38-52s38 18 38 52z" fill="#9fd8ff"/>
+    <circle cx="188" cy="226" r="22" fill="#e3a47e"/>
+    <path d="M166 222c0-14 10-22 22-22s22 8 22 22c-4-6-12-8-22-8s-18 2-22 8z" fill="#2d1b3d"/>
+    <circle cx="181" cy="228" r="2.4" fill="#2d1b3d"/><circle cx="195" cy="228" r="2.4" fill="#2d1b3d"/>
+    <path d="M181 236q7 6 14 0" stroke="#2d1b3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g fill="#ff6f61"><rect x="40" y="40" width="8" height="8" rx="2" transform="rotate(20 44 44)"/><rect x="200" y="70" width="8" height="8" rx="2" transform="rotate(-15 204 74)"/></g>
+    <g fill="#ffd166"><circle cx="150" cy="60" r="5"/><circle cx="60" cy="110" r="4"/><circle cx="240" cy="40" r="4"/></g>
+    <g fill="#3d7f6b"><rect x="100" y="80" width="8" height="8" rx="2" transform="rotate(35 104 84)"/></g>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Guest's POV — laman utama">
+      <svg aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo-text">guest's <b>pov</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#cara">Cara guna</a>
+      <a href="#ciri">Ciri</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">Soalan lazim</a>
+    </nav>
+    <a class="btn btn-coral" href="#tempah">Tempah</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">📸 Kod QR gambar tetamu</span>
+      <h1>Setiap tetamu, satu <span class="hl">jurukamera<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c40-10 90-12 194-4" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Letak satu kod QR di majlis anda. Tetamu scan, pilih gambar dari telefon, tulis caption atau ucapan, dan tekan hantar. Semua gambar dan ucapan masuk terus ke galeri peribadi anda.</p>
+      <div class="hero-cta">
+        <a class="btn btn-coral" href="#tempah">Tempah sekarang →</a>
+        <a class="btn btn-ghost" href="#cara">Macam mana ia berfungsi?</a>
+      </div>
+      <ul class="hero-trust">
+        <li>✨ Tak perlu app</li>
+        <li>🙌 Tetamu tak perlu daftar</li>
+        <li>💯 Kualiti asal</li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="qr-card">
+        <span class="tape"></span>
+        <small>Walimatul Urus</small>
+        <strong>Aisyah &amp; Hakim</strong>
+        <div class="qr">
+          <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+            <rect width="29" height="29" fill="#fff"/>
+            <g fill="#2d1b3d">
+              <path d="M2 2h7v7H2zM3 3v5h5V3zM4 4h3v3H4z" fill-rule="evenodd"/>
+              <path d="M20 2h7v7h-7zM21 3v5h5V3zM22 4h3v3h-3z" fill-rule="evenodd"/>
+              <path d="M2 20h7v7H2zM3 21v5h5v-5zM4 22h3v3H4z" fill-rule="evenodd"/>
+              <path d="M11 2h1v1h-1zM13 2h2v1h-2zM16 3h2v1h-2zM11 4h2v2h-2zM14 5h1v2h-1zM17 5h1v1h-1zM12 7h1v1h-1zM15 8h3v1h-3zM10 10h2v1h-2zM13 10h1v2h-1zM2 11h2v1H2zM5 10h3v1H5zM16 10h2v1h-2zM19 10h1v2h-1zM22 11h3v1h-3zM26 10h1v2h-1zM3 13h1v2H3zM6 12h2v2H6zM9 13h2v1H9zM17 12h1v3h-1zM20 13h2v1h-2zM24 13h1v1h-1zM10 15h1v2h-1zM2 16h3v1H2zM7 16h1v1H7zM19 15h3v1h-3zM25 15h2v2h-2zM16 17h1v1h-1zM21 17h2v1h-2zM5 18h3v1H5zM18 18h1v2h-1zM11 20h2v1h-2zM14 20h3v1h-3zM20 20h1v1h-1zM22 20h3v2h-3zM11 22h1v2h-1zM13 23h2v1h-2zM17 22h2v1h-2zM20 23h2v2h-2zM24 23h3v1h-3zM12 25h3v2h-3zM16 25h2v1h-2zM23 25h1v2h-1zM25 26h2v1h-2zM18 26h3v1h-3z"/>
+              <path d="M12 12h5v5h-5z" fill="#ff6f61"/>
+            </g>
+          </svg>
+        </div>
+        <p>Scan &amp; kongsi gambar serta ucapan anda 💌</p>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="screen-title">Aisyah &amp; Hakim</div>
+          <div class="screen-sub">Kongsi kenangan anda bersama kami</div>
+          <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-pelamin"/></svg><img data-gambar="pelamin" alt="" loading="lazy"/></div>
+          <div class="field">
+            <label>Nama</label>
+            <div>Mak Long Ros</div>
+          </div>
+          <div class="field">
+            <label>Caption / Ucapan</label>
+            <div class="caption">Selamat pengantin baru! Semoga bahagia hingga ke Jannah 🤍<span class="cursor"></span></div>
+          </div>
+          <div class="send">Hantar gambar 🚀</div>
+        </div>
+      </div>
+
+      <div class="polaroid">
+        <span class="badge-new">Baru masuk!</span>
+        <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-selfie"/></svg><img data-gambar="selfie" alt="" loading="lazy"/></div>
+        <q>Geng asrama reunion terus! Barakallah 🥳</q>
+        <span>— Farah &amp; geng · 9:42 malam</span>
+      </div>
+      <span class="float-heart h1">💖</span>
+      <span class="float-heart h2">✨</span>
+    </div>
+  </div>
+</section>
+
+<!-- MASALAH -->
+<section class="problem">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">🤔 Kenapa Guest's POV</span>
+      <h2>Ratusan gambar tetamu. Berapa yang sampai kepada anda?</h2>
+      <p class="lead">Tetamu ambil gambar dari sudut yang jurugambar tak nampak, tapi gambar itu tersimpan dalam telefon mereka atau hilang dalam group WhatsApp.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-box bad">
+        <h3>😩 Tanpa Guest's POV</h3>
+        <ul>
+          <li><b>✕</b>Gambar bersepah di WhatsApp, IG Story dan telefon tetamu</li>
+          <li><b>✕</b>Perlu minta satu-satu, berminggu selepas majlis</li>
+          <li><b>✕</b>Gambar dimampatkan dan kualitinya merosot</li>
+          <li><b>✕</b>Ucapan tetamu hilang begitu sahaja</li>
+        </ul>
+      </div>
+      <div class="compare-box good">
+        <h3>🥰 Dengan Guest's POV</h3>
+        <ul>
+          <li><b>✓</b>Satu kod QR dan semua gambar terkumpul di satu galeri</li>
+          <li><b>✓</b>Masuk secara langsung semasa majlis berlangsung</li>
+          <li><b>✓</b>Kualiti asal, terus dari kamera tetamu</li>
+          <li><b>✓</b>Setiap gambar disertakan caption dan ucapan tetamu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA -->
+<section id="cara">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">🪄 Cara guna</span>
+      <h2>Tiga langkah. Siap dalam 5 minit.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Tempah &amp; terima kod QR</h3>
+        <p>Pilih pakej dan beri nama majlis serta tarikh. Kami sediakan kod QR, dan untuk pakej Standard ke atas, kad meja yang direka ikut tema majlis anda.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Letak di majlis</h3>
+        <p>Letak kod QR di meja tetamu, pintu masuk, meja makan beradab atau photobooth. Boleh juga dikongsi dalam group WhatsApp keluarga.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Tetamu scan, tulis caption &amp; hantar</h3>
+        <p>Tetamu pilih gambar, tulis nama dan caption atau ucapan, kemudian tekan hantar. Anda lihat semuanya dalam galeri peribadi berserta ucapan mereka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOROTAN CAPTION -->
+<section class="spotlight">
+  <div class="wrap">
+    <div class="wall" aria-hidden="true">
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-pelamin"/></svg><img data-gambar="pelamin" alt="" loading="lazy"/></div><q>Pelamin paling cantik pernah Kak Ina tengok!</q><span>— Kak Ina</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-selfie"/></svg><img data-gambar="selfie" alt="" loading="lazy"/></div><q>Geng asrama reunion terus 😂</q><span>— Farah &amp; geng</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Semoga sakinah, mawaddah wa rahmah 🤲</q><span>— Keluarga Pak Su</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-kek"/></svg><img data-gambar="kek" alt="" loading="lazy"/></div><q>Kek paling sedap tahun ni!</q><span>— Amir</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">💌 Lebih daripada gambar</span>
+      <h2>Setiap gambar datang bersama <span class="hand" style="color:var(--coral);font-size:1.15em">ucapan.</span></h2>
+      <p class="lead">Semasa muat naik, tetamu boleh menulis caption, cerita di sebalik gambar atau doa untuk anda. Galeri anda jadi seperti buku tetamu digital yang penuh kenangan.</p>
+      <ul class="checks">
+        <li>Caption dan nama tetamu dipaparkan di bawah setiap gambar</li>
+        <li>Tetamu boleh hantar beberapa gambar sekali gus dengan satu ucapan</li>
+        <li>Muat turun ZIP termasuk fail senarai caption, sesuai untuk album bercetak</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CIRI -->
+<section id="ciri">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">💡 Ciri</span>
+      <h2>Mudah untuk tetamu. Tenang untuk tuan rumah.</h2>
+    </div>
+    <div class="features">
+      <div class="feature star">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Caption &amp; ucapan</h3>
+        <p>Tetamu boleh menulis ucapan untuk setiap gambar. Kenangan yang lengkap dengan cerita.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>Tiada app</h3>
+        <p>Buka terus dari kamera telefon. Berfungsi pada iPhone dan Android.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Tanpa daftar</h3>
+        <p>Tetamu hanya tulis nama. Tiada e-mel, kata laluan atau login.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>Kualiti asal</h3>
+        <p>Gambar disimpan tanpa dimampatkan seperti di WhatsApp.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Galeri peribadi</h3>
+        <p>Hanya anda yang boleh melihat galeri. Kongsi dengan link dan PIN jika mahu.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
+        <h3>Muat turun ZIP</h3>
+        <p>Muat turun semua gambar dan caption dengan satu klik.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h3>Reka ikut tema</h3>
+        <p>Kad meja QR ikut warna serta gaya majlis anda.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
+        <h3>Masuk masa nyata</h3>
+        <p>Lihat gambar dan ucapan masuk semasa majlis berlangsung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAJLIS -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <span class="eyebrow">🎊 Sesuai untuk</span>
+    <h2>Apa sahaja majlis yang bermakna</h2>
+    <div class="occasions">
+      <span>💍 Perkahwinan</span><span>💐 Pertunangan</span><span>👶 Aqiqah</span><span>🎂 Hari jadi</span><span>🏢 Majlis korporat</span><span>🎓 Konvokesyen</span><span>🤝 Reunion</span><span>🌙 Rumah terbuka</span>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga" class="pricing">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">🏷️ Harga</span>
+      <h2>Bayar sekali untuk satu majlis</h2>
+      <p class="lead">Tiada langganan dan tiada caj tersembunyi.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Asas</h3>
+        <p class="for">Majlis kecil dan sederhana</p>
+        <div class="price">RM29 <small>/ majlis</small></div>
+        <ul>
+          <li>1 kod QR (fail digital)</li>
+          <li>Sehingga 200 gambar</li>
+          <li>Caption &amp; ucapan tetamu</li>
+          <li>Galeri disimpan 2 minggu</li>
+          <li>Muat turun ZIP</li>
+          <li class="no">Reka ikut tema</li>
+          <li class="no">Muat naik video</li>
+        </ul>
+        <a class="btn btn-ghost js-pilih" data-pakej="Asas" href="#tempah">Pilih Asas</a>
+      </div>
+      <div class="plan pop">
+        <span class="pop-tag">⭐ Paling popular</span>
+        <h3>Standard</h3>
+        <p class="for">Kenduri kahwin dan majlis besar</p>
+        <div class="price">RM99 <small>/ majlis</small></div>
+        <ul>
+          <li>Kod QR + kad meja ikut tema (fail cetak)</li>
+          <li>Gambar tanpa had</li>
+          <li>Caption &amp; ucapan tetamu</li>
+          <li>Galeri disimpan 6 bulan</li>
+          <li>Muat turun ZIP + senarai caption</li>
+          <li>Galeri dikunci PIN</li>
+          <li class="no">Muat naik video</li>
+          <li class="no">Slaid skrin dewan</li>
+        </ul>
+        <a class="btn btn-coral js-pilih" data-pakej="Standard" href="#tempah">Pilih Standard</a>
+      </div>
+      <div class="plan">
+        <h3>Premium</h3>
+        <p class="for">Majlis istimewa yang lengkap</p>
+        <div class="price">RM199 <small>/ majlis</small></div>
+        <ul>
+          <li>Semua dalam Standard</li>
+          <li>Slaid untuk skrin dewan: sehingga 50 gambar pilihan anda</li>
+          <li>Muat naik video pendek</li>
+          <li>Galeri disimpan 12 bulan</li>
+          <li>Pilihan sambung ke beberapa sesi majlis</li>
+          <li>Sokongan WhatsApp keutamaan</li>
+        </ul>
+        <a class="btn btn-ghost js-pilih" data-pakej="Premium" href="#tempah">Pilih Premium</a>
+      </div>
+    </div>
+    <p class="price-note">Perlukan pakej korporat atau beberapa majlis? <a class="js-wa" data-pakej="Korporat / tersuai" href="#" target="_blank" rel="noopener">Hubungi kami</a> untuk sebut harga.</p>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<!-- CONTOH SAHAJA: testimoni di bawah ialah placeholder, ganti dengan testimoni pelanggan sebenar sebelum terbit -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">💬 Kata tuan rumah</span>
+      <h2>Kenangan yang hampir terlepas</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <div class="stars" aria-label="5 bintang">★★★★★</div>
+        <p>“Lebih 400 gambar masuk dalam satu malam. Yang paling saya hargai ialah ucapan-ucapan tetamu, rasa macam baca buku tetamu.”</p>
+        <footer><span class="avatar" style="background:var(--peach)">NF</span><span><b>Nurul &amp; Faiz</b>Majlis perkahwinan, Shah Alam</span></footer>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 bintang">★★★★★</div>
+        <p>“Mak saya yang tak pandai teknologi pun boleh scan dan hantar. Dia siap tulis doa panjang untuk cucu.”</p>
+        <footer><span class="avatar" style="background:var(--mint)">PH</span><span><b>Puan Hidayah</b>Majlis aqiqah, Johor Bahru</span></footer>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 bintang">★★★★★</div>
+        <p>“Kami pilih 50 gambar terbaik untuk slaid di skrin dewan. Staf berebut-rebut nak tengok gambar mereka naik.”</p>
+        <footer><span class="avatar" style="background:var(--lilac)">ER</span><span><b>Encik Razak</b>Makan malam syarikat, Kuala Lumpur</span></footer>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPAHAN -->
+<section id="tempah" class="booking">
+  <div class="wrap">
+    <div class="booking-info">
+      <span class="eyebrow">📝 Tempahan</span>
+      <h2>Tempah dalam 2 minit</h2>
+      <p class="lead">Isi butiran majlis anda. Bila tekan hantar, WhatsApp akan dibuka dengan butiran tempahan yang siap ditulis. Tekan <b>Hantar</b> dalam WhatsApp untuk sahkan.</p>
+      <ul class="checks">
+        <li>Kami balas dan sahkan tempahan melalui WhatsApp</li>
+        <li>Bayaran dibuat selepas tempahan disahkan</li>
+        <li>Kod QR biasanya siap pada hari yang sama</li>
+      </ul>
+      <div class="booking-doodle" aria-hidden="true">
+        <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Tak sabar nak tengok semua gambar! 🥹</q><span>— Tuan rumah yang gembira</span></div>
+      </div>
+    </div>
+
+    <form class="form" id="borang-tempah" novalidate='novalidate'>
+      <fieldset>
+        <legend><i>1</i>Pilih pakej</legend>
+        <div class="pkg-pick">
+          <label><input type="radio" name="pakej" value="Asas" data-harga="29"/><b>Asas</b><span>RM29</span><small>200 gambar · 2 minggu</small></label>
+          <label><input type="radio" name="pakej" value="Standard" data-harga="99" checked='checked'/><b>Standard</b><span>RM99</span><small>Tanpa had · 6 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Premium" data-harga="199"/><b>Premium</b><span>RM199</span><small>+ Slaid 50 gambar · 12 bulan</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>2</i>Butiran anda</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-nama">Nama penuh <i>*</i></label><input id="f-nama" name="nama" autocomplete="name" required='required' maxlength="80"/><span class="err">Sila isi nama anda.</span></div>
+          <div class="fld"><label for="f-tel">No. telefon <i>*</i></label><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required='required' pattern="[0-9+\-\s]{9,15}"/><span class="err">Sila isi no. telefon yang sah.</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>3</i>Butiran majlis</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-jenis">Jenis majlis <i>*</i></label>
+            <select id="f-jenis" name="jenis" required='required'>
+              <option value="">Pilih…</option>
+              <option>Perkahwinan</option><option>Pertunangan</option><option>Aqiqah</option><option>Hari jadi</option>
+              <option>Majlis korporat</option><option>Konvokesyen</option><option>Reunion</option><option>Rumah terbuka</option><option>Lain-lain</option>
+            </select><span class="err">Sila pilih jenis majlis.</span></div>
+          <div class="fld"><label for="f-tajuk">Nama majlis / pasangan <i>*</i></label><input id="f-tajuk" name="tajuk" placeholder="cth: Aisyah &amp; Hakim" required='required' maxlength="80"/><span class="err">Sila isi nama majlis.</span></div>
+          <div class="fld"><label for="f-tarikh">Tarikh majlis <i>*</i></label><input id="f-tarikh" name="tarikh" type="date" required='required'/><span class="err">Sila pilih tarikh majlis (hari ini atau selepasnya).</span></div>
+          <div class="fld"><label for="f-tetamu">Anggaran tetamu</label>
+            <select id="f-tetamu" name="tetamu">
+              <option value="">Pilih…</option><option>Bawah 100</option><option>100 – 300</option><option>300 – 700</option><option>700 – 1,500</option><option>Lebih 1,500</option>
+            </select></div>
+        </div>
+        <div class="fld" style="margin-top:14px"><label for="f-lokasi">Lokasi majlis <i>*</i></label><input id="f-lokasi" name="lokasi" placeholder="cth: Dewan Seri Melati, Shah Alam" required='required' maxlength="120"/><span class="err">Sila isi lokasi majlis.</span></div>
+        <div class="fld" style="margin-top:14px"><label for="f-catatan">Catatan (tema warna, permintaan khas)</label><textarea id="f-catatan" name="catatan" maxlength="500" placeholder="cth: Tema sage green &amp; emas"></textarea></div>
+      </fieldset>
+
+      <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
+      <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan via WhatsApp</button>
+      <p class="form-sent" id="tempah-siap" hidden='hidden'>✅ Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
+      <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">🙋 Soalan lazim</span>
+      <h2>Ada soalan?</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Boleh tetamu tulis caption atau ucapan?</summary>
+        <p>Boleh. Setiap kali tetamu muat naik gambar, ada ruang untuk nama dan caption atau ucapan. Caption dipaparkan di bawah gambar dalam galeri anda dan turut disertakan dalam muat turun ZIP.</p>
+      </details>
+      <details>
+        <summary>Adakah tetamu perlu muat turun app?</summary>
+        <p>Tidak perlu. Tetamu scan kod QR dengan kamera telefon dan halaman muat naik terbuka terus dalam pelayar. Berfungsi pada iPhone dan Android.</p>
+      </details>
+      <details>
+        <summary>Di mana gambar disimpan dan berapa lama?</summary>
+        <p>Gambar disimpan dengan selamat dalam galeri online Guest's POV. Tempoh simpanan ikut pakej: 2 minggu (Asas), 6 bulan (Standard) atau 12 bulan (Premium). Anda boleh muat turun semuanya dalam ZIP pada bila-bila masa sepanjang tempoh itu.</p>
+      </details>
+      <details>
+        <summary>Siapa yang boleh melihat gambar?</summary>
+        <p>Hanya tuan rumah. Tetamu hanya boleh menghantar gambar dan tidak boleh melihat gambar tetamu lain kecuali anda pilih untuk berkongsi galeri melalui link dan PIN.</p>
+      </details>
+      <details>
+        <summary>Berapa lama kod QR boleh digunakan?</summary>
+        <p>Kod QR aktif dari hari tempahan sehingga 7 hari selepas tarikh majlis, jadi tetamu masih boleh menghantar gambar yang terlewat.</p>
+      </details>
+      <details>
+        <summary>Berapa lama untuk siap selepas tempah?</summary>
+        <p>Kod QR digital biasanya siap pada hari yang sama. Kad meja ikut tema (fail cetak) siap dalam 1–2 hari bekerja. Semua fail dihantar secara digital, jadi anda boleh cetak sendiri di mana-mana kedai cetak.</p>
+      </details>
+      <details>
+        <summary>Bagaimana slaid skrin dewan berfungsi? (Premium)</summary>
+        <p>Dari galeri anda, pilih sehingga 50 gambar kegemaran. Kami sediakan slaid yang boleh dimainkan di skrin atau projektor dewan melalui satu link.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA AKHIR -->
+<section style="padding-top:0">
+  <div class="final">
+    <span class="eyebrow">💖 Jangan biar kenangan tertinggal</span>
+    <h2>Kumpulkan setiap gambar dan ucapan dari majlis anda.</h2>
+    <p>Tempah sekarang dan terima kod QR anda hari ini juga.</p>
+    <a class="btn" href="#tempah">Tempah sekarang →</a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#" class="logo"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-text">guest's <b>pov</b></span></a>
+    <p>Gambar &amp; ucapan tetamu, terus ke galeri anda.</p>
+    <p>© <span id="tahun">2026</span> Guest's POV. Hak cipta terpelihara.</p>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" data-pakej="" href="#" target="_blank" rel="noopener" aria-label="Hubungi kami di WhatsApp">
+  <svg style="color:#fff" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<div class='blogger-hidden'>
+  <b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+    <b:widget id='Blog1' locked='true' title='Catatan' type='Blog' version='2' visible='true'/>
+  </b:section>
+</div>
+
+<script>
+//<![CDATA[
+// Tampal URL gambar (upload ke Blogger/Google Photos) di sini. Kosong = guna ilustrasi.
+  var GAMBAR = { pelamin: "", selfie: "", keluarga: "", kek: "" };
+  document.querySelectorAll("img[data-gambar]").forEach(function (img) {
+    var url = GAMBAR[img.getAttribute("data-gambar")];
+    if (!url) { img.remove(); return; }
+    img.onerror = function () { img.remove(); };
+    img.src = url;
+  });
+
+  var NOMBOR_WA = "601136898377";
+
+  function linkWa(mesej) {
+    return "https://wa.me/" + NOMBOR_WA + "?text=" + encodeURIComponent(mesej);
+  }
+
+  // Pautan WhatsApp umum (butang terapung, korporat)
+  document.querySelectorAll(".js-wa").forEach(function (el) {
+    var pakej = el.getAttribute("data-pakej");
+    el.href = linkWa(pakej
+      ? "Hai Guest's POV! Saya nak sebut harga untuk pakej " + pakej + "."
+      : "Hai Guest's POV! Saya nak tahu lebih lanjut tentang kod QR gambar tetamu untuk majlis saya.");
+  });
+
+  var borang = document.getElementById("borang-tempah");
+  var tarikh = document.getElementById("f-tarikh");
+  var d = new Date();
+  var hariIni = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  tarikh.min = hariIni;
+
+  function kemasRingkasan() {
+    var r = borang.querySelector('input[name="pakej"]:checked');
+    document.getElementById("ringkas-pakej").textContent = "Pakej " + r.value;
+    document.getElementById("ringkas-harga").textContent = "RM" + r.getAttribute("data-harga");
+  }
+  borang.querySelectorAll('input[name="pakej"]').forEach(function (r) { r.addEventListener("change", kemasRingkasan); });
+
+  // Butang "Pilih" pada kad harga -> pilih pakej dalam borang
+  document.querySelectorAll(".js-pilih").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var r = borang.querySelector('input[name="pakej"][value="' + el.getAttribute("data-pakej") + '"]');
+      if (r) { r.checked = true; kemasRingkasan(); }
+    });
+  });
+
+  function sahMedan(input) {
+    var ok = (input.checkValidity() && input.value.trim() !== "") || !input.required;
+    if (input.type === "date" && input.value && input.value < hariIni) ok = false;
+    input.closest(".fld").classList.toggle("invalid", !ok);
+    return ok;
+  }
+  borang.querySelectorAll("[required]").forEach(function (el) {
+    el.addEventListener("blur", function () { sahMedan(el); });
+    el.addEventListener("input", function () { if (el.closest(".fld").classList.contains("invalid")) sahMedan(el); });
+  });
+
+  function formatTarikh(iso) {
+    var b = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+    var p = iso.split("-");
+    return parseInt(p[2], 10) + " " + b[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+
+  borang.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pertamaSalah = null;
+    borang.querySelectorAll("[required]").forEach(function (el) {
+      if (!sahMedan(el) && !pertamaSalah) pertamaSalah = el;
+    });
+    if (pertamaSalah) { pertamaSalah.focus(); return; }
+
+    var f = new FormData(borang);
+    var r = borang.querySelector('input[name="pakej"]:checked');
+    var v = function (k) { return String(f.get(k) || "").trim(); };
+    var baris = [
+      "*TEMPAHAN BAHARU — Guest's POV*",
+      "",
+      "*Pakej:* " + r.value + " (RM" + r.getAttribute("data-harga") + ")",
+      "",
+      "*Nama:* " + v("nama"),
+      "*Telefon:* " + v("telefon"),
+      "",
+      "*Jenis majlis:* " + v("jenis"),
+      "*Nama majlis:* " + v("tajuk"),
+      "*Tarikh:* " + formatTarikh(v("tarikh")),
+      "*Lokasi:* " + v("lokasi")
+    ];
+    if (v("tetamu")) baris.push("*Anggaran tetamu:* " + v("tetamu"));
+    if (v("catatan")) baris.push("", "*Catatan:* " + v("catatan"));
+    baris.push("", "Mohon sahkan tempahan saya. Terima kasih!");
+
+    var url = linkWa(baris.join("\n"));
+    document.getElementById("pautan-wa").href = url;
+    document.getElementById("tempah-siap").hidden = false;
+    var w = window.open(url, "_blank");
+    if (w) { w.opener = null; } else { window.location.href = url; }
+  });
+
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+//]]>
+</script>
+</body>
+</html>

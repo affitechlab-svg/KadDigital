@@ -161,3 +161,11 @@ Format setiap entri:
   Tambah pautan sandaran "Buka WhatsApp" yang muncul selepas borang dihantar, untuk kes
   browser menyekat tab baharu.
 - Status: Siap. Pratonton ialah salinan untuk dilihat sahaja; fail sebenar kekal di `landing/guests-pov/`.
+
+## 2026-12-01 (UTC) — Landing page Guest's POV dalam format Blogger XML
+- Diminta: Tukar landing page HTML kepada format XML (templat Blogger) dan push ke GitHub.
+- Dibuat: Fail `landing/guests-pov/blogger/guests-pov-blogger.xml`, siap untuk di-upload di
+  Blogger → Tema → Pulihkan. Ada juga skrip `jana-xml.py` untuk jana semula XML bila HTML diubah,
+  dan `README.md` (cara pasang + cara masukkan URL gambar sebenar). Borang tempahan WhatsApp kekal.
+- Status: Siap. Disahkan XML sah dan paparan sama dengan versi HTML. **Belum diuji di Blogger
+  sebenar** (perlu akaun Blogger anda).
