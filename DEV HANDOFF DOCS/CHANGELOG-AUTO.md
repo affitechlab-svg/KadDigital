@@ -237,3 +237,20 @@
   tiada scroll mendatar pada 360/1280px.
 - **Belum siap / TODO:** tempahan tidak disimpan (statik, tiada backend); testimoni sebenar.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-01 03:00] — Guest's POV: tema baharu, logo, ilustrasi & slot gambar AI
+- **Fasa:** luar fasa
+- **Buat apa:** Tulis semula CSS/markup landing dengan tema ceria (coral/plum/pastel), font
+  Fredoka/Nunito/Caveat, logo SVG baharu (simbol `#logo-mark` + `logo.svg`), favicon inline.
+  4 ilustrasi SVG inline (`#il-pelamin`, `#il-selfie`, `#il-kek`, `#il-keluarga`). Setiap slot
+  `.ph` ada `<img src="gambar/<nama>.jpg" onerror="this.remove()">` di atas SVG supaya gambar AI
+  boleh dimasukkan tanpa edit kod. Prompt AI dalam `gambar/PROMPT-GAMBAR.md`.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `landing/guests-pov/logo.svg`,
+  `landing/guests-pov/gambar/PROMPT-GAMBAR.md`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** Playwright: tiada scroll mendatar pada 360/390/1280px; borang (ralat 6 medan,
+  ringkasan pakej, link wa.me/601136898377 dengan teks betul, tiada ralat JS); uji tukar gambar.
+  JPG dummy dipapar (naturalWidth 400), slot tanpa fail kekal ilustrasi SVG.
+- **Belum siap / TODO:** gambar AI sebenar (tiada alat jana imej dalam sesi), testimoni sebenar.
+- **Beza dari dokumen:** tiada

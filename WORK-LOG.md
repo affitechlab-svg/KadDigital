@@ -141,3 +141,16 @@ Format setiap entri:
   Semua butang Tempah kini bawa ke borang; butang WhatsApp terapung kekal untuk bertanya.
 - Status: Siap. Nota: tempahan tidak disimpan di mana-mana pangkalan data, rekod hanya ada
   dalam WhatsApp anda.
+
+## 2026-12-01 (UTC) — Tema baharu, logo & gambar Guest's POV
+- Diminta: Logo lebih menarik, tema landing lebih menarik, font lebih santai, dan gambar AI
+  untuk bahagian yang perlukan gambar.
+- Dibuat: Tema baharu yang ceria (coral, plum, pastel peach/mint/kuning/lilac), font santai
+  Fredoka (tajuk), Nunito (teks) dan Caveat (tulisan tangan untuk caption). Logo baharu:
+  kamera dengan kanta berbentuk hati + tulisan "guest's pov" (`logo.svg` disediakan berasingan).
+  Gambar gaya polaroid dengan caption tulisan tangan. Borang tempahan & WhatsApp kekal berfungsi.
+- Gambar: sesi ini **tiada alat jana gambar AI**, jadi saya lukis 4 ilustrasi SVG (pengantin
+  di pelamin, rakan selfie, keluarga dengan belon, meja kek). Saya sediakan prompt AI dalam
+  `landing/guests-pov/gambar/PROMPT-GAMBAR.md`. Jana gambar, simpan dalam folder `gambar/`
+  dengan nama yang betul, dan page akan guna gambar itu secara automatik.
+- Status: Siap. Masih perlu: gambar AI sebenar (pilihan) dan testimoni sebenar.
