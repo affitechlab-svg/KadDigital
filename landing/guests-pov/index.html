@@ -261,6 +261,8 @@ section{padding:80px 0;scroll-margin-top:64px}
 .pkg-pick label:has(input:checked){border-color:var(--coral);background:#ffeee8}
 .pkg-pick label:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
 .form .btn{width:100%;margin-top:6px}
+.form-sent{background:var(--mint);border-radius:14px;padding:12px 14px;font-weight:700;font-size:.92rem;margin:12px 0 0}
+.form-sent a{color:var(--plum)}
 .form-note{font-size:.84rem;color:var(--ink-soft);text-align:center;margin:12px 0 0;font-weight:600}
 .summary{background:var(--butter);border-radius:16px;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
 .summary strong{font-family:var(--font-head);font-size:1.5rem}
@@ -814,6 +816,7 @@ footer.site .logo{margin-bottom:12px}
 
       <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
       <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan via WhatsApp</button>
+      <p class="form-sent" id="tempah-siap" hidden>✅ Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
       <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
     </form>
   </div>
@@ -964,6 +967,8 @@ footer.site .logo{margin-bottom:12px}
     baris.push("", "Mohon sahkan tempahan saya. Terima kasih!");
 
     var url = linkWa(baris.join("\n"));
+    document.getElementById("pautan-wa").href = url;
+    document.getElementById("tempah-siap").hidden = false;
     var w = window.open(url, "_blank");
     if (w) { w.opener = null; } else { window.location.href = url; }
   });

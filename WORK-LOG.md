@@ -154,3 +154,10 @@ Format setiap entri:
   `landing/guests-pov/gambar/PROMPT-GAMBAR.md`. Jana gambar, simpan dalam folder `gambar/`
   dengan nama yang betul, dan page akan guna gambar itu secara automatik.
 - Status: Siap. Masih perlu: gambar AI sebenar (pilihan) dan testimoni sebenar.
+
+## 2026-12-01 (UTC) — Pratonton online Guest's POV
+- Diminta: Di mana nak tengok preview landing page.
+- Dibuat: Terbitkan pratonton peribadi di claude.ai (https://claude.ai/artifact/K8BvyoUaHAKHPW3UuP8rfw).
+  Tambah pautan sandaran "Buka WhatsApp" yang muncul selepas borang dihantar, untuk kes
+  browser menyekat tab baharu.
+- Status: Siap. Pratonton ialah salinan untuk dilihat sahaja; fail sebenar kekal di `landing/guests-pov/`.

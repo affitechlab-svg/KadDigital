@@ -254,3 +254,14 @@
   JPG dummy dipapar (naturalWidth 400), slot tanpa fail kekal ilustrasi SVG.
 - **Belum siap / TODO:** gambar AI sebenar (tiada alat jana imej dalam sesi), testimoni sebenar.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-01 04:00] — Guest's POV: pautan sandaran WhatsApp + pratonton Artifact
+- **Fasa:** luar fasa
+- **Buat apa:** Selepas submit, papar `#tempah-siap` dengan pautan `#pautan-wa` (sandaran jika
+  `window.open` disekat). Salinan pratonton (tanpa `window.open`) diterbitkan sebagai Artifact peribadi.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** Playwright: ralat 6 medan, link wa.me/601136898377 terbuka, tiada ralat JS.
+- **Belum siap / TODO:** gambar AI sebenar, testimoni sebenar, hosting sebenar (belum dipilih).
+- **Beza dari dokumen:** tiada
