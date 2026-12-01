@@ -211,3 +211,15 @@
   scroll mendatar), semakan visual screenshot, dan link WhatsApp terbentuk betul dengan nama pakej.
 - **Belum siap / TODO:** nombor WhatsApp sebenar (`NOMBOR_WA`), sahkan harga, ganti testimoni placeholder.
 - **Beza dari dokumen:** tiada (di luar skop app KadDigital, tidak menyentuh `app/` atau DB)
+
+## [2026-12-01 01:00] — Guest's POV: kemas kini pakej harga
+- **Fasa:** luar fasa
+- **Buat apa:** Asas RM49→RM29 (300→200 gambar, 30 hari→2 minggu). Premium RM199: buang standee
+  bercetak dan "slaid langsung", ganti dengan slaid skrin dewan (maks 50 gambar pilihan client).
+  Buang semua sebutan kad jemputan digital (produk diasingkan dari KadDigital).
+- **Fail disentuh:** `landing/guests-pov/index.html`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** Playwright 360/390/1280px: tiada scroll mendatar; screenshot seksyen harga disemak.
+- **Belum siap / TODO:** `NOMBOR_WA` sebenar, testimoni sebenar.
+- **Beza dari dokumen:** tiada

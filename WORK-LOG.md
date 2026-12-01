@@ -123,3 +123,11 @@ Format setiap entri:
   butang WhatsApp (termasuk butang terapung). Diuji pada lebar 360px, 390px dan 1280px.
 - Status: Siap. **Perlu tindakan anda:** tukar nombor WhatsApp `60XXXXXXXXX`, sahkan harga,
   dan ganti testimoni contoh dengan testimoni sebenar.
+
+## 2026-12-01 (UTC) — Kemas kini harga Guest's POV
+- Diminta: Semak harga pasaran, kemudian tukar pakej: Asas RM29 (200 gambar, 2 minggu);
+  Premium kekal RM199 tanpa cetakan, ada slaid skrin dewan (50 gambar pilihan client);
+  asingkan dari KadDigital (buang sebutan kad jemputan digital).
+- Dibuat: Kemas kini kad harga, FAQ (tempoh simpan, masa siap, soalan slaid baharu),
+  langkah 1–2, ciri, dan testimoni ikut keputusan di atas. Standard RM99 kekal.
+- Status: Siap. Masih perlu: nombor WhatsApp sebenar dan testimoni sebenar.
