@@ -39,7 +39,7 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem)}
 h3{font-size:1.2rem}
 p{margin:0 0 1em}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
+section{padding:72px 0;scroll-margin-top:64px}
 .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:12px}
 .lead{font-size:1.08rem;color:var(--ink-soft);max-width:58ch}
 .center{text-align:center}
@@ -234,6 +234,38 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Borang tempahan */
+.booking .wrap{display:grid;gap:36px;align-items:start}
+.booking-info .checks{margin-top:24px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:var(--shadow)}
+.form fieldset{border:0;padding:0;margin:0 0 22px}
+.form legend{font-family:var(--font-head);font-size:1.15rem;font-weight:600;margin-bottom:12px;padding:0}
+.grid2{display:grid;gap:14px}
+@media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:.86rem;font-weight:600}
+.fld label i{color:#b4432f;font-style:normal}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.fld .err{display:none;font-size:.8rem;color:#b4432f}
+.fld.invalid input,.fld.invalid select{border-color:#b4432f}
+.fld.invalid .err{display:block}
+.pkg-pick{display:grid;gap:10px}
+@media (min-width:600px){.pkg-pick{grid-template-columns:repeat(3,1fr)}}
+.pkg-pick label{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.pkg-pick input{position:absolute;opacity:0;pointer-events:none}
+.pkg-pick b{display:block;font-size:.95rem}
+.pkg-pick span{display:block;font-family:var(--font-head);font-size:1.5rem;font-weight:700;line-height:1.2}
+.pkg-pick small{display:block;font-size:.78rem;color:var(--ink-soft)}
+.pkg-pick label:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.pkg-pick label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.form .btn{width:100%;margin-top:6px}
+.form-note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin:12px 0 0}
+.summary{background:var(--bg-alt);border-radius:12px;padding:14px 16px;font-size:.9rem;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.summary strong{font-family:var(--font-head);font-size:1.3rem}
+@media (min-width:960px){.booking .wrap{grid-template-columns:.8fr 1.2fr}.form{padding:32px}}
 </style>
 </head>
 <body>
@@ -255,7 +287,7 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
       <a href="#harga">Harga</a>
       <a href="#faq">Soalan lazim</a>
     </nav>
-    <a class="btn btn-wa js-wa" data-pakej="" href="#" target="_blank" rel="noopener">
+    <a class="btn btn-wa" href="#tempah">
       <svg aria-hidden="true"><use href="#i-wa"/></svg>Tempah
     </a>
   </div>
@@ -270,8 +302,8 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
       <h1>Setiap tetamu, <em>satu jurukamera.</em></h1>
       <p class="lead">Letak satu kod QR di majlis anda. Tetamu scan, pilih gambar dari telefon, tulis caption atau ucapan, dan tekan hantar. Semua gambar dan ucapan masuk terus ke galeri peribadi anda.</p>
       <div class="hero-cta">
-        <a class="btn btn-wa js-wa" data-pakej="" href="#" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>Tempah via WhatsApp
+        <a class="btn btn-wa" href="#tempah">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>Tempah sekarang
         </a>
         <a class="btn btn-ghost" href="#cara">Lihat cara ia berfungsi</a>
       </div>
@@ -492,7 +524,7 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
           <li class="no">Reka ikut tema</li>
           <li class="no">Muat naik video</li>
         </ul>
-        <a class="btn btn-ghost js-wa" data-pakej="Asas (RM29)" href="#" target="_blank" rel="noopener">Pilih Asas</a>
+        <a class="btn btn-ghost js-pilih" data-pakej="Asas" href="#tempah">Pilih Asas</a>
       </div>
       <div class="plan pop">
         <span class="pop-tag">PALING POPULAR</span>
@@ -509,7 +541,7 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
           <li class="no">Muat naik video</li>
           <li class="no">Slaid skrin dewan</li>
         </ul>
-        <a class="btn btn-wa js-wa" data-pakej="Standard (RM99)" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pilih Standard</a>
+        <a class="btn btn-wa js-pilih" data-pakej="Standard" href="#tempah"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pilih Standard</a>
       </div>
       <div class="plan">
         <h3>Premium</h3>
@@ -523,7 +555,7 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
           <li>Pilihan sambung ke beberapa sesi majlis</li>
           <li>Sokongan WhatsApp keutamaan</li>
         </ul>
-        <a class="btn btn-gold js-wa" data-pakej="Premium (RM199)" href="#" target="_blank" rel="noopener">Pilih Premium</a>
+        <a class="btn btn-gold js-pilih" data-pakej="Premium" href="#tempah">Pilih Premium</a>
       </div>
     </div>
     <p class="price-note">Perlukan pakej korporat atau beberapa majlis? <a class="js-wa" data-pakej="Korporat / tersuai" href="#" target="_blank" rel="noopener">Hubungi kami</a> untuk sebut harga.</p>
@@ -555,6 +587,65 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
         <footer><b>Encik Razak</b>Makan malam syarikat, Kuala Lumpur</footer>
       </figure>
     </div>
+  </div>
+</section>
+
+<!-- TEMPAHAN -->
+<section id="tempah" class="booking">
+  <div class="wrap">
+    <div class="booking-info">
+      <span class="eyebrow">Tempahan</span>
+      <h2>Tempah dalam 2 minit</h2>
+      <p class="lead">Isi butiran majlis anda. Bila tekan hantar, WhatsApp akan dibuka dengan butiran tempahan yang siap ditulis. Tekan <b>Hantar</b> dalam WhatsApp untuk sahkan.</p>
+      <ul class="checks">
+        <li>Kami balas dan sahkan tempahan melalui WhatsApp</li>
+        <li>Bayaran dibuat selepas tempahan disahkan</li>
+        <li>Kod QR biasanya siap pada hari yang sama</li>
+      </ul>
+    </div>
+
+    <form class="form" id="borang-tempah" novalidate>
+      <fieldset>
+        <legend>1. Pilih pakej</legend>
+        <div class="pkg-pick">
+          <label><input type="radio" name="pakej" value="Asas" data-harga="29"><b>Asas</b><span>RM29</span><small>200 gambar · 2 minggu</small></label>
+          <label><input type="radio" name="pakej" value="Standard" data-harga="99" checked><b>Standard</b><span>RM99</span><small>Tanpa had · 6 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Premium" data-harga="199"><b>Premium</b><span>RM199</span><small>+ Slaid 50 gambar · 12 bulan</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Butiran anda</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-nama">Nama penuh <i>*</i></label><input id="f-nama" name="nama" autocomplete="name" required maxlength="80"><span class="err">Sila isi nama anda.</span></div>
+          <div class="fld"><label for="f-tel">No. telefon <i>*</i></label><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required pattern="[0-9+\-\s]{9,15}"><span class="err">Sila isi no. telefon yang sah.</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Butiran majlis</legend>
+        <div class="grid2">
+          <div class="fld"><label for="f-jenis">Jenis majlis <i>*</i></label>
+            <select id="f-jenis" name="jenis" required>
+              <option value="">Pilih…</option>
+              <option>Perkahwinan</option><option>Pertunangan</option><option>Aqiqah</option><option>Hari jadi</option>
+              <option>Majlis korporat</option><option>Konvokesyen</option><option>Reunion</option><option>Rumah terbuka</option><option>Lain-lain</option>
+            </select><span class="err">Sila pilih jenis majlis.</span></div>
+          <div class="fld"><label for="f-tajuk">Nama majlis / pasangan <i>*</i></label><input id="f-tajuk" name="tajuk" placeholder="cth: Aisyah &amp; Hakim" required maxlength="80"><span class="err">Sila isi nama majlis.</span></div>
+          <div class="fld"><label for="f-tarikh">Tarikh majlis <i>*</i></label><input id="f-tarikh" name="tarikh" type="date" required><span class="err">Sila pilih tarikh majlis (hari ini atau selepasnya).</span></div>
+          <div class="fld"><label for="f-tetamu">Anggaran tetamu</label>
+            <select id="f-tetamu" name="tetamu">
+              <option value="">Pilih…</option><option>Bawah 100</option><option>100 – 300</option><option>300 – 700</option><option>700 – 1,500</option><option>Lebih 1,500</option>
+            </select></div>
+        </div>
+        <div class="fld" style="margin-top:14px"><label for="f-lokasi">Lokasi majlis <i>*</i></label><input id="f-lokasi" name="lokasi" placeholder="cth: Dewan Seri Melati, Shah Alam" required maxlength="120"><span class="err">Sila isi lokasi majlis.</span></div>
+        <div class="fld" style="margin-top:14px"><label for="f-catatan">Catatan (tema warna, permintaan khas)</label><textarea id="f-catatan" name="catatan" maxlength="500" placeholder="cth: Tema sage green &amp; emas"></textarea></div>
+      </fieldset>
+
+      <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
+      <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan via WhatsApp</button>
+      <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
+    </form>
   </div>
 </section>
 
@@ -604,8 +695,8 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
     <span class="eyebrow" style="color:#e7c98f">Jangan biar kenangan tertinggal</span>
     <h2>Kumpulkan setiap gambar dan ucapan dari majlis anda.</h2>
     <p>Tempah sekarang dan terima kod QR anda hari ini juga.</p>
-    <a class="btn btn-wa js-wa" data-pakej="" href="#" target="_blank" rel="noopener">
-      <svg aria-hidden="true"><use href="#i-wa"/></svg>Tempah via WhatsApp
+    <a class="btn btn-wa" href="#tempah">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>Tempah sekarang
     </a>
   </div>
 </section>
@@ -624,15 +715,89 @@ footer.site .logo{justify-content:center;margin-bottom:10px}
 </a>
 
 <script>
-  // TODO: tukar kepada nombor WhatsApp sebenar (format antarabangsa, tanpa + atau sengkang)
-  var NOMBOR_WA = "60XXXXXXXXX";
+  var NOMBOR_WA = "601136898377";
 
+  function linkWa(mesej) {
+    return "https://wa.me/" + NOMBOR_WA + "?text=" + encodeURIComponent(mesej);
+  }
+
+  // Pautan WhatsApp umum (butang terapung, korporat)
   document.querySelectorAll(".js-wa").forEach(function (el) {
     var pakej = el.getAttribute("data-pakej");
-    var mesej = pakej
-      ? "Hai Guest's POV! Saya berminat dengan pakej " + pakej + ".\n\nNama majlis: \nTarikh majlis: \nLokasi: "
-      : "Hai Guest's POV! Saya nak tahu lebih lanjut tentang kod QR gambar tetamu untuk majlis saya.";
-    el.href = "https://wa.me/" + NOMBOR_WA + "?text=" + encodeURIComponent(mesej);
+    el.href = linkWa(pakej
+      ? "Hai Guest's POV! Saya nak sebut harga untuk pakej " + pakej + "."
+      : "Hai Guest's POV! Saya nak tahu lebih lanjut tentang kod QR gambar tetamu untuk majlis saya.");
+  });
+
+  var borang = document.getElementById("borang-tempah");
+  var tarikh = document.getElementById("f-tarikh");
+  var d = new Date();
+  var hariIni = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  tarikh.min = hariIni;
+
+  function kemasRingkasan() {
+    var r = borang.querySelector('input[name="pakej"]:checked');
+    document.getElementById("ringkas-pakej").textContent = "Pakej " + r.value;
+    document.getElementById("ringkas-harga").textContent = "RM" + r.getAttribute("data-harga");
+  }
+  borang.querySelectorAll('input[name="pakej"]').forEach(function (r) { r.addEventListener("change", kemasRingkasan); });
+
+  // Butang "Pilih" pada kad harga -> pilih pakej dalam borang
+  document.querySelectorAll(".js-pilih").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var r = borang.querySelector('input[name="pakej"][value="' + el.getAttribute("data-pakej") + '"]');
+      if (r) { r.checked = true; kemasRingkasan(); }
+    });
+  });
+
+  function sahMedan(input) {
+    var ok = input.checkValidity() && input.value.trim() !== "" || !input.required;
+    if (input.type === "date" && input.value && input.value < hariIni) ok = false;
+    input.closest(".fld").classList.toggle("invalid", !ok);
+    return ok;
+  }
+  borang.querySelectorAll("[required]").forEach(function (el) {
+    el.addEventListener("blur", function () { sahMedan(el); });
+    el.addEventListener("input", function () { if (el.closest(".fld").classList.contains("invalid")) sahMedan(el); });
+  });
+
+  function formatTarikh(iso) {
+    var b = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+    var p = iso.split("-");
+    return parseInt(p[2], 10) + " " + b[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+
+  borang.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pertamaSalah = null;
+    borang.querySelectorAll("[required]").forEach(function (el) {
+      if (!sahMedan(el) && !pertamaSalah) pertamaSalah = el;
+    });
+    if (pertamaSalah) { pertamaSalah.focus(); return; }
+
+    var f = new FormData(borang);
+    var r = borang.querySelector('input[name="pakej"]:checked');
+    var v = function (k) { return String(f.get(k) || "").trim(); };
+    var baris = [
+      "*TEMPAHAN BAHARU — Guest's POV*",
+      "",
+      "*Pakej:* " + r.value + " (RM" + r.getAttribute("data-harga") + ")",
+      "",
+      "*Nama:* " + v("nama"),
+      "*Telefon:* " + v("telefon"),
+      "",
+      "*Jenis majlis:* " + v("jenis"),
+      "*Nama majlis:* " + v("tajuk"),
+      "*Tarikh:* " + formatTarikh(v("tarikh")),
+      "*Lokasi:* " + v("lokasi")
+    ];
+    if (v("tetamu")) baris.push("*Anggaran tetamu:* " + v("tetamu"));
+    if (v("catatan")) baris.push("", "*Catatan:* " + v("catatan"));
+    baris.push("", "Mohon sahkan tempahan saya. Terima kasih!");
+
+    var url = linkWa(baris.join("\n"));
+    var w = window.open(url, "_blank");
+    if (w) { w.opener = null; } else { window.location.href = url; }
   });
 
   document.getElementById("tahun").textContent = new Date().getFullYear();

@@ -223,3 +223,17 @@
 - **Diuji:** Playwright 360/390/1280px: tiada scroll mendatar; screenshot seksyen harga disemak.
 - **Belum siap / TODO:** `NOMBOR_WA` sebenar, testimoni sebenar.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-01 02:00] — Guest's POV: borang tempahan ke WhatsApp
+- **Fasa:** luar fasa
+- **Buat apa:** Seksyen `#tempah` dengan borang (pakej radio, butiran client & majlis), validasi
+  client-side, mesej WhatsApp berformat dibina dan dibuka melalui `wa.me/601136898377`.
+  `.js-pilih` pada kad harga pra-pilih pakej. `NOMBOR_WA` ditetapkan.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** Playwright 390px: klik "Pilih Premium" → ringkasan RM199; hantar kosong → 6 medan
+  ditanda ralat; isi penuh → tab baharu `https://wa.me/601136898377` dengan teks betul; tiada ralat JS;
+  tiada scroll mendatar pada 360/1280px.
+- **Belum siap / TODO:** tempahan tidak disimpan (statik, tiada backend); testimoni sebenar.
+- **Beza dari dokumen:** tiada

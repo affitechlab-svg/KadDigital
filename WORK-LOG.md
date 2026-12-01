@@ -131,3 +131,13 @@ Format setiap entri:
 - Dibuat: Kemas kini kad harga, FAQ (tempoh simpan, masa siap, soalan slaid baharu),
   langkah 1–2, ciri, dan testimoni ikut keputusan di atas. Standard RM99 kekal.
 - Status: Siap. Masih perlu: nombor WhatsApp sebenar dan testimoni sebenar.
+
+## 2026-12-01 (UTC) — Borang tempahan Guest's POV
+- Diminta: Landing page ada sistem tempahan terus yang dihantar ke WhatsApp 601136898377.
+- Dibuat: Tambah seksyen "Tempah dalam 2 minit" dengan borang: pilih pakej, nama, telefon,
+  jenis majlis, nama majlis, tarikh, anggaran tetamu, lokasi dan catatan. Medan wajib disemak
+  (termasuk tarikh tak boleh lepas). Bila hantar, WhatsApp dibuka ke 601136898377 dengan
+  semua butiran siap ditulis. Butang "Pilih" pada kad harga terus pilih pakej dalam borang.
+  Semua butang Tempah kini bawa ke borang; butang WhatsApp terapung kekal untuk bertanya.
+- Status: Siap. Nota: tempahan tidak disimpan di mana-mana pangkalan data, rekod hanya ada
+  dalam WhatsApp anda.
