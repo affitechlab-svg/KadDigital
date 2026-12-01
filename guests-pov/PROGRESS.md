@@ -1,0 +1,42 @@
+# PROGRESS — Guest's POV (sistem operasi)
+
+Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
+
+## G0 — Rangka, database & keselamatan ✅
+- [x] Projek Next.js berasingan (`guests-pov/`), dikecualikan daripada lint/typecheck/test root
+- [x] 5 migrasi (enum, jadual, fungsi, RLS, storan) + seed harga pakej
+- [x] RLS aktif pada semua jadual; fungsi dalaman service_role sahaja
+- [x] Diuji pada Postgres tulen + stub: 12 ujian keselamatan/kuota lulus (`supabase/tests/`)
+
+## G1 — Admin & tempahan ✅
+- [x] Log masuk admin (pendaftaran ditutup, profil dicipta manual), guard middleware (bukan admin → 404)
+- [x] Senarai tempahan (tapis status, carian), tempahan baharu dengan **tampal mesej WhatsApp**
+- [x] Tandakan dibayar → slug, token, PIN (hash), tarikh tutup/simpan; batal tempahan
+
+## G2 — Kad QR & penghantaran ✅
+- [x] 6 tema + kad ringkas (Asas), ubah warna & teks, simpan
+- [x] Muat turun PNG A6/A4 300dpi (font sebenar) + SVG; halaman kad untuk customer
+- [x] Mesej WhatsApp siap (kad, upload, galeri, PIN, slaid, tarikh) + salin; jana semula PIN
+- [x] QR semua tema dinyahkod semula dengan OpenCV → pautan tepat
+
+## G3 — Upload tetamu ✅
+- [x] `/u/[slug]` mobile-first, warna ikut tema; keadaan belum aktif / ditutup / penuh
+- [x] Signed upload URL, thumbnail di pelayar, kuota dikunci dalam DB, rate-limit IP
+- [x] Pembersihan selepas gagal hanya padam fail yang belum berdaftar (tidak boleh padam fail orang lain)
+
+## G4 — Galeri, ZIP & slaid ✅
+- [x] PIN (rate-limit 5/15 min) → kuki bertandatangan 7 hari; admin buka tanpa PIN
+- [x] Grid gambar + caption, sembunyi, pilih slaid (maks 50, Premium), halaman 120/halaman
+- [x] ZIP strim (+ `caption-ucapan.csv`, pecah automatik < 3.5GB); slaid skrin penuh
+- [x] Proses tamat tempoh (padam fail + status tamat)
+
+## G5 — QA ✅ (dengan had)
+- [x] `pnpm lint`, `typecheck`, `build`, `test` (18 ujian) lulus
+- [x] Aliran penuh dalam pelayar (`pnpm test:aliran`) lulus; 360px tiada scroll mendatar
+- [x] Rahsia server tiada dalam bundle pelayar
+- [ ] **Belum: ujian pada projek Supabase SEBENAR** (Docker/Supabase tidak tersedia dalam sandbox). Lihat README.
+
+## Ditangguh (belum dibina)
+- Bayaran online automatik (ToyyibPay)
+- Cron automatik tamat tempoh (kini butang manual)
+- Pemampatan/penukaran HEIC di server (HEIC disimpan asal; thumbnail mungkin tiada di Chrome)

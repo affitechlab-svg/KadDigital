@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { prosesTamatTempoh } from "@/app/admin/tindakan";
+import { LencanaStatus } from "@/komponen/LencanaStatus";
+import type { Pesanan, StatusPesanan } from "@/lib/jenis";
+import { ciptaKlienPelayan } from "@/lib/supabase/pelayan";
+import { formatRinggit, formatTarikh } from "@/lib/util/tarikh";
+
+export const metadata = { title: "Tempahan" };
+
+const TAPIS: { nilai: StatusPesanan | "semua"; label: string }[] = [
+  { nilai: "semua", label: "Semua" },
+  { nilai: "baru", label: "Menunggu bayaran" },
+  { nilai: "aktif", label: "Aktif" },
+  { nilai: "tamat", label: "Tamat" },
+  { nilai: "batal", label: "Batal" },
+];
+
+export default async function SenaraiTempahan({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string; q?: string; diproses?: string }>;
+}) {
+  const { status = "semua", q = "", diproses } = await searchParams;
+  const sb = await ciptaKlienPelayan();
+  let kueri = sb.from("pesanan").select("*").order("tarikh_majlis", { ascending: true }).limit(200);
+  if (status !== "semua" && TAPIS.some((t) => t.nilai === status)) kueri = kueri.eq("status", status);
+  const cari = q.trim().replace(/[%,()]/g, "").slice(0, 40);
+  if (cari) kueri = kueri.or(`nama_customer.ilike.%${cari}%,tajuk_majlis.ilike.%${cari}%,kod_rujukan.ilike.%${cari}%,telefon.ilike.%${cari}%`);
+  const { data, error } = await kueri;
+  const senarai = (data ?? []) as Pesanan[];
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold">Tempahan</h1>
+          <p className="font-semibold text-dakwat-lembut">{senarai.length} tempahan dipaparkan</p>
+        </div>
+        <form action={prosesTamatTempoh}>
+          <button className="butang-kedua text-sm" title="Tamatkan pesanan yang lepas tempoh simpanan dan padam fail mereka">
+            Proses tamat tempoh
+          </button>
+        </form>
+      </div>
+
+      {diproses !== undefined && (
+        <p className="kad bg-pudina font-bold" role="status">{diproses} pesanan ditamatkan dan fail dipadam.</p>
+      )}
+      {error && <p className="ralat" role="alert">Gagal memuatkan: {error.message}</p>}
+
+      <form className="flex flex-wrap gap-2" role="search">
+        <input className="input max-w-xs" name="q" defaultValue={q} placeholder="Cari nama, majlis, kod, telefon" aria-label="Cari" />
+        <input type="hidden" name="status" value={status} />
+        <button className="butang-kedua">Cari</button>
+      </form>
+
+      <nav className="flex flex-wrap gap-2" aria-label="Tapis status">
+        {TAPIS.map((t) => (
+          <Link
+            key={t.nilai}
+            href={{ pathname: "/admin", query: { status: t.nilai, ...(q ? { q } : {}) } }}
+            className={`rounded-full border-2 px-4 py-1.5 text-sm font-bold ${status === t.nilai ? "border-dakwat bg-dakwat text-white" : "border-garis bg-permukaan"}`}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+
+      {senarai.length === 0 ? (
+        <div className="kad text-center">
+          <p className="text-4xl" aria-hidden="true">📭</p>
+          <p className="mt-2 font-bold">Tiada tempahan di sini.</p>
+          <Link href="/admin/tempahan/baru" className="butang-utama mt-4">+ Tempahan baharu</Link>
+        </div>
+      ) : (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {senarai.map((p) => (
+            <li key={p.id}>
+              <Link href={`/admin/tempahan/${p.id}`} className="kad flex flex-col gap-2 transition-shadow hover:shadow-lg">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-dakwat-lembut">{p.kod_rujukan} · {p.jenis_majlis}</p>
+                    <p className="truncate font-tajuk text-xl font-semibold">{p.tajuk_majlis}</p>
+                  </div>
+                  <LencanaStatus status={p.status} />
+                </div>
+                <p className="text-sm font-semibold text-dakwat-lembut">
+                  📅 {formatTarikh(p.tarikh_majlis)} · 👤 {p.nama_customer} · 🏷️ {p.pakej_kod} {formatRinggit(p.harga_sen)}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -169,3 +169,24 @@ Format setiap entri:
   dan `README.md` (cara pasang + cara masukkan URL gambar sebenar). Borang tempahan WhatsApp kekal.
 - Status: Siap. Disahkan XML sah dan paparan sama dengan versi HTML. **Belum diuji di Blogger
   sebenar** (perlu akaun Blogger anda).
+
+## 2026-12-01 (UTC) — Sistem operasi Guest's POV (selepas tempahan dibayar)
+- Diminta: Sistem di pihak pemilik selepas customer bayar: jana kod QR ikut tema, hantar kepada
+  customer, dan urus semuanya.
+- Dibuat: App baharu dalam folder `guests-pov/`, berasingan daripada KadDigital:
+  1. **Admin**: senarai tempahan; tempahan baharu dengan tampal mesej WhatsApp dari landing page
+     (borang terisi sendiri); butang "Tandakan dibayar" yang jana pautan upload, galeri & PIN.
+  2. **Hantar**: butang WhatsApp dengan mesej siap (pautan kad, pautan upload, galeri, PIN, tarikh tamat).
+  3. **Studio kad QR**: 6 tema (pakej Asas = kad ringkas), ubah warna & teks, muat turun PNG A6/A4
+     300dpi atau SVG. Customer juga ada halaman sendiri untuk muat turun kad.
+  4. **Tetamu**: scan QR, pilih gambar, tulis nama & caption, hantar (mesra telefon).
+  5. **Galeri tuan rumah** (dengan PIN): gambar + ucapan, sembunyi gambar, pilih 50 untuk slaid
+     (Premium), muat turun ZIP berserta senarai caption. **Slaid skrin dewan** skrin penuh.
+  6. Butang "Proses tamat tempoh" untuk padam galeri yang lepas tempoh.
+- Diuji: Aliran penuh dari log masuk admin hingga muat turun ZIP berjalan dalam browser (guna
+  Supabase tiruan), QR semua tema boleh di-scan, keselamatan database diuji (12 ujian lulus).
+  Dalam ujian saya jumpa & baiki 3 pepijat sebelum siap (paling penting: PIN hilang dari skrin
+  selepas tekan "Tandakan dibayar").
+- Status: Kod siap. **Perlu tindakan anda** sebelum guna dengan pelanggan sebenar: cipta projek
+  Supabase baharu, ikut langkah dalam `guests-pov/README.md`, dan uji sekali dengan telefon
+  sebenar. Supabase sebenar tidak dapat dijalankan dalam sandbox ini.

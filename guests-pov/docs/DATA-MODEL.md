@@ -1,0 +1,67 @@
+# Model Data — Guest's POV
+
+Migrasi: `supabase/migrations/`. Seed: `supabase/seed.sql`. Kemas kini fail ini dalam commit yang sama dengan sebarang perubahan migrasi.
+
+## Enum
+- `status_pesanan_t`: `baru` (menunggu bayaran) → `aktif` (dibayar, QR hidup) → `tamat` (fail dipadam) | `batal`
+- `jenis_media_t`: `imej` | `video`
+
+## Jadual
+
+### `pakej` (sumber tunggal harga)
+| Lajur | Jenis | Nota |
+|---|---|---|
+| kod | text PK | `asas` / `standard` / `premium` |
+| nama | text | |
+| harga_sen | int | RM29 = 2900 |
+| had_gambar | int null | null = tanpa had |
+| tempoh_simpan_hari | int | dikira dari tarikh majlis |
+| boleh_video | bool | Premium sahaja |
+| slaid_maks | int | 0 = tiada slaid; Premium = 50 |
+| kad_tema | bool | false = kad QR ringkas sahaja |
+| susunan | int | |
+
+Seed: Asas RM29 (200 gambar, 14 hari) · Standard RM99 (tanpa had, 183 hari) · Premium RM199 (tanpa had, 365 hari, video, slaid 50).
+
+### `profil`
+Admin sahaja. `id` → `auth.users`. Dicipta **manual** (tiada trigger daftar automatik).
+
+### `pesanan`
+| Lajur | Nota |
+|---|---|
+| kod_rujukan | `GP-1001`… (sequence) |
+| nama_customer, telefon | telefon format `60123456789` |
+| jenis_majlis, tajuk_majlis, tarikh_majlis, lokasi, anggaran_tetamu, catatan | |
+| pakej_kod, harga_sen | harga disalin semasa tempahan |
+| status, dibayar_pada, kaedah_bayaran | bayaran disahkan manual oleh admin |
+| tema_kod, warna (jsonb), teks_kad (jsonb) | reka bentuk kad QR |
+| slug_upload | 10 aksara, dalam QR (`/u/[slug]`) |
+| token_galeri | 24 aksara rahsia (`/g`, `/s`, `/kad`) |
+| pin_hash | `scrypt$garam$hash`, PIN tidak disimpan |
+| upload_tutup_pada | tarikh majlis + 7 hari, 23:59 MYT |
+| simpan_hingga | tarikh majlis + `tempoh_simpan_hari`, 23:59 MYT |
+
+Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan tarikh.
+
+### `gambar`
+`pesanan_id`, `laluan` (`{pesanan_id}/{uuid}.{ext}`), `laluan_kecil` (`{pesanan_id}/kecil/{uuid}.jpg`, thumbnail dari pelayar tetamu), `jenis`, `jenis_mime`, `saiz_bait`, `nama_tetamu`, `caption` (≤500), `dipilih_slaid`, `disembunyi`.
+
+### `had_kadar`
+`(kunci, tetingkap) → kiraan`. Kunci = ruang + hash IP (HMAC; IP mentah tidak disimpan).
+
+## Fungsi
+- `eh_admin()`: pengguna semasa ada `profil` admin.
+- `semak_had_kadar(kunci, had, saat)`: tetingkap tetap, atomik. **service_role sahaja.**
+- `simpan_gambar(slug, nama, caption, fail jsonb)`: kunci baris pesanan (`for update`), semak status/tarikh tutup/kuota/video/laluan, kemudian insert. Ralat: `UPLOAD_DITUTUP`, `KUOTA_PENUH`, `VIDEO_TIDAK_DIBENARKAN`, `LALUAN_TIDAK_SAH`. **service_role sahaja.**
+
+## RLS (aktif pada SEMUA jadual)
+| Jadual | anon | authenticated | Nota |
+|---|---|---|---|
+| pakej | baca | baca; tulis jika admin | |
+| profil | – | baca sendiri | |
+| pesanan, gambar | – | semua jika admin | tetamu/galeri melalui route handler server (service role) selepas slug/token/PIN disahkan |
+| had_kadar | – | – | fungsi definer sahaja |
+
+## Storan
+Bucket `gambar-majlis` (peribadi, 100MB, jenis: jpeg/png/webp/heic/heif/mp4/mov). Had imej 15MB disemak di server.
+Upload melalui *signed upload URL* yang dijana server. Paparan melalui *signed URL* (1 jam). Admin boleh baca & padam.

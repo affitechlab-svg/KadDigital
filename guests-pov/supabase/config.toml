@@ -1,0 +1,42 @@
+# Konfigurasi Supabase CLI untuk Guest's POV (projek BERASINGAN daripada KadDigital).
+# Pelabuhan 5433x supaya tidak bertembung dengan KadDigital (5432x).
+project_id = "guests-pov"
+
+[api]
+enabled = true
+port = 54331
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54332
+shadow_port = 54330
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54333
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "100MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3100"
+additional_redirect_urls = ["http://localhost:3100"]
+jwt_expiry = 3600
+# Admin sahaja — akaun dicipta manual di Studio, bukan melalui pendaftaran awam.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false

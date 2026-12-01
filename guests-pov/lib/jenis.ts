@@ -1,0 +1,70 @@
+export type KodPakej = "asas" | "standard" | "premium";
+export type StatusPesanan = "baru" | "aktif" | "tamat" | "batal";
+export type JenisMedia = "imej" | "video";
+
+export interface Pakej {
+  kod: KodPakej;
+  nama: string;
+  harga_sen: number;
+  had_gambar: number | null;
+  tempoh_simpan_hari: number;
+  boleh_video: boolean;
+  slaid_maks: number;
+  kad_tema: boolean;
+  susunan: number;
+}
+
+export interface WarnaKad {
+  latar: string;
+  utama: string;
+  aksen: string;
+}
+
+export interface TeksKad {
+  atas?: string;
+  tajuk?: string;
+  bawah?: string;
+  arahan?: string;
+}
+
+export interface Pesanan {
+  id: string;
+  kod_rujukan: string;
+  nama_customer: string;
+  telefon: string;
+  jenis_majlis: string;
+  tajuk_majlis: string;
+  tarikh_majlis: string; // YYYY-MM-DD
+  lokasi: string;
+  anggaran_tetamu: string | null;
+  catatan: string | null;
+  pakej_kod: KodPakej;
+  harga_sen: number;
+  status: StatusPesanan;
+  dibayar_pada: string | null;
+  kaedah_bayaran: string | null;
+  tema_kod: string;
+  warna: Partial<WarnaKad>;
+  teks_kad: TeksKad;
+  slug_upload: string | null;
+  token_galeri: string | null;
+  pin_hash: string | null;
+  upload_tutup_pada: string | null;
+  simpan_hingga: string | null;
+  dicipta_pada: string;
+}
+
+export interface Gambar {
+  id: string;
+  pesanan_id: string;
+  laluan: string;
+  laluan_kecil: string | null;
+  jenis: JenisMedia;
+  jenis_mime: string;
+  saiz_bait: number;
+  nama_tetamu: string;
+  caption: string | null;
+  dipilih_slaid: boolean;
+  disembunyi: boolean;
+  dicipta_pada: string;
+}

@@ -1,0 +1,169 @@
+// Ujian aliran penuh Guest's POV dalam pelayar sebenar (Playwright), guna Supabase PALSU
+// (e2e/supabase-palsu.mjs) — supaya boleh dijalankan tanpa Docker.
+// BUKAN pengganti ujian dengan Supabase sebenar (RLS/storan sebenar diuji berasingan,
+// lihat supabase/tests/ dan README).
+//
+// Guna:  pnpm test:aliran      (akan build semula app dengan env ujian)
+import { chromium } from "@playwright/test";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const AKAR = join(dirname(fileURLToPath(import.meta.url)), "..");
+const HASIL = join(AKAR, "e2e", "hasil");
+const B = "http://localhost:3100";
+const ENV = {
+  ...process.env,
+  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54331",
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "ujian",
+  SUPABASE_SERVICE_ROLE_KEY: "ujian",
+  RAHSIA_APP: "rahsia-ujian-yang-panjang-sekali-0123456789",
+  NEXT_PUBLIC_URL_APP: B,
+};
+const lapor = (...a) => console.log("✔", ...a);
+const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function semak(syarat, mesej) {
+  if (!syarat) throw new Error(mesej);
+}
+
+async function sedia(url) {
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(url)).ok) return;
+    } catch {
+      /* belum sedia */
+    }
+    await tunggu(500);
+  }
+  throw new Error(`Pelayan tidak sedia: ${url}`);
+}
+
+mkdirSync(HASIL, { recursive: true });
+console.log("Build app dengan env ujian…");
+execFileSync("pnpm", ["-s", "build"], { cwd: AKAR, env: ENV, stdio: "inherit" });
+const palsu = spawn("node", [join(AKAR, "e2e", "supabase-palsu.mjs")], { stdio: "ignore" });
+const next = spawn("pnpm", ["-s", "start"], { cwd: AKAR, env: ENV, stdio: "ignore", detached: true });
+
+// Jika versi Playwright projek berbeza daripada pelayar terpasang, tetapkan PLAYWRIGHT_EXECUTABLE_PATH.
+const b = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH || undefined });
+try {
+  await sedia(B + "/admin/masuk");
+  const ralatJs = [];
+
+  // Gambar ujian dijana oleh pelayar (tiada fail binari dalam repo)
+  const pj = await b.newPage({ viewport: { width: 800, height: 600 } });
+  const foto = [];
+  for (const [i, w] of ["#ff8c78", "#78bea0", "#9682dc"].entries()) {
+    await pj.setContent(`<body style="margin:0;background:${w};display:grid;place-items:center;height:100vh"><div style="width:300px;height:300px;border-radius:50%;background:#fff"></div></body>`);
+    const f = join(HASIL, `foto${i + 1}.jpg`);
+    await pj.screenshot({ path: f, type: "jpeg", quality: 85 });
+    foto.push(f);
+  }
+
+  // ---------- ADMIN ----------
+  const admin = await b.newContext({ viewport: { width: 1280, height: 840 }, acceptDownloads: true });
+  const a = await admin.newPage();
+  a.on("pageerror", (e) => ralatJs.push("admin: " + e.message));
+  await a.goto(B + "/admin/masuk");
+  await a.fill("#emel", "admin@guestspov.my");
+  await a.fill("#kataLaluan", "salah123");
+  await a.click('button:has-text("Masuk")');
+  await a.waitForSelector("text=E-mel atau kata laluan salah");
+  lapor("kata laluan salah ditolak");
+  await a.fill("#kataLaluan", "rahsia123");
+  await a.click('button:has-text("Masuk")');
+  await a.waitForURL(B + "/admin");
+  lapor("log masuk admin");
+
+  await a.click("text=+ Tempahan");
+  const mesej = ["*TEMPAHAN BAHARU — Guest's POV*", "", "*Pakej:* Premium (RM199)", "", "*Nama:* Siti Aminah", "*Telefon:* 012-345 6789", "", "*Jenis majlis:* Perkahwinan", "*Nama majlis:* Aisyah & Hakim", "*Tarikh:* 14 Mac 2027", "*Lokasi:* Dewan Seri Melati, Shah Alam", "*Anggaran tetamu:* 300 – 700", "", "*Catatan:* Tema sage green"].join("\n");
+  await a.fill('textarea[aria-label="Mesej tempahan WhatsApp"]', mesej);
+  await a.click("text=Isi borang dari mesej");
+  await a.waitForSelector("text=9 medan diisi");
+  semak((await a.inputValue("#f-tarikh_majlis")) === "2027-03-14" && (await a.isChecked("input[value=premium]")), "hurai mesej gagal");
+  lapor("tampal mesej WhatsApp -> borang diisi");
+  await a.click("text=Simpan tempahan");
+  await a.waitForURL(/tempahan\/[0-9a-f-]{36}$/);
+  const idPesanan = a.url().split("/").pop();
+  lapor("tempahan disimpan");
+
+  await a.click("text=Tandakan dibayar & aktifkan");
+  await a.waitForSelector("text=Pesanan diaktifkan");
+  const pin = (await a.textContent("p.tracking-\\[0\\.3em\\]")).trim();
+  const wa = await a.getAttribute('a:has-text("via WhatsApp")', "href");
+  const teks = decodeURIComponent(wa.split("text=")[1]);
+  semak(/^\d{6}$/.test(pin) && wa.startsWith("https://wa.me/60123456789") && teks.includes(pin), "mesej hantar tidak lengkap");
+  const slug = teks.match(/\/u\/([a-z2-9]{10})/)[1];
+  const token = teks.match(/\/g\/([A-Za-z0-9]{24})/)[1];
+  lapor("dibayar: PIN dipapar & mesej WhatsApp lengkap");
+
+  await a.goto(B + `/admin/tempahan/${idPesanan}/kad`);
+  await a.click('button:has-text("Emas Klasik")');
+  await a.click("text=Simpan reka bentuk");
+  await a.waitForSelector("text=Reka bentuk kad disimpan");
+  const [dl] = await Promise.all([a.waitForEvent("download", { timeout: 60000 }), a.click('button:has-text("Kad meja A6 (PNG)")')]);
+  await dl.saveAs(join(HASIL, "kad-A6.png"));
+  lapor("studio: tema disimpan & PNG A6 dimuat turun");
+
+  // ---------- TETAMU (telefon) ----------
+  const tel = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const t = await tel.newPage();
+  t.on("pageerror", (e) => ralatJs.push("tetamu: " + e.message));
+  await t.goto(B + "/u/" + slug);
+  await t.setInputFiles("#pilih-fail", foto);
+  await t.fill("#nama", "Mak Long Ros");
+  await t.fill("#caption", "Selamat pengantin baru! 🤍");
+  await t.click('button:has-text("Hantar 🚀")');
+  await t.waitForSelector("text=Terima kasih, Mak Long Ros!", { timeout: 30000 });
+  lapor("tetamu: 3 gambar + caption dihantar");
+
+  // ---------- GALERI ----------
+  const g = await tel.newPage();
+  g.on("pageerror", (e) => ralatJs.push("galeri: " + e.message));
+  await g.goto(B + "/g/" + token);
+  await g.fill("#pin", pin === "000000" ? "111111" : "000000");
+  await g.click("text=Buka galeri");
+  await g.waitForSelector("text=PIN salah");
+  await g.fill("#pin", pin);
+  await g.click("text=Buka galeri");
+  await g.waitForSelector("text=3 gambar");
+  lapor("galeri: PIN salah ditolak, PIN betul dibuka");
+  await g.click('button:has-text("☆ Slaid") >> nth=0');
+  await g.waitForSelector("text=⭐ Dalam slaid");
+  const kuki = (await tel.cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
+  const zip = await fetch(B + `/api/galeri/zip?token=${token}`, { headers: { cookie: kuki } });
+  const failZip = join(HASIL, "galeri.zip");
+  writeFileSync(failZip, Buffer.from(await zip.arrayBuffer()));
+  try {
+    semak(execFileSync("unzip", ["-t", failZip]).toString().includes("No errors"), "ZIP rosak");
+    lapor("ZIP sah");
+  } catch (e) {
+    if (e.code === "ENOENT") console.log("(unzip tiada — langkau semakan ZIP)");
+    else throw e;
+  }
+  semak((await fetch(B + `/api/galeri/zip?token=${token}`)).status === 401, "ZIP tanpa PIN tidak disekat");
+  lapor("ZIP tanpa PIN disekat (401)");
+
+  for (const u of ["/u/" + slug, "/kad/" + token, "/g/" + token, "/admin/masuk"]) {
+    const c = await b.newContext({ viewport: { width: 360, height: 800 } });
+    await c.addCookies(await tel.cookies());
+    const p = await c.newPage();
+    await p.goto(B + u);
+    const w = await p.evaluate(() => document.documentElement.scrollWidth);
+    semak(w <= 360, `${u} melebar pada 360px (${w}px)`);
+    await c.close();
+  }
+  lapor("tiada scroll mendatar pada 360px");
+  semak(ralatJs.length === 0, "Ralat JS: " + ralatJs.join(" | "));
+  console.log("\nSEMUA LANGKAH LULUS ✅");
+} finally {
+  await b.close();
+  palsu.kill();
+  try {
+    process.kill(-next.pid);
+  } catch {
+    next.kill();
+  }
+}

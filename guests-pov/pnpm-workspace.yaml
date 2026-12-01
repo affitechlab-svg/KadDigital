@@ -1,0 +1,4 @@
+# Projek berdiri sendiri — fail ini menghalang pnpm daripada guna workspace root KadDigital.
+ignoredBuiltDependencies:
+  - esbuild
+  - unrs-resolver

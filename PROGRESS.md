@@ -127,6 +127,8 @@ ini tetap (kunci demo piawai Supabase untuk pembangunan tempatan).
 
 ## Luar fasa
 - ✅ Landing page statik Guest's POV (`landing/guests-pov/index.html`)
+- ✅ Templat Blogger XML Guest's POV (`landing/guests-pov/blogger/`)
+- 🔄 Sistem operasi Guest's POV (`guests-pov/`): kod siap & diuji dengan Supabase tiruan; **perlu ujian pada Supabase sebenar** (lihat `guests-pov/PROGRESS.md`)
 
 ---
 

@@ -279,3 +279,32 @@
   360/390/1280px, borang (6 ralat, ringkasan RM199, link wa.me/601136898377), tiada ralat JS.
 - **Belum siap / TODO:** uji upload sebenar di Blogger (perlu akaun pemilik).
 - **Beza dari dokumen:** tiada
+
+## [2026-12-01 06:00] — Guest's POV: sistem operasi (admin, kad QR, upload tetamu, galeri)
+- **Fasa:** luar fasa (Guest's POV G0–G5, lihat `guests-pov/PROGRESS.md`)
+- **Buat apa:** App Next.js 15 + Supabase berasingan dalam `guests-pov/`. Admin (tempahan,
+  hurai mesej WhatsApp, sahkan bayaran manual → slug/token/PIN scrypt), studio kad QR (6 tema SVG,
+  eksport PNG di pelayar dengan fon terbenam), upload tetamu (signed upload URL, thumbnail pelayar,
+  kuota dikunci `simpan_gambar` for update, rate-limit HMAC-IP), galeri PIN (kuki HMAC 7 hari),
+  ZIP strim mod store (penulis sendiri), slaid Premium.
+- **Fail disentuh:** `guests-pov/**` (baharu, 81 fail), `tsconfig.json`, `eslint.config.mjs`,
+  `vitest.config.ts` (root: kecualikan `guests-pov/` & `landing/`), `WORK-LOG.md`, `PROGRESS.md`,
+  `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** `guests-pov/supabase/migrations/20261201000001`–`…05` (projek Supabase BERASINGAN)
+- **Env baru:** (guests-pov) `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+  `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_URL_APP`, `RAHSIA_APP`
+- **Diuji:**
+  - guests-pov: `lint`/`typecheck`/`build` lulus; `test` lulus (18 ujian unit)
+  - Migrasi + 12 ujian RLS/kuota/had kadar pada Postgres 16 tulen + stub (`supabase/tests/jalan-ujian-sql.sh`)
+  - Aliran penuh Playwright dengan Supabase palsu (`pnpm test:aliran`) lulus: log masuk, hurai WhatsApp,
+    bayar → PIN, studio → PNG 1240×1753, upload 3 gambar, PIN salah/betul, slaid, ZIP `unzip -t`
+    (saiz fail = asal), ZIP tanpa kuki 401, 360px tiada scroll mendatar, tiada ralat JS
+  - QR 7 tema + PNG dinyahkod OpenCV → URL tepat
+  - Rahsia tiada dalam `.next/static`
+  - Root KadDigital: `lint`/`typecheck`/`test`/`build` masih lulus
+- **Belum siap / TODO:** uji pada projek Supabase sebenar (Docker disekat sandbox); cron tamat tempoh;
+  ToyyibPay; HEIC tiada thumbnail di Chrome (fail asal tetap disimpan).
+- **Beza dari dokumen:**
+  - Pelan menyebut status `dibayar`; dilaksana sebagai `baru → aktif` (dibayar_pada direkod) kerana bayaran manual terus mengaktifkan.
+  - PNG dijana di pelayar, bukan `sharp` di server (fon Google tidak tersedia pada librsvg server); `sharp` dibuang.
+  - Pakej `qrcode` ditambah (diluluskan pemilik).

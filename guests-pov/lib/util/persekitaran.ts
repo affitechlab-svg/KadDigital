@@ -1,0 +1,16 @@
+export function urlApp(): string {
+  return (process.env.NEXT_PUBLIC_URL_APP ?? "http://localhost:3100").replace(/\/$/, "");
+}
+
+export function rahsiaApp(): string {
+  const r = process.env.RAHSIA_APP;
+  if (!r || r.length < 32) throw new Error("RAHSIA_APP mesti ditetapkan (>= 32 aksara)");
+  return r;
+}
+
+export const pautan = {
+  upload: (slug: string) => `${urlApp()}/u/${slug}`,
+  galeri: (token: string) => `${urlApp()}/g/${token}`,
+  kad: (token: string) => `${urlApp()}/kad/${token}`,
+  slaid: (token: string) => `${urlApp()}/s/${token}`,
+};
