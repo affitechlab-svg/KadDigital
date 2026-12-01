@@ -125,6 +125,9 @@ ini tetap (kunci demo piawai Supabase untuk pembangunan tempatan).
 ## Fasa 10 — Deploy production
 ⬜ Belum Mula — `kaddigital.my` hidup, bayaran live.
 
+## Luar fasa
+- ✅ Landing page statik Guest's POV (`landing/guests-pov/index.html`)
+
 ---
 
 **Nota database:** Fasa 0–3 guna **dummy/fixture data** sahaja (tiada Supabase). Supabase sebenar disambung mula Fasa 4 (lokal dahulu), baru cloud di Fasa 9.

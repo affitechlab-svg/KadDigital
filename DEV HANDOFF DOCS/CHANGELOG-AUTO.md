@@ -197,3 +197,17 @@
   `04-DATA-MODEL.md §6.5` sebut ".env.local sahaja" — keputusan & sebab dicatat penuh
   dalam `DEV HANDOFF DOCS/SOALAN.md` (S-002), tanda `// TODO(putus): S-002` dalam
   `seed.sql`.
+
+## [2026-12-01 00:00] — Landing page statik "Guest's POV"
+- **Fasa:** luar fasa
+- **Buat apa:** Landing page HTML berdiri sendiri untuk produk Guest's POV (kod QR majlis,
+  tetamu muat naik gambar + caption ke galeri online). CSS/JS inline, font Google Fonts,
+  ilustrasi CSS/SVG inline. JS bina link `wa.me` ikut `data-pakej`.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `WORK-LOG.md`, `PROGRESS.md`,
+  `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** Playwright Chromium pada 360/390/1280px, `scrollWidth == clientWidth` (tiada
+  scroll mendatar), semakan visual screenshot, dan link WhatsApp terbentuk betul dengan nama pakej.
+- **Belum siap / TODO:** nombor WhatsApp sebenar (`NOMBOR_WA`), sahkan harga, ganti testimoni placeholder.
+- **Beza dari dokumen:** tiada (di luar skop app KadDigital, tidak menyentuh `app/` atau DB)

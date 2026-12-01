@@ -111,3 +111,15 @@ Format setiap entri:
   tiada dalam sandbox ini. Anda perlu jalankan `supabase start` di komputer sendiri dan
   ikut langkah pengesahan dalam `PROGRESS.md` sebelum Fasa 4 ditanda 100% siap. Semua
   had & sebab dicatat jelas dalam `PROGRESS.md` dan `CHANGELOG-AUTO.md`.
+
+## 2026-12-01 (UTC)
+- Diminta: Landing page HTML untuk perniagaan baharu **Guest's POV**. Tuan rumah beli
+  kod QR untuk diletak di majlis, tetamu scan dan hantar gambar berserta **caption/ucapan**,
+  dan semuanya disimpan dalam galeri online.
+- Dibuat: Satu fail `landing/guests-pov/index.html` (berdiri sendiri, tiada kaitan dengan
+  app KadDigital). Kandungan: hero dengan gambaran kod QR dan skrin upload (nama + caption),
+  masalah vs penyelesaian, 3 langkah, sorotan caption, 8 ciri, jenis majlis, 3 pakej harga
+  (Asas RM49 / Standard RM99 / Premium RM199, harga cadangan), testimoni contoh, FAQ, dan
+  butang WhatsApp (termasuk butang terapung). Diuji pada lebar 360px, 390px dan 1280px.
+- Status: Siap. **Perlu tindakan anda:** tukar nombor WhatsApp `60XXXXXXXXX`, sahkan harga,
+  dan ganti testimoni contoh dengan testimoni sebenar.
