@@ -499,3 +499,19 @@
   - Production: anon→log_akses_galeri ditolak; padam tanpa kuki 401; sokongan tanpa kuki 403; `/g` minta PIN
 - **Belum siap / TODO:** uji [P] dari telefon pemilik
 - **Beza dari dokumen:** tiada (PRD/DATA-MODEL/AC dikemas kini dalam commit sama)
+
+## [2026-12-02 11:00] — Guest's POV: video motion penerangan 9:16
+- **Fasa:** luar fasa
+- **Buat apa:**
+  - `explainer.html` dengan `render(t)` deterministik (6 babak); `jana-video.mjs` merender 900 bingkai
+    (Playwright, JPEG) dan menyusun dengan ffmpeg (libx264 CRF21 yuv420p faststart + AAC 160k).
+  - `jana-muzik.py` (numpy): pop 100 BPM C–G–Am–F, arpeggio/pad/bass/kick/hi-hat, fade.
+  - Simbol SVG disuntik daripada `landing/guests-pov/index.html`.
+- **Fail disentuh:** `landing/guests-pov/video/{explainer.html,jana-video.mjs,jana-muzik.py,README.md,.gitignore,guests-pov-explainer-9x16.mp4}`,
+  `guests-pov/WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** ffprobe 1080×1920 h264 30fps 30.000s + aac 44.1k; volumedetect mean −16.1dB max −1.9dB;
+  bingkai diekstrak dari MP4 disemak visual; tiada ralat JS semasa render.
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

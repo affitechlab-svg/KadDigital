@@ -90,3 +90,13 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - Ujian SQL jadual log lulus.
   - Production: migrasi 0009, padam/suis tanpa PIN ditolak, galeri minta PIN.
 - Status: Siap. Upload semula XML landing ke Blogger.
+
+## 2026-12-02 — Video motion penerangan servis
+- Diminta: Video motion untuk terangkan Guest's POV kepada customer.
+- Dibuat: Video menegak 9:16, 30 saat, dengan muzik latar ceria (dijana sendiri, bebas hak cipta):
+  hook "Psst…", masalah gambar tenggelam dalam WhatsApp, logo, 3 langkah (QR → upload + caption → galeri PIN),
+  6 kelebihan, harga & butang tempah WhatsApp. Fail: `landing/guests-pov/video/guests-pov-explainer-9x16.mp4` (3.3MB).
+  Boleh dijana semula selepas tukar teks/harga (lihat README video).
+- Diuji: 1080×1920, 30fps, 30.0s, audio AAC (purata −16dB, puncak −1.9dB); semakan bingkai daripada MP4 sebenar;
+  teks dalam zon selamat Reels/TikTok.
+- Status: Siap.
