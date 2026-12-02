@@ -42,6 +42,7 @@ const laluan = z.string().regex(/^[0-9a-f-]{36}\/(kecil\/)?[0-9a-f-]{36}\.[a-z0-
 export const skemaSahUpload = z.object({
   slug,
   nama_tetamu: z.string().trim().min(1, "Sila tulis nama anda").max(60, "Nama terlalu panjang"),
+  // Caption peringkat atas: keserasian lama (digunakan jika fail tiada caption sendiri).
   caption: z.string().trim().max(500, "Caption maksimum 500 aksara").default(""),
   fail: z
     .array(
@@ -50,6 +51,7 @@ export const skemaSahUpload = z.object({
         laluan_kecil: laluan.nullable(),
         jenis_mime: z.enum(MIME),
         saiz: z.number().int().positive(),
+        caption: z.string().trim().max(500, "Caption maksimum 500 aksara").default(""),
       }),
     )
     .min(1)

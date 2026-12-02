@@ -114,10 +114,11 @@ try {
   await t.goto(B + "/u/" + slug);
   await t.setInputFiles("#pilih-fail", foto);
   await t.fill("#nama", "Mak Long Ros");
-  await t.fill("#caption", "Selamat pengantin baru! 🤍");
+  const caption = ["Selamat pengantin baru! 🤍", "Geng asrama reunion terus 😂", ""];
+  for (const [i, c] of caption.entries()) if (c) await t.fill(`#caption-${i + 1}`, c);
   await t.click('button:has-text("Hantar 🚀")');
   await t.waitForSelector("text=Terima kasih, Mak Long Ros!", { timeout: 30000 });
-  lapor("tetamu: 3 gambar + caption dihantar");
+  lapor("tetamu: 3 gambar dengan caption berasingan dihantar");
 
   // ---------- GALERI ----------
   const g = await tel.newPage();
@@ -129,6 +130,9 @@ try {
   await g.fill("#pin", pin);
   await g.click("text=Buka galeri");
   await g.waitForSelector("text=3 gambar");
+  semak((await g.textContent("main")).includes("2 ucapan"), "kiraan ucapan bukan 2");
+  for (const c of caption.filter(Boolean)) semak(await g.isVisible(`text=${c}`), `caption hilang: ${c}`);
+  lapor("galeri: setiap gambar papar caption sendiri (2 ucapan, 1 tanpa caption)");
   lapor("galeri: PIN salah ditolak, PIN betul dibuka");
   await g.click('button:has-text("☆ Slaid") >> nth=0');
   await g.waitForSelector("text=⭐ Dalam slaid");

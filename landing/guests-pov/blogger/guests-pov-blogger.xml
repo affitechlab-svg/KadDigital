@@ -608,7 +608,7 @@ body{margin:0!important}
       <p class="lead">Semasa muat naik, tetamu boleh menulis caption, cerita di sebalik gambar atau doa untuk anda. Galeri anda jadi seperti buku tetamu digital yang penuh kenangan.</p>
       <ul class="checks">
         <li>Caption dan nama tetamu dipaparkan di bawah setiap gambar</li>
-        <li>Tetamu boleh hantar beberapa gambar sekali gus dengan satu ucapan</li>
+        <li>Tetamu boleh hantar beberapa gambar sekali gus, setiap satu dengan caption sendiri</li>
         <li>Muat turun ZIP termasuk fail senarai caption, sesuai untuk album bercetak</li>
       </ul>
     </div>

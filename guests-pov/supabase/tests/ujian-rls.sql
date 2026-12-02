@@ -26,6 +26,10 @@ reset role; set role anon; select count(*) as anon_pakej from pakej; reset role;
 set role service_role;
 select simpan_gambar('slugA','Mak Long','Tahniah!','[{"laluan":"11111111-1111-1111-1111-111111111111/a.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100},{"laluan":"11111111-1111-1111-1111-111111111111/b.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100}]');
 select simpan_gambar('slugA','Pak Su',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/c.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100}]');
+\echo '--- 7b. caption berbeza setiap gambar (jangka 2 baris dengan caption berbeza)'
+update pakej set had_gambar = null where kod='asas';
+select simpan_gambar('slugA','Mak Ngah','Lalai','[{"laluan":"11111111-1111-1111-1111-111111111111/d.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100,"caption":"Gambar pelamin"},{"laluan":"11111111-1111-1111-1111-111111111111/e.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100,"caption":""}]');
+select right(laluan,5) as fail, caption from gambar where nama_tetamu='Mak Ngah' order by laluan;
 \echo '--- 8. video pada pakej Asas (jangka VIDEO_TIDAK_DIBENARKAN)'
 update pakej set had_gambar = null where kod='asas';
 select simpan_gambar('slugA','Pak Su',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/v.mp4","jenis":"video","jenis_mime":"video/mp4","saiz_bait":100}]');

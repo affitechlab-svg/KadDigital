@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       await buangYangBelumDaftar(sb, semuaLaluan);
       return jawapanRalat("Upload tidak lengkap atau fail terlalu besar. Sila cuba lagi.", 400);
     }
-    disahkan.push({ laluan: f.laluan, laluan_kecil: f.laluan_kecil, jenis: jenisDariMime(f.jenis_mime), jenis_mime: f.jenis_mime, saiz_bait: saiz });
+    disahkan.push({ laluan: f.laluan, laluan_kecil: f.laluan_kecil, jenis: jenisDariMime(f.jenis_mime), jenis_mime: f.jenis_mime, saiz_bait: saiz, caption: f.caption });
   }
 
   const { data, error } = await sb.rpc("simpan_gambar", {

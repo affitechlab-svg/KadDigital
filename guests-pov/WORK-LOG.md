@@ -37,3 +37,17 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   Kata laluan hanya diketahui pemilik.
 - Diuji: 1 admin dalam `profil`; e-mel disahkan.
 - Status: Pemilik boleh log masuk di https://guests-pov.vercel.app/admin. Seterusnya: ujian majlis sebenar (AC [P]).
+
+## 2026-12-02 — Caption berasingan untuk setiap gambar
+- Diminta: Semasa ujian G7, 3 gambar hanya ada satu kotak caption. Mahu caption berbeza untuk setiap gambar;
+  nama cukup sekali.
+- Dibuat:
+  - Halaman upload tetamu kini ada **Nama** sekali di atas, dan **setiap gambar ada kotak caption sendiri**
+    di sebelah gambarnya (pilihan).
+  - Database dikemas kini (migrasi 0007) dan app dideploy semula.
+  - Ayat landing page dikemas kini: "…setiap satu dengan caption sendiri" (XML Blogger dijana semula).
+- Diuji:
+  - Ujian aliran penuh: 3 gambar, 2 dengan caption berbeza, 1 tanpa caption; galeri papar betul.
+  - Ujian SQL: caption setiap gambar disimpan.
+  - Production: migrasi berjaya, keselamatan kekal; borang baharu hidup.
+- Status: Siap. Sila uji semula langkah 5–6 G7 dari telefon. Upload semula XML landing page ke Blogger.

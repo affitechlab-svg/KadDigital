@@ -119,7 +119,7 @@ function rpc(res, nama, a) {
     const p = db.pesanan.find((x) => x.slug_upload === a.p_slug);
     if (!p || p.status !== "aktif") return hantar(res, 400, { message: "UPLOAD_DITUTUP" });
     for (const f of a.p_fail) {
-      db.gambar.push(lalai("gambar", { pesanan_id: p.id, laluan: f.laluan, laluan_kecil: f.laluan_kecil, jenis: f.jenis, jenis_mime: f.jenis_mime, saiz_bait: f.saiz_bait, nama_tetamu: a.p_nama_tetamu, caption: a.p_caption || null }));
+      db.gambar.push(lalai("gambar", { pesanan_id: p.id, laluan: f.laluan, laluan_kecil: f.laluan_kecil, jenis: f.jenis, jenis_mime: f.jenis_mime, saiz_bait: f.saiz_bait, nama_tetamu: a.p_nama_tetamu, caption: (f.caption || '').trim() || a.p_caption || null }));
     }
     return hantar(res, 200, a.p_fail.length);
   }

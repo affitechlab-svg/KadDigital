@@ -52,7 +52,7 @@ Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan
 ## Fungsi
 - `eh_admin()`: pengguna semasa ada `profil` admin.
 - `semak_had_kadar(kunci, had, saat)`: tetingkap tetap, atomik. **service_role sahaja.**
-- `simpan_gambar(slug, nama, caption, fail jsonb)`: kunci baris pesanan (`for update`), semak status/tarikh tutup/kuota/video/laluan, kemudian insert. Ralat: `UPLOAD_DITUTUP`, `KUOTA_PENUH`, `VIDEO_TIDAK_DIBENARKAN`, `LALUAN_TIDAK_SAH`. **service_role sahaja.**
+- `simpan_gambar(slug, nama, caption, fail jsonb)` (dikemas kini 0007: `caption` dibaca dari **setiap item** `fail`; parameter `caption` = lalai jika item kosong): kunci baris pesanan (`for update`), semak status/tarikh tutup/kuota/video/laluan, kemudian insert. Ralat: `UPLOAD_DITUTUP`, `KUOTA_PENUH`, `VIDEO_TIDAK_DIBENARKAN`, `LALUAN_TIDAK_SAH`. **service_role sahaja.**
 
 ## Kebenaran (migrasi 20261202000006)
 Supabase memberi kebenaran lalai kepada `anon`/`authenticated` untuk setiap objek baharu dalam `public`.

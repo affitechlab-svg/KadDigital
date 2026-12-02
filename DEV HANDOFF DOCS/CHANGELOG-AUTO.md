@@ -425,3 +425,23 @@
   `git grep` tiada JWT/token dalam repo.
 - **Belum siap / TODO:** G7 akaun admin + ujian [P]; 2FA Vercel disyorkan.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 08:00] — Guest's POV: caption setiap gambar
+- **Fasa:** luar fasa (Guest's POV G7 maklum balas)
+- **Buat apa:**
+  - `UploadTetamu` + komponen baharu `KadPilihan` (caption per fail, nama sekali).
+  - `skemaSahUpload.fail[].caption`; route hantar caption per item.
+  - Migrasi 0007 `create or replace simpan_gambar`: `coalesce(item.caption, p_caption)`, GRANT eksplisit.
+  - Palsu + aliran e2e dikemas kini; salinan landing page + XML.
+- **Fail disentuh:** `guests-pov/komponen/tetamu/{UploadTetamu,KadPilihan}.tsx`, `guests-pov/lib/skema/upload.ts`,
+  `guests-pov/app/api/upload/sah/route.ts`, `guests-pov/supabase/migrations/20261202000007_caption_setiap_gambar.sql`,
+  `guests-pov/supabase/tests/ujian-rls.sql`, `guests-pov/e2e/{supabase-palsu,jalan-aliran}.mjs`, `guests-pov/docs/DATA-MODEL.md`,
+  `guests-pov/WORK-LOG.md`, `landing/guests-pov/index.html`, `landing/guests-pov/blogger/guests-pov-blogger.xml`
+- **Migrasi DB:** `20261202000007_caption_setiap_gambar.sql` (dijalankan di production)
+- **Env baru:** tiada
+- **Diuji:**
+  - lint/typecheck lulus; `pnpm test` 18 lulus; `jalan-ujian-sql.sh` (7b caption per fail + fallback lalai)
+  - `pnpm test:aliran` semua lulus (2 ucapan, 1 tanpa caption)
+  - Production: has_function_privilege anon/authenticated = false; deploy READY; `/u/<slug>` papar borang baharu
+- **Belum siap / TODO:** pemilik uji semula dari telefon
+- **Beza dari dokumen:** tiada

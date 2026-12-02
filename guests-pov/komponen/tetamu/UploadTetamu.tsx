@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { MAKS_FAIL_SEKALI, MIME_IMEJ, MIME_VIDEO, hadSaiz } from "@/lib/skema/upload";
 import { ciptaKlienPelayar } from "@/lib/supabase/pelayar";
 import { janaKecil, serentak } from "@/lib/tetamu/kecil";
+import { KadPilihan } from "@/komponen/tetamu/KadPilihan";
 
 const BUCKET = "gambar-majlis";
 
 interface Pilihan {
   fail: File;
   url: string;
+  caption: string;
 }
 
 interface Prop {
@@ -23,7 +25,6 @@ type Tahap = "pilih" | "hantar" | "siap";
 export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
   const [pilihan, setPilihan] = useState<Pilihan[]>([]);
   const [nama, setNama] = useState("");
-  const [caption, setCaption] = useState("");
   const [ralat, setRalat] = useState<string | null>(null);
   const [tahap, setTahap] = useState<Tahap>("pilih");
   const [kemajuan, setKemajuan] = useState({ siap: 0, jumlah: 0 });
@@ -49,13 +50,17 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
         setRalat(`"${f.name}" terlalu besar (maks ${hadSaiz(mime) / 1024 / 1024}MB).`);
         continue;
       }
-      baru.push({ fail: mime === f.type ? f : new File([f], f.name, { type: mime }), url: URL.createObjectURL(f) });
+      baru.push({ fail: mime === f.type ? f : new File([f], f.name, { type: mime }), url: URL.createObjectURL(f), caption: "" });
     }
     const gabung = [...pilihan, ...baru];
     if (gabung.length > had) setRalat(`Maksimum ${had} fail sekali hantar.`);
     gabung.slice(had).forEach((p) => URL.revokeObjectURL(p.url));
     setPilihan(gabung.slice(0, had));
     if (input.current) input.current.value = "";
+  }
+
+  function ubahCaption(i: number, v: string) {
+    setPilihan((s) => s.map((p, n) => (n === i ? { ...p, caption: v } : p)));
   }
 
   function buang(i: number) {
@@ -94,7 +99,7 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
             if (!uk.error) laluanKecil = t.kecil.laluan;
           }
           setKemajuan((s) => ({ ...s, siap: s.siap + 1 }));
-          return { laluan: t.laluan, laluan_kecil: laluanKecil, jenis_mime: p.fail.type, saiz: p.fail.size };
+          return { laluan: t.laluan, laluan_kecil: laluanKecil, jenis_mime: p.fail.type, saiz: p.fail.size, caption: p.caption.trim() };
         }),
         3,
       );
@@ -102,14 +107,13 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
       const sah = await fetch("/api/upload/sah", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug, nama_tetamu: nama.trim(), caption: caption.trim(), fail: disahkan }),
+        body: JSON.stringify({ slug, nama_tetamu: nama.trim(), fail: disahkan }),
       });
       const dataSah = (await sah.json()) as { ralat?: string };
       if (!sah.ok) throw new Error(dataSah.ralat ?? "Gagal menyimpan.");
       setTahap("siap");
       pilihan.forEach((p) => URL.revokeObjectURL(p.url));
       setPilihan([]);
-      setCaption("");
     } catch (err) {
       setRalat(err instanceof Error ? err.message : "Ralat tidak dijangka.");
       setTahap("pilih");
@@ -130,24 +134,33 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
   const sibuk = tahap === "hantar";
   return (
     <form onSubmit={hantar} className="flex flex-col gap-4" noValidate>
+      <div className="kad">
+        <label className="label" htmlFor="nama">Nama anda *</label>
+        <input id="nama" className="input" value={nama} onChange={(e) => setNama(e.target.value)} maxLength={60} autoComplete="name" disabled={sibuk} placeholder="cth: Mak Long Ros" />
+        <p className="mt-1 text-xs font-semibold text-dakwat-lembut">Nama ini dipaparkan pada semua gambar yang anda hantar.</p>
+      </div>
+
       <div className="kad flex flex-col gap-3">
         <input ref={input} id="pilih-fail" type="file" multiple accept={terima.join(",")} className="sr-only" onChange={(e) => tambah(e.target.files)} disabled={sibuk} />
         {pilihan.length > 0 && (
-          <ul className="grid grid-cols-3 gap-2">
-            {pilihan.map((p, i) => (
-              <li key={p.url} className="relative aspect-square overflow-hidden rounded-xl bg-pic">
-                {p.fail.type.startsWith("video/") ? (
-                  <video src={p.url} className="h-full w-full object-cover" muted playsInline />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element -- pratonton blob tempatan
-                  <img src={p.url} alt="" className="h-full w-full object-cover" />
-                )}
-                {!sibuk && (
-                  <button type="button" onClick={() => buang(i)} aria-label={`Buang ${p.fail.name}`} className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full bg-dakwat/80 text-sm font-bold text-white">✕</button>
-                )}
-              </li>
-            ))}
-          </ul>
+          <>
+            <p className="text-sm font-bold">Tulis caption untuk setiap gambar 💌</p>
+            <ul className="flex flex-col gap-2">
+              {pilihan.map((p, i) => (
+                <KadPilihan
+                  key={p.url}
+                  url={p.url}
+                  jenisMime={p.fail.type}
+                  namaFail={p.fail.name}
+                  no={i + 1}
+                  caption={p.caption}
+                  sibuk={sibuk}
+                  onCaption={(v) => ubahCaption(i, v)}
+                  onBuang={() => buang(i)}
+                />
+              ))}
+            </ul>
+          </>
         )}
         <label htmlFor="pilih-fail" className={`butang-kedua cursor-pointer ${sibuk ? "pointer-events-none opacity-50" : ""}`}>
           📷 {pilihan.length ? "Tambah lagi" : bolehVideo ? "Pilih gambar / video" : "Pilih gambar"}
@@ -155,18 +168,6 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
         <p className="text-center text-xs font-semibold text-dakwat-lembut">
           Maks {had} fail sekali hantar{baki !== null ? ` · ${baki} lagi boleh dihantar untuk majlis ini` : ""}
         </p>
-      </div>
-
-      <div className="kad flex flex-col gap-3">
-        <div>
-          <label className="label" htmlFor="nama">Nama anda *</label>
-          <input id="nama" className="input" value={nama} onChange={(e) => setNama(e.target.value)} maxLength={60} autoComplete="name" disabled={sibuk} placeholder="cth: Mak Long Ros" />
-        </div>
-        <div>
-          <label className="label" htmlFor="caption">Caption / ucapan untuk tuan rumah</label>
-          <textarea id="caption" className="input min-h-28" value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={500} disabled={sibuk} placeholder="cth: Selamat pengantin baru! Semoga bahagia hingga ke Jannah 🤍" />
-          <p className="mt-1 text-right text-xs font-semibold text-dakwat-lembut">{caption.length}/500</p>
-        </div>
       </div>
 
       {ralat && <p className="kad border-bahaya bg-pic/40 font-bold text-bahaya" role="alert">{ralat}</p>}
