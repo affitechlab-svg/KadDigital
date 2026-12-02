@@ -326,3 +326,21 @@
   `wa.me/601136898377` dengan teks betul (em-dash dinyahkod), tiada ralat JS.
 - **Belum siap / TODO:** pengesahan upload sebenar di Blogger oleh pemilik (tidak boleh dari sandbox).
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 02:00] — Guest's POV: ubah salinan landing page + jana semula XML
+- **Fasa:** luar fasa
+- **Buat apa:**
+  - H1 → "Digital photobook by guest" (highlight pada "photobook"); tambah `.lead.tagline` (Caveat)
+    "Gambar adalah cerita. Cerita dari tetamu juga ada kenangan indah."
+  - H2 Ciri → "POV tetamu, kenangan anda."
+  - FAQ baharu (pertama): jurugambar vs Guest's POV
+  - `<title>` dikemas kini
+  - Jana semula `guests-pov-blogger.xml`
+- **Fail disentuh:** `landing/guests-pov/index.html`, `landing/guests-pov/blogger/guests-pov-blogger.xml`,
+  `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** `xmllint` lulus, fail ASCII tulen; render Playwright 360/390/1280px tiada scroll mendatar;
+  borang → `wa.me/601136898377`, tiada ralat JS; semakan visual hero.
+- **Belum siap / TODO:** deploy sistem `guests-pov/` (token Supabase/Vercel ditangguhkan oleh pemilik).
+- **Beza dari dokumen:** tiada

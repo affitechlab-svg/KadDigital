@@ -201,3 +201,17 @@ Format setiap entri:
   mesej ralat tepat.
 - Status: Siap. Rupa page tidak berubah dan borang WhatsApp masih betul. **Belum diuji di Blogger
   sebenar** (tidak boleh dari sandbox). Sila cuba fail ujian dahulu, sebaiknya dari komputer.
+
+## 2026-12-02 (UTC) — Ubah ayat landing page Guest's POV
+- Diminta: Tukar tagline utama, tambah ayat cerita, tukar tajuk Ciri, tambah soalan FAQ tentang jurugambar,
+  dan jana semula XML Blogger.
+- Dibuat:
+  - Tajuk utama kini **"Digital photobook by guest"**, dengan ayat tulisan tangan di bawahnya:
+    "Gambar adalah cerita. Cerita dari tetamu juga ada kenangan indah."
+  - Tajuk bahagian Ciri: **"POV tetamu, kenangan anda."**
+  - FAQ baharu di atas sekali: **"Saya dah ada jurugambar. Kenapa perlu Guest's POV?"** Jawapannya: tetamu
+    menangkap sudut tak dijangka yang tak dapat dirakam kamera profesional; Guest's POV melengkapkan,
+    bukan menggantikan jurugambar.
+  - Tajuk tab browser dikemas kini. Fail XML Blogger dijana semula.
+- Status: Siap. Upload semula `guests-pov-blogger.xml` ke Blogger (Tema → ▾ → Pulihkan).
+  Setup token Supabase/Vercel ditangguhkan atas permintaan anda.
