@@ -40,7 +40,7 @@ Projek ini **berasingan** daripada KadDigital (folder root). Jangan sentuh fail 
 | Perkara | Nilai |
 |---|---|
 | Supabase | projek `guests-pov`, ref `hochauwnexmsgwdeefpv`, ap-southeast-1 (Singapura), akaun berasingan |
-| Vercel | lihat `PROGRESS.md` (G6) |
+| Vercel | projek `guests-pov`, akaun `recastarts-2814` (Hobby) → **https://guests-pov.vercel.app** · deploy semula: dalam `guests-pov/` jalankan `npx vercel@65.17.0 deploy --prod --yes --token <token>` |
 | WhatsApp perniagaan | 601136898377 |
 | Landing page | `../landing/guests-pov/` (HTML + Blogger XML; jana XML: `python3 ../landing/guests-pov/blogger/jana-xml.py`) |
 | Branch kerja | ditetapkan setiap sesi; jangan push ke branch lain tanpa izin |

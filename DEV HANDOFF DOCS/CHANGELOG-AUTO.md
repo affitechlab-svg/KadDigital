@@ -407,3 +407,21 @@
 - **Diuji:** dokumen sahaja (tiada perubahan kod)
 - **Belum siap / TODO:** G6 deploy Vercel
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 07:00] — Guest's POV: G6 deploy Vercel
+- **Fasa:** luar fasa (Guest's POV G6)
+- **Buat apa:**
+  - Projek Vercel `prj_vUujXSyuA4vwGP7pRuxKzG1PsDrj` (team `recastarts-2814`, Hobby).
+  - Env production: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+    (sensitive), RAHSIA_APP (sensitive, rawak), NEXT_PUBLIC_URL_APP.
+  - Deploy dengan Vercel CLI 65.17.0 (39.x ditolak API: perlu ≥ 47.2.2).
+  - Supabase Auth `site_url`/`uri_allow_list` = https://guests-pov.vercel.app.
+- **Fail disentuh:** `guests-pov/CLAUDE.md`, `guests-pov/PROGRESS.md`, `guests-pov/WORK-LOG.md`,
+  `guests-pov/docs/ACCEPTANCE-CRITERIA.md`, `guests-pov/docs/BUILD-PHASES.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** (Vercel) seperti di atas, tidak dalam repo
+- **Diuji:** curl production: /admin/masuk 200; /admin 307 → /admin/masuk; /u, /kad, /g token salah → 404
+  (kueri DB sebenar berjaya); ssoProtection `all_except_custom_domains` tidak menyekat domain production;
+  `git grep` tiada JWT/token dalam repo.
+- **Belum siap / TODO:** G7 akaun admin + ujian [P]; 2FA Vercel disyorkan.
+- **Beza dari dokumen:** tiada

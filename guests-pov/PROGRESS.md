@@ -40,11 +40,11 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 - [x] Projek `guests-pov` Singapura (akaun berasingan), migrasi 0001–0006 + seed
 - [x] Pendaftaran awam ditutup; ujian keselamatan production 6/6 lulus
 
-## G6 — Deploy Vercel ⬜ (SETERUSNYA — guna Prompt G6 dalam PROMPT-PACK.md)
-- [ ] Token Vercel, deploy, env production, `site_url` Auth
-- [ ] `/admin/masuk` 200 di URL production
+## G6 — Deploy Vercel ✅
+- [x] Projek Vercel `guests-pov`, 5 env production, `site_url` Auth Supabase = URL Vercel
+- [x] https://guests-pov.vercel.app: `/admin/masuk` 200, `/admin` → log masuk, link salah → 404, awam tanpa log masuk Vercel
 
-## G7 — Admin + ujian majlis sebenar ⬜
+## G7 — Admin + ujian majlis sebenar ⬜ (SETERUSNYA — Prompt G7)
 - [ ] Akaun admin; semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus
 
 ## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜

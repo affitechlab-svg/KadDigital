@@ -24,3 +24,10 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - `CLAUDE.md` + `WORK-LOG.md` khas untuk folder ini.
   - `docs/PRD.md`, `docs/ACCEPTANCE-CRITERIA.md`, `docs/BUILD-PHASES.md`.
 - Status: Siap.
+
+## 2026-12-02 — G6: App LIVE di Vercel
+- Dibuat: App sistem kini hidup di **https://guests-pov.vercel.app** (akaun Vercel baharu, pelan Hobby).
+  Tetapan rahsia disimpan dalam Vercel sahaja, tidak dalam kod. Log masuk Supabase dihalakan ke URL ini.
+- Diuji: halaman log masuk dibuka (200), /admin tanpa log masuk dihalakan ke log masuk, pautan salah → 404,
+  app boleh dibuka orang awam tanpa akaun Vercel, dan app berhubung dengan database sebenar.
+- Status: Siap. Seterusnya G7: cipta akaun admin di Supabase, kemudian ujian majlis sebenar dari telefon.

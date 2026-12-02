@@ -33,4 +33,4 @@ Tanda âœ… hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan Â
 ## AC-6 Keselamatan
 - [x] [P] RLS aktif 5/5 jadual. anon/authenticated tidak boleh panggil `simpan_gambar` / `semak_had_kadar`.
 - [x] [T] Kunci rahsia tiada dalam bundle pelayar.
-- [ ] [P] Env Vercel ditetapkan; tiada rahsia dalam repo (`git grep`).
+- [x] [P] Env Vercel ditetapkan; tiada rahsia dalam repo (`git grep`).
