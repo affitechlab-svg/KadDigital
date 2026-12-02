@@ -9,8 +9,8 @@ WhatsApp/telefon dan tidak sampai kepada tuan rumah.
 ## 2. Pengguna & peranan
 | Peranan | Akses | Boleh |
 |---|---|---|
-| Admin (pemilik) | log masuk e-mel | urus tempahan, sahkan bayaran, studio kad QR, hantar WhatsApp, buka galeri, tamatkan tempoh |
-| Customer (tuan rumah) | link rahsia + PIN | muat turun kad QR, lihat galeri, sembunyi gambar, pilih slaid, muat turun ZIP |
+| Admin (pemilik) | log masuk e-mel | urus tempahan, sahkan bayaran, studio kad QR, hantar WhatsApp, buka galeri **hanya jika tuan rumah benarkan** (direkod), tamatkan tempoh |
+| Customer (tuan rumah) | link rahsia + PIN | reka & muat turun kad QR, lihat galeri, sembunyi/padam gambar, pilih slaid, muat turun ZIP, kunci galeri, benarkan/tarik balik bantuan admin |
 | Tetamu | scan QR (awam) | upload gambar/video (ikut pakej) + nama + caption |
 
 ## 3. Pakej (harga dari jadual `pakej`)

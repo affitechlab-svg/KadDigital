@@ -45,6 +45,7 @@ export interface Pesanan {
   kaedah_bayaran: string | null;
   tema_kod: string;
   gaya_qr: "kotak" | "bucu-lembut";
+  benarkan_sokongan: boolean;
   warna: Partial<WarnaKad>;
   teks_kad: TeksKad;
   slug_upload: string | null;

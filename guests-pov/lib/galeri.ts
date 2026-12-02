@@ -2,30 +2,30 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import type { Gambar } from "@/lib/jenis";
 import { BUCKET_GAMBAR } from "@/lib/supabase/pentadbir";
-import { namaKukiGaleri, sahkanKukiGaleri, tandatanganKukiGaleri } from "@/lib/util/keselamatan";
+import { namaKukiGaleri, sahkanKukiGaleri, tandatanganKukiGaleri, type JenisAkses } from "@/lib/util/keselamatan";
 import { rahsiaApp } from "@/lib/util/persekitaran";
 
-export const TEMPOH_KUKI_MS = 7 * 24 * 60 * 60 * 1000;
+export type { JenisAkses };
+export const TEMPOH_KUKI_MS = 7 * 24 * 60 * 60 * 1000; // customer (selepas PIN)
+export const TEMPOH_KUKI_ADMIN_MS = 60 * 60 * 1000; // admin (mod bantuan)
 export const SAIZ_HALAMAN = 120;
 
-export async function adaAksesGaleri(token: string): Promise<boolean> {
-  const kuki = (await cookies()).get(namaKukiGaleri(token))?.value;
-  return sahkanKukiGaleri(rahsiaApp(), kuki, token);
+/**
+ * Jenis akses semasa. Akses admin hanya sah selagi customer membenarkan bantuan
+ * (`benarkan_sokongan`) — tarik balik kebenaran berkuat kuasa serta-merta.
+ */
+function tapis(jenis: JenisAkses | null, benarkanSokongan: boolean): JenisAkses | null {
+  if (jenis === "admin" && !benarkanSokongan) return null;
+  return jenis;
 }
 
-export async function berikanAksesGaleri(token: string): Promise<void> {
-  const tamat = Date.now() + TEMPOH_KUKI_MS;
-  (await cookies()).set(namaKukiGaleri(token), tandatanganKukiGaleri(rahsiaApp(), token, tamat), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: TEMPOH_KUKI_MS / 1000,
-  });
+export async function aksesGaleri(token: string, benarkanSokongan: boolean): Promise<JenisAkses | null> {
+  const kuki = (await cookies()).get(namaKukiGaleri(token))?.value;
+  return tapis(sahkanKukiGaleri(rahsiaApp(), kuki, token), benarkanSokongan);
 }
 
 /** Akses melalui permintaan API (kuki dibaca dari pengepala). */
-export function adaAksesDariPermintaan(req: Request, token: string): boolean {
+export function aksesDariPermintaan(req: Request, token: string, benarkanSokongan: boolean): JenisAkses | null {
   const nama = namaKukiGaleri(token);
   const kuki = req.headers
     .get("cookie")
@@ -33,7 +33,23 @@ export function adaAksesDariPermintaan(req: Request, token: string): boolean {
     .map((c) => c.trim())
     .find((c) => c.startsWith(`${nama}=`))
     ?.slice(nama.length + 1);
-  return sahkanKukiGaleri(rahsiaApp(), kuki ? decodeURIComponent(kuki) : undefined, token);
+  return tapis(sahkanKukiGaleri(rahsiaApp(), kuki ? decodeURIComponent(kuki) : undefined, token), benarkanSokongan);
+}
+
+export async function berikanAksesGaleri(token: string, jenis: JenisAkses = "customer"): Promise<void> {
+  const tempoh = jenis === "admin" ? TEMPOH_KUKI_ADMIN_MS : TEMPOH_KUKI_MS;
+  const tamat = Date.now() + tempoh;
+  (await cookies()).set(namaKukiGaleri(token), tandatanganKukiGaleri(rahsiaApp(), token, tamat, jenis), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: tempoh / 1000,
+  });
+}
+
+export async function buangAksesGaleri(token: string): Promise<void> {
+  (await cookies()).delete(namaKukiGaleri(token));
 }
 
 export interface GambarDipapar extends Gambar {

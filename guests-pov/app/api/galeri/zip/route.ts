@@ -1,5 +1,5 @@
 import { cariPesananIkut } from "@/lib/data";
-import { adaAksesDariPermintaan } from "@/lib/galeri";
+import { aksesDariPermintaan } from "@/lib/galeri";
 import type { Gambar } from "@/lib/jenis";
 import { token as skemaToken } from "@/lib/skema/galeri";
 import { BUCKET_GAMBAR, ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
@@ -14,11 +14,10 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const token = skemaToken.safeParse(url.searchParams.get("token"));
   if (!token.success) return jawapanRalat("Pautan tidak sah", 400);
-  if (!adaAksesDariPermintaan(req, token.data)) return jawapanRalat("Sila masukkan PIN semula.", 401);
-
   const sb = ciptaKlienPentadbir();
   const p = await cariPesananIkut(sb, "token_galeri", token.data);
   if (!p || p.status !== "aktif") return jawapanRalat("Galeri tidak aktif.", 403);
+  if (!aksesDariPermintaan(req, token.data, p.benarkan_sokongan)) return jawapanRalat("Sila masukkan PIN semula.", 401);
 
   const { data, error } = await sb
     .from("gambar")

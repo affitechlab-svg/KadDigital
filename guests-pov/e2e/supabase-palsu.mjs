@@ -3,7 +3,7 @@ import http from "node:http";
 import { randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 54331);
-const db = { pakej: [], profil: [], pesanan: [], gambar: [] };
+const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [] };
 const storan = new Map(); // "bucket/path" -> Buffer
 const tokenUpload = new Map(); // token -> "bucket/path"
 let noPesanan = 1001;
@@ -55,7 +55,8 @@ function padan(baris, params) {
 function lalai(jadual, b) {
   const kini = new Date().toISOString();
   if (jadual === "pesanan")
-    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, dicipta_pada: kini, ...b };
+    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, dicipta_pada: kini, ...b };
+  if (jadual === "log_akses_galeri") return { id: randomUUID(), dicipta_pada: kini, ...b };
   if (jadual === "gambar") return { id: randomUUID(), laluan_kecil: null, caption: null, dipilih_slaid: false, disembunyi: false, dicipta_pada: kini, ...b };
   return b;
 }

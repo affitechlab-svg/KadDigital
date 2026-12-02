@@ -856,7 +856,7 @@ body{margin:0!important}
       </details>
       <details>
         <summary>Siapa yang boleh melihat gambar?</summary>
-        <p>Hanya tuan rumah. Tetamu hanya boleh menghantar gambar dan tidak boleh melihat gambar tetamu lain kecuali anda pilih untuk berkongsi galeri melalui link dan PIN.</p>
+        <p>Hanya tuan rumah, dengan PIN. Tetamu hanya boleh menghantar gambar dan tidak boleh melihat gambar tetamu lain. <b>Pasukan Guest's POV juga tidak membuka galeri anda</b> kecuali anda sendiri benarkan untuk bantuan, dan setiap akses direkod untuk anda lihat. Anda juga boleh padam mana-mana gambar.</p>
       </details>
       <details>
         <summary>Berapa lama kod QR boleh digunakan?</summary>

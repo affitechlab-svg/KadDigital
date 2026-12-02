@@ -46,6 +46,13 @@ Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan
 ### `gambar`
 `pesanan_id`, `laluan` (`{pesanan_id}/{uuid}.{ext}`), `laluan_kecil` (`{pesanan_id}/kecil/{uuid}.jpg`, thumbnail dari pelayar tetamu), `jenis`, `jenis_mime`, `saiz_bait`, `nama_tetamu`, `caption` (≤500), `dipilih_slaid`, `disembunyi`.
 
+### `log_akses_galeri` (migrasi 0009)
+`pesanan_id`, `admin_id`, `dicipta_pada`. Setiap kali admin membuka galeri (mod bantuan). Dipaparkan kepada tuan rumah.
+RLS: admin baca/tulis (admin_id = diri sendiri); anon tiada akses.
+
+`pesanan.benarkan_sokongan` (0009, lalai `false`): admin hanya boleh buka galeri bila tuan rumah benarkan.
+Kuki galeri berjenis: `c` customer (PIN, 7 hari) / `a` admin (1 jam, ditolak serta-merta jika kebenaran ditarik balik).
+
 ### `had_kadar`
 `(kunci, tetingkap) → kiraan`. Kunci = ruang + hash IP (HMAC; IP mentah tidak disimpan).
 

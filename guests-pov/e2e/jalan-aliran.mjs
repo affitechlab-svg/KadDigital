@@ -151,6 +151,34 @@ try {
   lapor("galeri: PIN salah ditolak, PIN betul dibuka");
   await g.click('button:has-text("☆ Slaid") >> nth=0');
   await g.waitForSelector("text=⭐ Dalam slaid");
+  // ---------- PRIVASI: admin perlu kebenaran tuan rumah ----------
+  await a.goto(B + `/api/admin/galeri/${idPesanan}`);
+  await a.waitForSelector("text=Akses ditolak: tiada kebenaran tuan rumah");
+  lapor("privasi: admin ditolak tanpa kebenaran tuan rumah");
+  await g.goto(B + "/g/" + token);
+  await g.locator("details summary").click();
+  await g.check('input[type="checkbox"]');
+  await g.waitForTimeout(800);
+  await a.goto(B + `/api/admin/galeri/${idPesanan}`);
+  await a.waitForSelector("text=Mod bantuan admin");
+  lapor("privasi: selepas dibenarkan, admin buka galeri (mod bantuan)");
+  await g.goto(B + "/g/" + token);
+  await g.locator("details summary").click();
+  await g.waitForSelector("text=Dibuka pada");
+  await g.uncheck('input[type="checkbox"]');
+  await g.waitForTimeout(800);
+  await a.reload();
+  await a.waitForSelector("text=Buka galeri");
+  lapor("privasi: akses direkod untuk tuan rumah; tarik balik kebenaran → admin diminta PIN");
+
+  // ---------- PADAM GAMBAR ----------
+  g.once("dialog", (d) => d.accept());
+  await g.click("button:has-text('🗑️ Padam') >> nth=2");
+  await g.waitForTimeout(800);
+  await g.reload();
+  await g.waitForSelector("text=2 gambar");
+  lapor("padam: gambar dibuang (3 → 2)");
+
   const kuki = (await tel.cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
   const zip = await fetch(B + `/api/galeri/zip?token=${token}`, { headers: { cookie: kuki } });
   const failZip = join(HASIL, "galeri.zip");
@@ -164,6 +192,12 @@ try {
   }
   semak((await fetch(B + `/api/galeri/zip?token=${token}`)).status === 401, "ZIP tanpa PIN tidak disekat");
   lapor("ZIP tanpa PIN disekat (401)");
+
+  await g.goto(B + "/g/" + token);
+  await g.locator("details summary").click();
+  await g.click("text=🔒 Kunci galeri");
+  await g.waitForSelector("text=Buka galeri");
+  lapor("kunci galeri: PIN diminta semula");
 
   for (const u of ["/u/" + slug, "/kad/" + token, "/g/" + token, "/admin/masuk"]) {
     const c = await b.newContext({ viewport: { width: 360, height: 800 } });

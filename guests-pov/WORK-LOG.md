@@ -71,3 +71,22 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - Aliran penuh lulus, termasuk customer tukar tema + corak dan pilihan kekal selepas muat semula.
   - Production: migrasi 0008, deploy, halaman kad papar studio baharu.
 - Status: Siap. Upload semula XML landing page ke Blogger.
+
+## 2026-12-02 — Privasi galeri, Kunci galeri, Padam gambar
+- Diminta: Galeri tidak minta PIN; gambar nampak "bercampur"; bagaimana privasi admin vs customer.
+- Disiasat:
+  - Tiada gambar bercampur: semua 6 gambar milik tempahan GP-1001 yang sama (2 sesi upload).
+  - PIN tidak diminta kerana galeri mengingati PIN 7 hari / dibuka dari panel admin.
+- Dibuat:
+  - **Admin hanya boleh buka galeri jika tuan rumah benarkan** (suis dalam "🔐 Privasi galeri", lalai TUTUP).
+    Setiap akses admin **direkod** dan dipaparkan kepada tuan rumah. Tarik balik kebenaran = admin terus disekat.
+    Akses admin tamat dalam 1 jam.
+  - **🔒 Kunci galeri**: PIN diminta semula di telefon itu.
+  - **🗑️ Padam gambar** (dengan pengesahan) oleh tuan rumah, atau admin yang dibenarkan.
+  - FAQ landing page dikemas kini tentang privasi (XML dijana semula).
+  - Semua kuki galeri lama tidak sah lagi, jadi PIN akan diminta sekali lagi.
+- Diuji:
+  - Aliran penuh 19 langkah lulus (termasuk privasi, padam, kunci).
+  - Ujian SQL jadual log lulus.
+  - Production: migrasi 0009, padam/suis tanpa PIN ditolak, galeri minta PIN.
+- Status: Siap. Upload semula XML landing ke Blogger.

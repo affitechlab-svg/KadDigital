@@ -23,15 +23,19 @@ describe("PIN & token", () => {
     expect(janaToken()).not.toBe(janaToken());
   });
 
-  it("kuki galeri: sah, tamat tempoh, token lain, diubah", () => {
+  it("kuki galeri: sah, tamat tempoh, token lain, diubah, jenis", () => {
     const tamat = Date.now() + 60_000;
     const k = tandatanganKukiGaleri(RAHSIA, "tokenA", tamat);
-    expect(sahkanKukiGaleri(RAHSIA, k, "tokenA")).toBe(true);
-    expect(sahkanKukiGaleri(RAHSIA, k, "tokenB")).toBe(false);
-    expect(sahkanKukiGaleri(RAHSIA, k, "tokenA", tamat + 1)).toBe(false);
-    expect(sahkanKukiGaleri("y".repeat(40), k, "tokenA")).toBe(false);
-    expect(sahkanKukiGaleri(RAHSIA, k.replace(String(tamat), String(tamat + 999_999)), "tokenA")).toBe(false);
-    expect(sahkanKukiGaleri(RAHSIA, undefined, "tokenA")).toBe(false);
+    expect(sahkanKukiGaleri(RAHSIA, k, "tokenA")).toBe("customer");
+    expect(sahkanKukiGaleri(RAHSIA, k, "tokenB")).toBeNull();
+    expect(sahkanKukiGaleri(RAHSIA, k, "tokenA", tamat + 1)).toBeNull();
+    expect(sahkanKukiGaleri("y".repeat(40), k, "tokenA")).toBeNull();
+    expect(sahkanKukiGaleri(RAHSIA, k.replace(String(tamat), String(tamat + 999_999)), "tokenA")).toBeNull();
+    expect(sahkanKukiGaleri(RAHSIA, undefined, "tokenA")).toBeNull();
+    const ka = tandatanganKukiGaleri(RAHSIA, "tokenA", tamat, "admin");
+    expect(sahkanKukiGaleri(RAHSIA, ka, "tokenA")).toBe("admin");
+    // tukar jenis admin -> customer tanpa tandatangan baharu mesti gagal
+    expect(sahkanKukiGaleri(RAHSIA, ka.replace(".a.", ".c."), "tokenA")).toBeNull();
   });
 });
 

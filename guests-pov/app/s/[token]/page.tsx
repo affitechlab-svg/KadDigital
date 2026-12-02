@@ -5,7 +5,7 @@ import { Logo } from "@/komponen/Logo";
 import { BorangPin } from "@/komponen/galeri/BorangPin";
 import { Slaid } from "@/komponen/galeri/Slaid";
 import { cariPesananIkut, dapatkanPakej } from "@/lib/data";
-import { adaAksesGaleri, denganUrl } from "@/lib/galeri";
+import { aksesGaleri, denganUrl } from "@/lib/galeri";
 import type { Gambar } from "@/lib/jenis";
 import { ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
 
@@ -21,7 +21,7 @@ export default async function HalamanSlaid({ params }: { params: Promise<{ token
   const pakej = await dapatkanPakej(sb, p.pakej_kod);
   if (pakej.slaid_maks === 0) notFound();
 
-  if (!(await adaAksesGaleri(token))) {
+  if (!(await aksesGaleri(token, p.benarkan_sokongan))) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-5">
         <Logo kecil />

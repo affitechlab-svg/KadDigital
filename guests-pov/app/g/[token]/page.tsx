@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Logo } from "@/komponen/Logo";
 import { BorangPin } from "@/komponen/galeri/BorangPin";
 import { GridGaleri } from "@/komponen/galeri/GridGaleri";
+import { PanelPrivasi } from "@/komponen/galeri/PanelPrivasi";
 import { cariPesananIkut, dapatkanPakej } from "@/lib/data";
-import { SAIZ_HALAMAN, adaAksesGaleri, denganUrl } from "@/lib/galeri";
+import { SAIZ_HALAMAN, aksesGaleri, denganUrl } from "@/lib/galeri";
 import type { Gambar } from "@/lib/jenis";
 import { ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
 import { formatSaiz, formatTarikh } from "@/lib/util/tarikh";
@@ -35,7 +36,8 @@ export default async function HalamanGaleri({
       </main>
     );
   }
-  if (!(await adaAksesGaleri(token))) {
+  const akses = await aksesGaleri(token, p.benarkan_sokongan);
+  if (!akses) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-5">
         <Logo kecil />
@@ -53,6 +55,12 @@ export default async function HalamanGaleri({
   const dipapar = semua.filter((g) => !g.disembunyi);
   const bahagianZip = pecahIkutSaiz(dipapar);
   const bilUcapan = semua.filter((g) => g.caption).length;
+  const { data: log } = await sb
+    .from("log_akses_galeri")
+    .select("dicipta_pada")
+    .eq("pesanan_id", p.id)
+    .order("dicipta_pada", { ascending: false })
+    .limit(20);
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
@@ -73,6 +81,8 @@ export default async function HalamanGaleri({
           {pakej.slaid_maks > 0 && <Link href={`/s/${token}`} className="butang-kedua text-sm">▶ Slaid skrin dewan</Link>}
         </div>
       </header>
+
+      <PanelPrivasi token={token} jenis={akses} benarkanAwal={p.benarkan_sokongan} logAkses={(log ?? []).map((l) => l.dicipta_pada as string)} />
 
       {semua.length === 0 ? (
         <div className="kad py-12 text-center">

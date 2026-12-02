@@ -20,8 +20,15 @@ function Baris({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-export default async function ButiranTempahan({ params }: { params: Promise<{ id: string }> }) {
+export default async function ButiranTempahan({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ galeri?: string }>;
+}) {
   const { id } = await params;
+  const { galeri } = await searchParams;
   if (!skemaId.safeParse(id).success) notFound();
   const sb = await ciptaKlienPelayan();
   const p = await dapatkanPesanan(sb, id);
@@ -85,7 +92,18 @@ export default async function ButiranTempahan({ params }: { params: Promise<{ id
         {aktif && (
           <>
             <Link href={`/admin/tempahan/${p.id}/kad`} className="butang-utama">🎨 Studio kad QR</Link>
-            <a href={`/api/admin/galeri/${p.id}`} className="butang-kedua">🖼️ Buka galeri ({bilGambar})</a>
+            {p.benarkan_sokongan ? (
+              <a href={`/api/admin/galeri/${p.id}`} className="butang-kedua">🖼️ Buka galeri ({bilGambar}) · direkod</a>
+            ) : (
+              <div className="kad text-sm font-semibold" role="status">
+                <p className="font-bold">🔐 Galeri peribadi ({bilGambar} gambar)</p>
+                <p className="mt-1 text-dakwat-lembut">
+                  Tuan rumah belum membenarkan bantuan. Jika perlu, minta mereka hidupkan &ldquo;Benarkan pasukan Guest&apos;s POV
+                  lihat galeri&rdquo; dalam <b>Privasi galeri</b>.
+                </p>
+                {galeri === "tiada-izin" && <p className="ralat">Akses ditolak: tiada kebenaran tuan rumah.</p>}
+              </div>
+            )}
           </>
         )}
         {(p.status === "tamat" || p.status === "batal") && (

@@ -40,6 +40,15 @@ select simpan_gambar('salah','Pak Su',null,'[]');
 \echo '--- 11. had kadar: 3 panggilan had 2 (jangka t,t,f)'
 select semak_had_kadar('ip:1',2,60), semak_had_kadar('ip:1',2,60), semak_had_kadar('ip:1',2,60);
 reset role;
+\echo '--- 11b. log_akses_galeri: anon ditolak; bukan admin 0 baris/ditolak tulis; admin boleh tulis'
+set role anon; select count(*) from log_akses_galeri; reset role;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+insert into log_akses_galeri (pesanan_id, admin_id) values ('11111111-1111-1111-1111-111111111111','00000000-0000-0000-0000-00000000000b');
+reset role; reset request.jwt.claim.sub;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+insert into log_akses_galeri (pesanan_id, admin_id) values ('11111111-1111-1111-1111-111111111111','00000000-0000-0000-0000-00000000000a');
+select count(*) as log_admin from log_akses_galeri;
+reset role; reset request.jwt.claim.sub;
 \echo '--- 12. kekangan aktif_lengkap (jangka ralat)'
 insert into pesanan (nama_customer,telefon,jenis_majlis,tajuk_majlis,tarikh_majlis,lokasi,pakej_kod,harga_sen,status) values ('X','60123456789','A','B','2027-01-01','C','asas',0,'aktif');
 select kod_rujukan from pesanan;

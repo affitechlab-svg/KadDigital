@@ -1,5 +1,5 @@
 import { cariPesananIkut, dapatkanPakej } from "@/lib/data";
-import { adaAksesDariPermintaan } from "@/lib/galeri";
+import { aksesDariPermintaan } from "@/lib/galeri";
 import { skemaKemasGambar } from "@/lib/skema/galeri";
 import { ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
 import { jawapanRalat } from "@/lib/util/had";
@@ -9,11 +9,10 @@ export async function POST(req: Request) {
   const hasil = skemaKemasGambar.safeParse(await req.json().catch(() => null));
   if (!hasil.success) return jawapanRalat("Permintaan tidak sah", 400);
   const { token, id, medan, nilai } = hasil.data;
-  if (!adaAksesDariPermintaan(req, token)) return jawapanRalat("Sila masukkan PIN semula.", 401);
-
   const sb = ciptaKlienPentadbir();
   const p = await cariPesananIkut(sb, "token_galeri", token);
   if (!p || p.status !== "aktif") return jawapanRalat("Galeri tidak aktif.", 403);
+  if (!aksesDariPermintaan(req, token, p.benarkan_sokongan)) return jawapanRalat("Sila masukkan PIN semula.", 401);
 
   if (medan === "dipilih_slaid" && nilai) {
     const pakej = await dapatkanPakej(sb, p.pakej_kod);

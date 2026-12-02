@@ -472,3 +472,30 @@
   - Production: `/kad/<token>` papar studio + "Poster berdiri (A4)", tiada SVG; `/api/kad/simpan` {} → 400
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tempoh simpanan kini dari tutup upload (PRD + FAQ dikemas kini dalam commit sama)
+
+## [2026-12-02 10:00] — Guest's POV: privasi galeri (izin admin + log), kunci, padam
+- **Fasa:** luar fasa (Guest's POV G7 maklum balas)
+- **Buat apa:**
+  - Migrasi 0009: `pesanan.benarkan_sokongan`, jadual `log_akses_galeri` (RLS admin, GRANT eksplisit).
+  - Kuki galeri berjenis `c`/`a` (HMAC termasuk jenis), kuki admin 1 jam & ditolak jika izin ditarik.
+  - API baharu: `/api/galeri/{sokongan,keluar,padam}`; `/api/admin/galeri/[id]` semak izin + insert log.
+  - `PanelPrivasi` (suis optimistik, log, kunci, banner mod bantuan); butang padam dalam `GridGaleri`.
+  - Admin butiran papar status izin. FAQ + XML.
+- **Fail disentuh:**
+  - `guests-pov/supabase/migrations/20261202000009_privasi_galeri.sql`
+  - `guests-pov/lib/{galeri,jenis}.ts`, `guests-pov/lib/util/{keselamatan,util.test}.ts`, `guests-pov/lib/skema/galeri.ts`
+  - `guests-pov/app/api/galeri/{sokongan,keluar,padam,kemas,zip}/route.ts`, `guests-pov/app/api/admin/galeri/[id]/route.ts`
+  - `guests-pov/app/g/[token]/page.tsx`, `guests-pov/app/s/[token]/page.tsx`, `guests-pov/app/admin/(dalam)/tempahan/[id]/page.tsx`
+  - `guests-pov/komponen/galeri/{PanelPrivasi,GridGaleri}.tsx`
+  - `guests-pov/e2e/*`, `guests-pov/supabase/tests/ujian-rls.sql`
+  - `guests-pov/docs/{DATA-MODEL,PRD,ACCEPTANCE-CRITERIA}.md`, `guests-pov/WORK-LOG.md`
+  - `landing/guests-pov/index.html` + XML
+- **Migrasi DB:** `20261202000009_privasi_galeri.sql` (production)
+- **Env baru:** tiada
+- **Diuji:**
+  - unit 19 lulus (kuki jenis, tukar jenis tanpa tandatangan ditolak)
+  - SQL 11b (anon ditolak, bukan-admin RLS ditolak, admin insert)
+  - `pnpm test:aliran` 19 langkah lulus
+  - Production: anon→log_akses_galeri ditolak; padam tanpa kuki 401; sokongan tanpa kuki 403; `/g` minta PIN
+- **Belum siap / TODO:** uji [P] dari telefon pemilik
+- **Beza dari dokumen:** tiada (PRD/DATA-MODEL/AC dikemas kini dalam commit sama)

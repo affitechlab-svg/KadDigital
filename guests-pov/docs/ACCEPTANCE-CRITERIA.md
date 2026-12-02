@@ -30,6 +30,12 @@ Tanda ✅ hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan �
 - [x] [T] Slaid hanya gambar dipilih (maks 50, Premium).
 - [ ] [P] ZIP besar (> 100 gambar) berjaya dimuat turun di production.
 
+## AC-5b Privasi
+- [x] [T] Admin ditolak buka galeri tanpa kebenaran tuan rumah; selepas dibenarkan, akses direkod dan dipapar kepada tuan rumah.
+- [x] [T] Tarik balik kebenaran → kuki admin serta-merta tidak sah.
+- [x] [T] Tuan rumah boleh padam gambar; "Kunci galeri" memaksa PIN semula.
+- [ ] [P] Diuji di production dari telefon.
+
 ## AC-6 Keselamatan
 - [x] [P] RLS aktif 5/5 jadual. anon/authenticated tidak boleh panggil `simpan_gambar` / `semak_had_kadar`.
 - [x] [T] Kunci rahsia tiada dalam bundle pelayar.
