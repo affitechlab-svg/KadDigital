@@ -240,3 +240,12 @@ Format setiap entri:
     "Tiada app" → "Tak perlu app", "galeri online" → "galeri dalam talian".
   - XML Blogger dijana semula.
 - Status: Siap. Upload semula XML ke Blogger.
+
+## 2026-12-02 (UTC) — Setup database Supabase sebenar (akaun baharu)
+- Diminta: Sambung setup Supabase guna akaun baharu (e-mel lain) supaya tidak bercampur.
+- Dibuat: Projek **guests-pov** dicipta di Singapura dalam organisasi "Guest's POV". Semua jadual,
+  keselamatan dan harga pakej dipasang. Pendaftaran awam ditutup (admin sahaja).
+- Isu keselamatan dijumpai & dibaiki: Supabase sebenar secara lalai benarkan orang awam memanggil
+  fungsi dalaman upload terus (boleh memintas semakan fail). Ditutup dengan migrasi baharu dan diuji
+  pada Supabase sebenar (6/6 ujian lulus). Ujian tempatan kini meniru tingkah laku ini.
+- Status: Database siap. Seterusnya: token Vercel untuk deploy app, kemudian cipta akaun admin.

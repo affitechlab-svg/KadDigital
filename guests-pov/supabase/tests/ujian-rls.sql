@@ -15,6 +15,8 @@ insert into pesanan (nama_customer,telefon,jenis_majlis,tajuk_majlis,tarikh_majl
 \echo '--- 4. bukan admin panggil simpan_gambar (jangka permission denied)'
 select simpan_gambar('slugA','Hacker',null,'[]'::jsonb);
 reset role; reset request.jwt.claim.sub;
+\echo '--- 4b. anon panggil simpan_gambar / semak_had_kadar (jangka permission denied x2)'
+set role anon; select simpan_gambar('slugA','Hacker',null,'[]'::jsonb); select semak_had_kadar('x',1,60); reset role;
 \echo '--- 5. admin nampak pesanan (jangka 1)'
 set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
 select count(*) as admin_pesanan from pesanan;

@@ -370,3 +370,25 @@
   borang `wa.me/601136898377`, tiada ralat JS; `grep` frasa lama = 0.
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 05:00] — Guest's POV: projek Supabase production + ketatkan kebenaran
+- **Fasa:** luar fasa (Guest's POV deploy)
+- **Buat apa:**
+  - Projek `hochauwnexmsgwdeefpv` (ap-southeast-1) dicipta melalui Management API.
+  - Migrasi 0001–0005 + seed dijalankan; Auth `disable_signup=true`.
+  - Ditemui: default privileges Supabase memberi EXECUTE `simpan_gambar`/`semak_had_kadar` serta semua
+    privilege jadual kepada anon/authenticated (`revoke from public` tidak membatalkannya). Migrasi 0006
+    membuang & memberi semula secara minimum.
+  - Stub ujian kini meniru default privileges Supabase; ujian 4b ditambah.
+- **Fail disentuh:** `guests-pov/supabase/migrations/20261202000006_ketatkan_kebenaran.sql`,
+  `guests-pov/supabase/tests/stub-supabase.sql`, `guests-pov/supabase/tests/ujian-rls.sql`,
+  `guests-pov/docs/DATA-MODEL.md`, `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** `20261202000006_ketatkan_kebenaran.sql` (dijalankan di production)
+- **Env baru:** tiada (kunci Supabase akan diset di Vercel, bukan dalam repo)
+- **Diuji:**
+  - Production (tukar peranan dalam SQL): anon→simpan_gambar ditolak, authenticated→semak_had_kadar ditolak,
+    anon→pesanan ditolak, anon→pakej 3, bukan-admin→pesanan 0, service_role→simpan_gambar slug salah
+    = UPLOAD_DITUTUP. RLS aktif pada 5 jadual, bucket `gambar-majlis` peribadi 100MB.
+  - Tempatan: `jalan-ujian-sql.sh` 13 semakan lulus.
+- **Belum siap / TODO:** deploy Vercel (perlu token), `site_url` Auth selepas URL Vercel diketahui, akaun admin.
+- **Beza dari dokumen:** tiada (DATA-MODEL.md dikemas kini dalam commit sama)

@@ -54,6 +54,13 @@ Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan
 - `semak_had_kadar(kunci, had, saat)`: tetingkap tetap, atomik. **service_role sahaja.**
 - `simpan_gambar(slug, nama, caption, fail jsonb)`: kunci baris pesanan (`for update`), semak status/tarikh tutup/kuota/video/laluan, kemudian insert. Ralat: `UPLOAD_DITUTUP`, `KUOTA_PENUH`, `VIDEO_TIDAK_DIBENARKAN`, `LALUAN_TIDAK_SAH`. **service_role sahaja.**
 
+## Kebenaran (migrasi 20261202000006)
+Supabase memberi kebenaran lalai kepada `anon`/`authenticated` untuk setiap objek baharu dalam `public`.
+Migrasi 0006 membuang semuanya dan memberi semula hanya: `pakej` SELECT (anon, authenticated); `profil` SELECT
+(authenticated); `pesanan`/`gambar` CRUD (authenticated, ditapis RLS admin). `simpan_gambar` & `semak_had_kadar`
+**service_role sahaja**. Default privileges untuk objek akan datang turut dibatalkan.
+**Setiap migrasi baharu mesti menyatakan GRANT secara eksplisit.**
+
 ## RLS (aktif pada SEMUA jadual)
 | Jadual | anon | authenticated | Nota |
 |---|---|---|---|

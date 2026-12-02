@@ -11,3 +11,9 @@ create function auth.uid() returns uuid as $$ select nullif(current_setting('req
 create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (id uuid default gen_random_uuid(), bucket_id text, name text);
 alter table storage.objects enable row level security;
+
+-- Tiru Supabase sebenar: kebenaran LALAI kepada anon/authenticated untuk objek baharu dalam public.
+-- (Inilah yang menyebabkan isu yang ditutup oleh migrasi 20261202000006.)
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
