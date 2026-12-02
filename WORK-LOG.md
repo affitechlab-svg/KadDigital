@@ -227,3 +227,16 @@ Format setiap entri:
   - FAQ jurugambar dibuka dengan *"Jurugambar merakam majlis anda. Tetamu merakam rasa majlis anda."*
   - XML Blogger dijana semula.
 - Status: Siap. Upload semula XML ke Blogger.
+
+## 2026-12-02 (UTC) — Hook "Psst…" + kemaskan bahasa landing page
+- Diminta: Tambah ayat "Psst… tetamu anda ada kamera telefon yang padu tau" dan nasihat sama ada bahasa
+  rojak atau satu bahasa.
+- Keputusan: BM santai + istilah yang memang biasa disebut (scan, caption, QR, app, link). Tagline
+  jenama "Digital photobook, by guest" kekal BI.
+- Dibuat:
+  - Tajuk bahagian "Kenapa" kini **"Psst… tetamu anda ada kamera telefon yang padu tau. 📱"**, diikuti
+    "Ratusan gambar diambil sepanjang majlis. Tapi berapa banyak yang betul-betul sampai kepada anda? …"
+  - Kemaskan frasa janggal: "via" → "melalui", "keutamaan" → "diutamakan", "dikunci PIN" → "berkunci PIN",
+    "Tiada app" → "Tak perlu app", "galeri online" → "galeri dalam talian".
+  - XML Blogger dijana semula.
+- Status: Siap. Upload semula XML ke Blogger.

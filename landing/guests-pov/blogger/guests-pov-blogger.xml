@@ -540,8 +540,8 @@ body{margin:0!important}
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">&#x1F914; Kenapa Guest's POV</span>
-      <h2>Ratusan gambar tetamu. Berapa yang sampai kepada anda?</h2>
-      <p class="lead">Tetamu ambil gambar dari sudut yang jurugambar tak nampak, tapi gambar itu tersimpan dalam telefon mereka atau hilang dalam group WhatsApp.</p>
+      <h2>Psst&#x2026; tetamu anda ada kamera telefon yang <span style="white-space:nowrap">padu tau. &#x1F4F1;</span></h2>
+      <p class="lead">Ratusan gambar diambil sepanjang majlis. Tapi berapa banyak yang betul-betul sampai kepada anda? Kebanyakannya tersimpan dalam telefon tetamu atau tenggelam dalam group WhatsApp.</p>
     </div>
     <div class="compare">
       <div class="compare-box bad">
@@ -631,7 +631,7 @@ body{margin:0!important}
       </div>
       <div class="feature">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-        <h3>Tiada app</h3>
+        <h3>Tak perlu app</h3>
         <p>Buka terus dari kamera telefon. Berfungsi pada iPhone dan Android.</p>
       </div>
       <div class="feature">
@@ -714,7 +714,7 @@ body{margin:0!important}
           <li>Caption &amp; ucapan tetamu</li>
           <li>Galeri disimpan 6 bulan</li>
           <li>Muat turun ZIP + senarai caption</li>
-          <li>Galeri dikunci PIN</li>
+          <li>Galeri berkunci PIN</li>
           <li class="no">Muat naik video</li>
           <li class="no">Slaid skrin dewan</li>
         </ul>
@@ -730,7 +730,7 @@ body{margin:0!important}
           <li>Muat naik video pendek</li>
           <li>Galeri disimpan 12 bulan</li>
           <li>Pilihan sambung ke beberapa sesi majlis</li>
-          <li>Sokongan WhatsApp keutamaan</li>
+          <li>Sokongan WhatsApp diutamakan</li>
         </ul>
         <a class="btn btn-ghost js-pilih" data-pakej="Premium" href="#tempah">Pilih Premium</a>
       </div>
@@ -823,7 +823,7 @@ body{margin:0!important}
       </fieldset>
 
       <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
-      <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan via WhatsApp</button>
+      <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan melalui WhatsApp</button>
       <p class="form-sent" id="tempah-siap" hidden='hidden'>&#x2705; Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
       <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
     </form>
@@ -852,7 +852,7 @@ body{margin:0!important}
       </details>
       <details>
         <summary>Di mana gambar disimpan dan berapa lama?</summary>
-        <p>Gambar disimpan dengan selamat dalam galeri online Guest's POV. Tempoh simpanan ikut pakej: 2 minggu (Asas), 6 bulan (Standard) atau 12 bulan (Premium). Anda boleh muat turun semuanya dalam ZIP pada bila-bila masa sepanjang tempoh itu.</p>
+        <p>Gambar disimpan dengan selamat dalam galeri dalam talian Guest's POV. Tempoh simpanan ikut pakej: 2 minggu (Asas), 6 bulan (Standard) atau 12 bulan (Premium). Anda boleh muat turun semuanya dalam ZIP pada bila-bila masa sepanjang tempoh itu.</p>
       </details>
       <details>
         <summary>Siapa yang boleh melihat gambar?</summary>

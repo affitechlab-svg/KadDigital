@@ -357,3 +357,16 @@
   `wa.me/601136898377`, tiada ralat JS; semakan visual hero.
 - **Belum siap / TODO:** tiada (deploy sistem ditangguhkan pemilik)
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 04:00] — Guest's POV: hook "Psst…" + konsistensi bahasa
+- **Fasa:** luar fasa
+- **Buat apa:** H2 + lead bahagian `.problem` ditulis semula (hook "Psst…", frasa akhir `nowrap` supaya
+  emoji tidak tinggal sendirian); 5 frasa diseragamkan kepada BM santai. XML dijana semula.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `landing/guests-pov/blogger/guests-pov-blogger.xml`,
+  `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** `xmllint` lulus, fail ASCII; render 360/390/1280px tiada scroll mendatar; semakan visual tajuk;
+  borang `wa.me/601136898377`, tiada ralat JS; `grep` frasa lama = 0.
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada
