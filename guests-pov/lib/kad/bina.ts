@@ -11,6 +11,7 @@ export interface OpsyenKad {
   warna?: Partial<WarnaKad>;
   teks: Required<TeksKad>;
   urlQr: string;
+  gayaQr?: GayaQr;
   /** CSS @font-face (base64) untuk eksport PNG; kosong = rujuk Google Fonts melalui @import. */
   cssFon?: string;
 }
@@ -47,13 +48,28 @@ function atributFon(f: Fon, saiz: number): string {
   return `font-family="'${f.keluarga}', sans-serif" font-weight="${f.berat}" font-size="${saiz}"${gaya}`;
 }
 
+export type GayaQr = "kotak" | "bucu-lembut";
+export const SENARAI_GAYA_QR: { kod: GayaQr; nama: string }[] = [
+  { kod: "kotak", nama: "Kotak (klasik)" },
+  { kod: "bucu-lembut", nama: "Bucu lembut" },
+];
+
+/** Satu modul petak dengan bucu bulat (jejari j, unit modul). */
+function modulBulat(c: number, r: number, j: number): string {
+  const s = 1 - 2 * j;
+  return `M${c + j} ${r}h${s}a${j} ${j} 0 0 1 ${j} ${j}v${s}a${j} ${j} 0 0 1 -${j} ${j}h-${s}a${j} ${j} 0 0 1 -${j} -${j}v-${s}a${j} ${j} 0 0 1 ${j} -${j}z`;
+}
+
 /** Laluan SVG modul QR (koordinat unit modul). */
-export function laluanQr(url: string): { laluan: string; saiz: number } {
+export function laluanQr(url: string, gaya: GayaQr = "kotak"): { laluan: string; saiz: number } {
   const qr = QRCode.create(url, { errorCorrectionLevel: "M" });
   const n = qr.modules.size;
   let d = "";
   for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) if (qr.modules.get(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    for (let c = 0; c < n; c++) {
+      if (!qr.modules.get(r, c)) continue;
+      d += gaya === "bucu-lembut" ? modulBulat(c, r, 0.3) : `M${c} ${r}h1v1h-1z`;
+    }
   }
   return { laluan: d, saiz: n };
 }
@@ -129,7 +145,7 @@ ${daun(LEBAR - 150, TINGGI - 70, 20)}${daun(LEBAR - 60, TINGGI - 170, 70)}${bung
 export function binaSvgKad(o: OpsyenKad): string {
   const w: WarnaKad = { ...o.tema.warna, ...o.warna };
   const { tema } = o;
-  const qr = laluanQr(o.urlQr);
+  const qr = laluanQr(o.urlQr, o.gayaQr);
   const kotakQr = 540;
   const pad = 36;
   const xQr = (LEBAR - kotakQr) / 2;
@@ -157,7 +173,7 @@ ${hiasan(tema.hiasan, w)}
 ${tajuk}
 <text x="${LEBAR / 2}" y="470" text-anchor="middle" fill="${w.utama}" fill-opacity="0.8" ${atributFon(tema.fonTeks, 36)}>${eskapXml(o.teks.bawah)}</text>
 <rect x="${xQr}" y="${yQr}" width="${kotakQr}" height="${kotakQr}" rx="36" fill="#ffffff" stroke="${w.aksen}" stroke-width="5"/>
-<g transform="translate(${xQr + pad} ${yQr + pad}) scale(${skalaQr.toFixed(4)})"><path d="${qr.laluan}" fill="#111111" shape-rendering="crispEdges"/></g>
+<g transform="translate(${xQr + pad} ${yQr + pad}) scale(${skalaQr.toFixed(4)})"><path d="${qr.laluan}" fill="#111111"${o.gayaQr === "bucu-lembut" ? "" : ' shape-rendering="crispEdges"'}/></g>
 ${arahan}
 <text x="${LEBAR / 2}" y="${TINGGI - 98}" text-anchor="middle" fill="${warnaKaki}" fill-opacity="0.75" font-family="'Nunito', sans-serif" font-weight="800" font-size="28">📸 guest's pov</text>
 </svg>`;

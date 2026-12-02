@@ -13,6 +13,14 @@ describe("kad QR", () => {
     expect(q.laluan).toMatch(/^M\d+ \d+h1v1h-1z/);
   });
 
+  it("corak bucu lembut menghasilkan modul bulat", () => {
+    const k = laluanQr("https://a/u/b", "kotak");
+    const b = laluanQr("https://a/u/b", "bucu-lembut");
+    expect(b.saiz).toBe(k.saiz);
+    expect(b.laluan).toContain("a0.3 0.3");
+    expect(k.laluan).not.toContain("a0.3");
+  });
+
   it("teks dieskap (tiada suntikan markup)", () => {
     const svg = binaSvgKad({ tema: SENARAI_TEMA[0]!, teks: { ...teks, tajuk: "<script>x</script>" }, urlQr: "https://a/u/b" });
     expect(svg).not.toContain("<script>");
@@ -39,9 +47,11 @@ describe("kad QR", () => {
     const dir = process.env.SIMPAN_KAD;
     if (dir) mkdirSync(dir, { recursive: true });
     for (const tema of [...SENARAI_TEMA, TEMA_RINGKAS]) {
-      const svg = binaSvgKad({ tema, teks, urlQr: "https://guestspov.my/u/abcdefghjk" });
-      expect(svg.startsWith("<svg")).toBe(true);
-      if (dir) writeFileSync(join(dir, `${tema.kod}.svg`), svg);
+      for (const gayaQr of ["kotak", "bucu-lembut"] as const) {
+        const svg = binaSvgKad({ tema, teks, urlQr: "https://guestspov.my/u/abcdefghjk", gayaQr });
+        expect(svg.startsWith("<svg")).toBe(true);
+        if (dir) writeFileSync(join(dir, `${tema.kod}--${gayaQr}.svg`), svg);
+      }
     }
   });
 });

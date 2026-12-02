@@ -103,12 +103,27 @@ try {
   await a.click('button:has-text("Emas Klasik")');
   await a.click("text=Simpan reka bentuk");
   await a.waitForSelector("text=Reka bentuk kad disimpan");
-  const [dl] = await Promise.all([a.waitForEvent("download", { timeout: 60000 }), a.click('button:has-text("Kad meja A6 (PNG)")')]);
+  const [dl] = await Promise.all([a.waitForEvent("download", { timeout: 60000 }), a.click('button:has-text("Kad meja (A6)")')]);
   await dl.saveAs(join(HASIL, "kad-A6.png"));
   lapor("studio: tema disimpan & PNG A6 dimuat turun");
 
   // ---------- TETAMU (telefon) ----------
   const tel = await b.newContext({ viewport: { width: 390, height: 844 } });
+
+  // ---------- CUSTOMER: reka kad di /kad/[token] ----------
+  const k = await tel.newPage();
+  k.on("pageerror", (e) => ralatJs.push("kad: " + e.message));
+  await k.goto(B + "/kad/" + token);
+  semak((await k.locator("text=SVG").count()) === 0, "butang SVG tidak sepatutnya dipapar kepada customer");
+  await k.click('button:has-text("Bunga Blush")');
+  await k.click('button:has-text("Bucu lembut")');
+  await k.click("text=Simpan reka bentuk");
+  await k.waitForSelector("text=Reka bentuk kad disimpan");
+  await k.reload();
+  semak((await k.getAttribute('button:has-text("Bunga Blush")', "aria-pressed")) === "true", "tema customer tidak disimpan");
+  semak((await k.getAttribute('button:has-text("Bucu lembut")', "aria-pressed")) === "true", "corak QR tidak disimpan");
+  lapor("customer: tukar tema & corak QR di /kad, disimpan selepas muat semula; tiada SVG");
+
   const t = await tel.newPage();
   t.on("pageerror", (e) => ralatJs.push("tetamu: " + e.message));
   await t.goto(B + "/u/" + slug);

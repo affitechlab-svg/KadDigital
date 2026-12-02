@@ -12,10 +12,11 @@ export function hujungHariMy(tarikh: string, tambahHari: number): Date {
 /** Upload tetamu dibuka sehingga 7 hari selepas majlis (FAQ landing page). */
 export const HARI_UPLOAD_SELEPAS_MAJLIS = 7;
 
+/** Tempoh simpanan galeri dikira SELEPAS upload ditutup (bukan dari tarikh majlis). */
 export function kiraTarikhPesanan(tarikhMajlis: string, tempohSimpanHari: number) {
   return {
     upload_tutup_pada: hujungHariMy(tarikhMajlis, HARI_UPLOAD_SELEPAS_MAJLIS).toISOString(),
-    simpan_hingga: hujungHariMy(tarikhMajlis, tempohSimpanHari).toISOString(),
+    simpan_hingga: hujungHariMy(tarikhMajlis, HARI_UPLOAD_SELEPAS_MAJLIS + tempohSimpanHari).toISOString(),
   };
 }
 

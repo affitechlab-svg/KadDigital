@@ -26,9 +26,9 @@ export const skemaBayaran = z.object({
 
 const warnaHex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Warna tidak sah");
 
-export const skemaKad = z.object({
-  id: z.string().uuid(),
+const medanKad = {
   tema_kod: z.string().regex(/^[a-z-]{3,30}$/),
+  gaya_qr: z.enum(["kotak", "bucu-lembut"]).default("kotak"),
   warna: z.object({ latar: warnaHex, utama: warnaHex, aksen: warnaHex }),
   teks_kad: z.object({
     atas: z.string().trim().max(40),
@@ -36,7 +36,13 @@ export const skemaKad = z.object({
     bawah: z.string().trim().max(60),
     arahan: z.string().trim().max(70),
   }),
-});
+};
+
+/** Admin (Studio) — dikenal pasti melalui id pesanan + sesi admin (RLS). */
+export const skemaKad = z.object({ id: z.string().uuid(), ...medanKad });
+
+/** Customer (/kad/[token]) — dikenal pasti melalui token galeri rahsia. */
+export const skemaKadCustomer = z.object({ token: z.string().regex(/^[A-Za-z0-9]{24}$/), ...medanKad });
 
 export const skemaId = z.string().uuid();
 

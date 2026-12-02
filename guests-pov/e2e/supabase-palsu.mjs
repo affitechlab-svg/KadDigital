@@ -55,7 +55,7 @@ function padan(baris, params) {
 function lalai(jadual, b) {
   const kini = new Date().toISOString();
   if (jadual === "pesanan")
-    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, dicipta_pada: kini, ...b };
+    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, dicipta_pada: kini, ...b };
   if (jadual === "gambar") return { id: randomUUID(), laluan_kecil: null, caption: null, dipilih_slaid: false, disembunyi: false, dicipta_pada: kini, ...b };
   return b;
 }

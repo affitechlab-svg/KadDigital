@@ -34,12 +34,12 @@ Admin sahaja. `id` → `auth.users`. Dicipta **manual** (tiada trigger daftar au
 | jenis_majlis, tajuk_majlis, tarikh_majlis, lokasi, anggaran_tetamu, catatan | |
 | pakej_kod, harga_sen | harga disalin semasa tempahan |
 | status, dibayar_pada, kaedah_bayaran | bayaran disahkan manual oleh admin |
-| tema_kod, warna (jsonb), teks_kad (jsonb) | reka bentuk kad QR |
+| tema_kod, warna (jsonb), teks_kad (jsonb), gaya_qr | reka bentuk kad QR; `gaya_qr` = `kotak` / `bucu-lembut` (migrasi 0008). Boleh diubah admin (Studio) atau customer (`/kad/[token]`) |
 | slug_upload | 10 aksara, dalam QR (`/u/[slug]`) |
 | token_galeri | 24 aksara rahsia (`/g`, `/s`, `/kad`) |
 | pin_hash | `scrypt$garam$hash`, PIN tidak disimpan |
 | upload_tutup_pada | tarikh majlis + 7 hari, 23:59 MYT |
-| simpan_hingga | tarikh majlis + `tempoh_simpan_hari`, 23:59 MYT |
+| simpan_hingga | **upload_tutup_pada + `tempoh_simpan_hari`**, 23:59 MYT (dikira selepas upload ditutup) |
 
 Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan tarikh.
 

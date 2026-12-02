@@ -445,3 +445,30 @@
   - Production: has_function_privilege anon/authenticated = false; deploy READY; `/u/<slug>` papar borang baharu
 - **Belum siap / TODO:** pemilik uji semula dari telefon
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 09:00] — Guest's POV: studio kad customer, corak QR, tempoh simpan selepas upload
+- **Fasa:** luar fasa (Guest's POV G7 maklum balas)
+- **Buat apa:**
+  - `komponen/kad/StudioKad.tsx` dikongsi (mod admin/customer); API `POST /api/kad/simpan` (token galeri,
+    Zod, had kadar, tema dipaksa ringkas jika pakej tiada `kad_tema`).
+  - `laluanQr(url, gaya)` + `gayaQr` (bucu-lembut).
+  - Migrasi 0008 `pesanan.gaya_qr`.
+  - Butang muat turun seragam; SVG admin sahaja.
+  - `kiraTarikhPesanan`: `simpan_hingga = tutup upload + tempoh`; data production dikemas kini.
+  - FAQ landing + PRD.
+- **Fail disentuh:**
+  - `guests-pov/komponen/kad/{StudioKad,ButangMuatTurun}.tsx` (StudioKad dipindah dari `komponen/admin/`)
+  - `guests-pov/app/api/kad/simpan/route.ts`, `guests-pov/app/kad/[token]/page.tsx`,
+    `guests-pov/app/admin/(dalam)/tempahan/[id]/kad/page.tsx`
+  - `guests-pov/lib/kad/{bina,bina.test}.ts`, `guests-pov/lib/skema/pesanan.ts`, `guests-pov/lib/jenis.ts`,
+    `guests-pov/lib/util/{tarikh,util.test}.ts`
+  - `guests-pov/supabase/migrations/20261202000008_gaya_qr.sql`, `guests-pov/e2e/*`,
+    `guests-pov/docs/{DATA-MODEL,PRD}.md`, `guests-pov/WORK-LOG.md`
+  - `landing/guests-pov/index.html` + XML
+- **Migrasi DB:** `20261202000008_gaya_qr.sql` (production) + kemas kini data `simpan_hingga` pesanan aktif
+- **Env baru:** tiada
+- **Diuji:**
+  - lint/typecheck; `pnpm test` 19 lulus; OpenCV 14/14; `pnpm test:aliran` semua lulus
+  - Production: `/kad/<token>` papar studio + "Poster berdiri (A4)", tiada SVG; `/api/kad/simpan` {} → 400
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tempoh simpanan kini dari tutup upload (PRD + FAQ dikemas kini dalam commit sama)

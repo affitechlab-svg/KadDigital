@@ -51,3 +51,23 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - Ujian SQL: caption setiap gambar disimpan.
   - Production: migrasi berjaya, keselamatan kekal; borang baharu hidup.
 - Status: Siap. Sila uji semula langkah 5–6 G7 dari telefon. Upload semula XML landing page ke Blogger.
+
+## 2026-12-02 — Customer reka kad sendiri + corak QR + tempoh simpan
+- Diminta (maklum balas ujian G7):
+  - Customer boleh pilih reka kad.
+  - "Standee" mengelirukan.
+  - 2 butang PNG nampak macam "dah dipilih".
+  - SVG tak boleh diedit.
+  - Galeri patut disimpan dikira selepas upload ditutup.
+- Dibuat:
+  - Halaman kad customer kini **studio**: pilih tema & hiasan, **corak QR (Kotak / Bucu lembut)**, warna,
+    teks → Simpan. Admin juga boleh ubah di Studio.
+  - Butang muat turun kini sama rupa dengan penerangan: "Kad meja (A6) · untuk meja tetamu",
+    "Poster berdiri (A4) · untuk bingkai/standee". SVG hanya di Studio admin ("untuk pereka grafik").
+  - **Tempoh simpanan galeri kini dikira selepas upload ditutup** (contoh Premium: upload tutup 9 Dis 2026,
+    galeri simpan hingga 9 Dis 2027). Tempahan sedia ada dikemas kini. FAQ landing page + XML dikemas kini.
+- Diuji:
+  - QR 7 tema × 2 corak boleh di-scan (14/14, OpenCV).
+  - Aliran penuh lulus, termasuk customer tukar tema + corak dan pilihan kekal selepas muat semula.
+  - Production: migrasi 0008, deploy, halaman kad papar studio baharu.
+- Status: Siap. Upload semula XML landing page ke Blogger.

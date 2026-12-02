@@ -22,7 +22,7 @@ WhatsApp/telefon dan tidak sampai kepada tuan rumah.
 | Video | ✗ | ✗ | ✓ |
 | Slaid skrin dewan | ✗ | ✗ | ✓ (50 gambar) |
 
-Upload ditutup 7 hari selepas tarikh majlis.
+Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **selepas upload ditutup**.
 
 ## 4. Skrin & laluan
 | Laluan | Skrin |

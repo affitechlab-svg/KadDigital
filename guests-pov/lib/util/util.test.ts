@@ -36,10 +36,11 @@ describe("PIN & token", () => {
 });
 
 describe("tarikh", () => {
-  it("tutup upload 7 hari selepas majlis 23:59 MYT; simpan ikut tempoh", () => {
+  it("tutup upload 7 hari selepas majlis 23:59 MYT; simpanan dikira SELEPAS upload ditutup", () => {
     const t = kiraTarikhPesanan("2027-03-14", 14);
     expect(t.upload_tutup_pada).toBe("2027-03-21T15:59:59.000Z");
-    expect(t.simpan_hingga).toBe("2027-03-28T15:59:59.000Z");
+    expect(t.simpan_hingga).toBe("2027-04-04T15:59:59.000Z");
+    expect(Date.parse(t.simpan_hingga)).toBeGreaterThan(Date.parse(t.upload_tutup_pada));
   });
 
   it("format", () => {

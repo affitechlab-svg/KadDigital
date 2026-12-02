@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StudioKad } from "@/komponen/admin/StudioKad";
+import { StudioKad } from "@/komponen/kad/StudioKad";
 import { dapatkanPakej, dapatkanPesanan } from "@/lib/data";
 import { teksLalai } from "@/lib/kad/bina";
 import { SENARAI_TEMA, TEMA_RINGKAS, urlGoogleFonts } from "@/lib/kad/tema";
@@ -40,7 +40,9 @@ export default async function HalamanStudio({ params }: { params: Promise<{ id: 
         <p className="font-semibold text-dakwat-lembut">{p.kod_rujukan} · Pakej {pakej.nama}</p>
       </div>
       <StudioKad
+        mod="admin"
         id={p.id}
+        gayaQrAwal={p.gaya_qr}
         bolehTema={pakej.kad_tema}
         temaAwal={p.tema_kod}
         warnaAwal={p.warna}
