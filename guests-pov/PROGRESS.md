@@ -45,7 +45,8 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 - [x] https://guests-pov.vercel.app: `/admin/masuk` 200, `/admin` → log masuk, link salah → 404, awam tanpa log masuk Vercel
 
 ## G7 — Admin + ujian majlis sebenar ⬜ (SETERUSNYA — Prompt G7)
-- [ ] Akaun admin; semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus
+- [x] Akaun admin dicipta (profil admin)
+- [ ] Semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus (ujian majlis sebenar dari telefon)
 
 ## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜
 

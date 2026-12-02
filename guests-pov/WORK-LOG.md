@@ -31,3 +31,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Diuji: halaman log masuk dibuka (200), /admin tanpa log masuk dihalakan ke log masuk, pautan salah → 404,
   app boleh dibuka orang awam tanpa akaun Vercel, dan app berhubung dengan database sebenar.
 - Status: Siap. Seterusnya G7: cipta akaun admin di Supabase, kemudian ujian majlis sebenar dari telefon.
+
+## 2026-12-02 — G7 (mula): akaun admin
+- Dibuat: Pengguna Supabase pemilik (dicipta sendiri, disahkan) dijadikan admin dalam jadual `profil`.
+  Kata laluan hanya diketahui pemilik.
+- Diuji: 1 admin dalam `profil`; e-mel disahkan.
+- Status: Pemilik boleh log masuk di https://guests-pov.vercel.app/admin. Seterusnya: ujian majlis sebenar (AC [P]).
