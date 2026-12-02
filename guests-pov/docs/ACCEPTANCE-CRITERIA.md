@@ -1,0 +1,36 @@
+# Acceptance Criteria — Guest's POV ("siap bila…")
+
+Tanda ✅ hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan · **[P]** = mesti diuji di production.
+
+## AC-1 Admin
+- [x] [T] Tanpa log masuk, `/admin` dihalakan ke `/admin/masuk`. Pengguna bukan admin dapat 404.
+- [x] [T] Kata laluan salah ditolak dengan mesej BM.
+- [ ] [P] Admin sebenar boleh log masuk di production.
+
+## AC-2 Tempahan & bayaran
+- [x] [T] Tampal mesej WhatsApp dari landing page mengisi 9 medan dengan betul.
+- [x] [T] "Tandakan dibayar" memaparkan PIN 6 digit **sekali** + butang WhatsApp dengan semua link.
+- [x] [T] PIN disimpan sebagai hash sahaja. "Hantar semula" menjana PIN baharu.
+- [ ] [P] Mesej WhatsApp sampai ke telefon customer dan semua link boleh dibuka.
+
+## AC-3 Kad QR
+- [x] [T] 6 tema + kad ringkas (Asas). QR setiap tema boleh di-scan (dinyahkod OpenCV).
+- [x] [T] PNG A6 = 1240×1753, A4 = 2480 lebar (300dpi), dengan font sebenar.
+- [ ] [P] Kad dicetak dan di-scan dengan telefon membuka `/u/[slug]` production.
+
+## AC-4 Tetamu upload
+- [x] [T] Pilih gambar + nama + caption, kemudian "Terima kasih". Saiz fail dalam ZIP = asal (kualiti asal).
+- [x] [T] Had kuota, video (Premium sahaja), saiz, upload ditutup, dan had kadar dikuatkuasakan di server.
+- [x] [T] Tiada scroll mendatar pada 360px.
+- [ ] [P] Upload dari iPhone (HEIC) dan Android berjaya di production.
+
+## AC-5 Galeri, ZIP, slaid
+- [x] [T] PIN salah ditolak (5 cubaan / 15 minit). PIN betul membuka galeri dengan caption + nama.
+- [x] [T] ZIP sah (`unzip -t`) + `caption-ucapan.csv`. Tanpa PIN = 401.
+- [x] [T] Slaid hanya gambar dipilih (maks 50, Premium).
+- [ ] [P] ZIP besar (> 100 gambar) berjaya dimuat turun di production.
+
+## AC-6 Keselamatan
+- [x] [P] RLS aktif 5/5 jadual. anon/authenticated tidak boleh panggil `simpan_gambar` / `semak_had_kadar`.
+- [x] [T] Kunci rahsia tiada dalam bundle pelayar.
+- [ ] [P] Env Vercel ditetapkan; tiada rahsia dalam repo (`git grep`).

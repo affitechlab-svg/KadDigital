@@ -64,6 +64,8 @@ menguji RLS atau storan Supabase sebenar. Sebelum guna untuk pelanggan sebenar, 
 pada projek Supabase sebenar: tempah, aktifkan, upload dari telefon, buka galeri dengan PIN, muat turun ZIP.
 
 ## Dokumen
+- `CLAUDE.md`: peraturan untuk Claude (baca dulu) · `WORK-LOG.md`: log kerja · `PROMPT-PACK.md`: prompt sedia tampal
+- `docs/PRD.md`: skop, peranan, skrin, aliran · `docs/ACCEPTANCE-CRITERIA.md` · `docs/BUILD-PHASES.md`
 - `docs/DATA-MODEL.md`: jadual, fungsi, polisi RLS, storan
 - `docs/TECH-STACK.md`: pakej yang dibenarkan
 - `PROGRESS.md`: status fasa G0–G5

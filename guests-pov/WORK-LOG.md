@@ -1,0 +1,26 @@
+# WORK-LOG — Guest's POV
+
+Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12-02 ada dalam `../WORK-LOG.md`.
+
+## 2026-12-01 — Landing page & sistem dibina (ringkasan)
+- Dibuat:
+  - Landing page (HTML + templat Blogger), borang tempahan ke WhatsApp.
+  - App sistem (admin, kad QR 6 tema, upload tetamu, galeri PIN, ZIP, slaid).
+- Diuji: ujian unit, aliran penuh dalam browser (Supabase tiruan), keselamatan DB tempatan.
+- Status: Siap. Landing page hidup di Blogger.
+
+## 2026-12-02 — Database Supabase sebenar
+- Dibuat:
+  - Projek `guests-pov` (Singapura) dalam akaun Supabase berasingan. Migrasi + harga pakej dipasang,
+    pendaftaran awam ditutup.
+  - Tutup isu kebenaran lalai Supabase (migrasi 0006).
+- Diuji: 6 ujian keselamatan pada Supabase sebenar lulus; 13 semakan SQL tempatan lulus.
+- Status: Siap. Seterusnya: deploy Vercel (G6).
+
+## 2026-12-02 — Prompt pack disesuaikan + dokumen lengkap
+- Diminta: Sesuaikan "Vibe Coding 101 Prompt Pack" dengan sistem ini supaya kerja ikut langkah dan jimat token.
+- Dibuat:
+  - `PROMPT-PACK.md`: Kotak Idea diisi, status setiap fasa, prompt sedia tampal untuk langkah seterusnya.
+  - `CLAUDE.md` + `WORK-LOG.md` khas untuk folder ini.
+  - `docs/PRD.md`, `docs/ACCEPTANCE-CRITERIA.md`, `docs/BUILD-PHASES.md`.
+- Status: Siap.

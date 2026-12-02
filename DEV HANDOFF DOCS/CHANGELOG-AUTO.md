@@ -392,3 +392,18 @@
   - Tempatan: `jalan-ujian-sql.sh` 13 semakan lulus.
 - **Belum siap / TODO:** deploy Vercel (perlu token), `site_url` Auth selepas URL Vercel diketahui, akaun admin.
 - **Beza dari dokumen:** tiada (DATA-MODEL.md dikemas kini dalam commit sama)
+
+## [2026-12-02 06:00] — Guest's POV: prompt pack + dokumen & log berasingan
+- **Fasa:** luar fasa
+- **Buat apa:** Prompt pack LearnAI disesuaikan (`guests-pov/PROMPT-PACK.md`). Tambah `guests-pov/CLAUDE.md`
+  (mula sesi baca PROGRESS + 5 entri WORK-LOG sahaja), `guests-pov/WORK-LOG.md`, `docs/PRD.md`,
+  `docs/ACCEPTANCE-CRITERIA.md` (tanda [T]/[P]), `docs/BUILD-PHASES.md` (G0–G9). Log Guest's POV seterusnya
+  dalam `guests-pov/WORK-LOG.md`; CHANGELOG-AUTO root kekal untuk entri teknikal.
+- **Fail disentuh:** `guests-pov/CLAUDE.md`, `guests-pov/WORK-LOG.md`, `guests-pov/PROMPT-PACK.md`,
+  `guests-pov/PROGRESS.md`, `guests-pov/README.md`, `guests-pov/docs/{PRD,ACCEPTANCE-CRITERIA,BUILD-PHASES}.md`,
+  `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** dokumen sahaja (tiada perubahan kod)
+- **Belum siap / TODO:** G6 deploy Vercel
+- **Beza dari dokumen:** tiada

@@ -249,3 +249,10 @@ Format setiap entri:
   fungsi dalaman upload terus (boleh memintas semakan fail). Ditutup dengan migrasi baharu dan diuji
   pada Supabase sebenar (6/6 ujian lulus). Ujian tempatan kini meniru tingkah laku ini.
 - Status: Database siap. Seterusnya: token Vercel untuk deploy app, kemudian cipta akaun admin.
+
+## 2026-12-02 (UTC) — Prompt pack Guest's POV + log berasingan
+- Diminta: Sesuaikan "Vibe Coding 101 Prompt Pack" kepada sistem Guest's POV supaya ikut langkah & jimat token.
+- Dibuat: `guests-pov/PROMPT-PACK.md` (Kotak Idea diisi, status fasa, prompt sedia tampal G6–G8, tips
+  jimat token). Folder `guests-pov/` kini ada `CLAUDE.md`, `WORK-LOG.md` dan dokumen PRD/Acceptance
+  Criteria/BUILD-PHASES sendiri. **Mulai sekarang log kerja Guest's POV ditulis dalam `guests-pov/WORK-LOG.md`.**
+- Status: Siap.

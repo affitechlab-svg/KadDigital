@@ -36,6 +36,19 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 - [x] Rahsia server tiada dalam bundle pelayar
 - [ ] **Belum: ujian pada projek Supabase SEBENAR** (Docker/Supabase tidak tersedia dalam sandbox). Lihat README.
 
+## G5b — Supabase production ✅
+- [x] Projek `guests-pov` Singapura (akaun berasingan), migrasi 0001–0006 + seed
+- [x] Pendaftaran awam ditutup; ujian keselamatan production 6/6 lulus
+
+## G6 — Deploy Vercel ⬜ (SETERUSNYA — guna Prompt G6 dalam PROMPT-PACK.md)
+- [ ] Token Vercel, deploy, env production, `site_url` Auth
+- [ ] `/admin/masuk` 200 di URL production
+
+## G7 — Admin + ujian majlis sebenar ⬜
+- [ ] Akaun admin; semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus
+
+## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜
+
 ## Ditangguh (belum dibina)
 - Bayaran online automatik (ToyyibPay)
 - Cron automatik tamat tempoh (kini butang manual)
