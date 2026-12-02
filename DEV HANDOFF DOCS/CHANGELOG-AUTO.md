@@ -344,3 +344,16 @@
   borang → `wa.me/601136898377`, tiada ralat JS; semakan visual hero.
 - **Belum siap / TODO:** deploy sistem `guests-pov/` (token Supabase/Vercel ditangguhkan oleh pemilik).
 - **Beza dari dokumen:** tiada
+
+## [2026-12-02 03:00] — Guest's POV: perkemas salinan (hook) + jana semula XML
+- **Fasa:** luar fasa
+- **Buat apa:** Eyebrow, H1 (highlight "by guest"), tagline, lead hook, H2 + lead Ciri, dan jawapan FAQ
+  jurugambar ditulis semula. Lead tidak menyebut video (Premium sahaja).
+- **Fail disentuh:** `landing/guests-pov/index.html`, `landing/guests-pov/blogger/guests-pov-blogger.xml`,
+  `WORK-LOG.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** `xmllint` lulus, fail ASCII; render 360/390/1280px tiada scroll mendatar; borang
+  `wa.me/601136898377`, tiada ralat JS; semakan visual hero.
+- **Belum siap / TODO:** tiada (deploy sistem ditangguhkan pemilik)
+- **Beza dari dokumen:** tiada

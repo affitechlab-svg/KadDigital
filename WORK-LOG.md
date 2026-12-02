@@ -215,3 +215,15 @@ Format setiap entri:
   - Tajuk tab browser dikemas kini. Fail XML Blogger dijana semula.
 - Status: Siap. Upload semula `guests-pov-blogger.xml` ke Blogger (Tema → ▾ → Pulihkan).
   Setup token Supabase/Vercel ditangguhkan atas permintaan anda.
+
+## 2026-12-02 (UTC) — Perkemas ayat landing page (hook)
+- Diminta: Jadikan ayat-ayat baharu lebih menarik dan ada hook.
+- Dibuat:
+  - Label atas: **"Satu QR. Ratusan kenangan."**
+  - Tajuk: **"Digital photobook, by guest"**, dengan "by guest" ditonjolkan.
+  - Tagline: *"Setiap gambar ada cerita. Biar tetamu yang menceritakannya."*
+  - Ayat pembuka (hook): "Momen terindah majlis anda sedang dirakam sekarang… dalam telefon tetamu. …"
+  - Ciri: **"Dari POV tetamu, jadi kenangan anda."** + ayat sokongan.
+  - FAQ jurugambar dibuka dengan *"Jurugambar merakam majlis anda. Tetamu merakam rasa majlis anda."*
+  - XML Blogger dijana semula.
+- Status: Siap. Upload semula XML ke Blogger.
