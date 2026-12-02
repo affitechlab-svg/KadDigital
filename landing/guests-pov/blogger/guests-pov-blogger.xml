@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:version='2' expr:dir='data:blog.languageDirection' lang='ms' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
-<!-- Templat Blogger Guest's POV — DIJANA AUTOMATIK oleh jana-xml.py daripada ../index.html. Jangan edit terus. -->
+<html b:responsive='true' b:version='2' class='v2' expr:dir='data:blog.languageDirection' lang='ms' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<!-- Templat Blogger Guest's POV. DIJANA AUTOMATIK oleh jana-xml.py daripada ../index.html. Jangan edit terus. -->
 <head>
-<meta charset='utf-8'/>
+<b:include data='blog' name='all-head-content'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<title>Guest's POV — Gambar &amp; Ucapan Tetamu Majlis Anda</title>
+<title>Guest's POV &#x2014; Gambar &amp; Ucapan Tetamu Majlis Anda</title>
 <meta name="description" content="Satu kod QR di majlis anda. Tetamu scan, hantar gambar berserta caption &amp; ucapan, semuanya terkumpul dalam galeri peribadi anda."/>
 <meta name="theme-color" content="#ff6f61"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23ff6f61'/%3E%3Crect x='10' y='16' width='28' height='20' rx='6' fill='white'/%3E%3Crect x='18' y='12' width='12' height='6' rx='3' fill='white'/%3E%3Cpath d='M24 32c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z' fill='%23ff6f61'/%3E%3C/svg%3E"/>
@@ -224,9 +224,9 @@ section{padding:80px 0;scroll-margin-top:64px}
 .plan.pop .price small{color:#d9c9e3}
 .plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:.95rem;flex:1;font-weight:600}
 .plan li{display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--coral);font-weight:800;flex:none}
+.plan li::before{content:"\2713 ";color:var(--coral);font-weight:800;flex:none}
 .plan li.no{color:#b3a6b8}
-.plan li.no::before{content:"—";color:#cdbfd1}
+.plan li.no::before{content:"\2014 ";color:#cdbfd1}
 .plan.pop li.no{color:#9c84ad}
 .plan .btn{width:100%}
 .price-note{text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:26px;font-weight:600}
@@ -449,7 +449,7 @@ body{margin:0!important}
 
 <header class="nav">
   <div class="wrap">
-    <a href="#" class="logo" aria-label="Guest's POV — laman utama">
+    <a href="#" class="logo" aria-label="Guest's POV &#x2014; laman utama">
       <svg aria-hidden="true"><use href="#logo-mark"/></svg>
       <span class="logo-text">guest's <b>pov</b></span>
     </a>
@@ -469,17 +469,17 @@ body{margin:0!important}
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <div class="wrap">
     <div>
-      <span class="eyebrow">📸 Kod QR gambar tetamu</span>
+      <span class="eyebrow">&#x1F4F8; Kod QR gambar tetamu</span>
       <h1>Setiap tetamu, satu <span class="hl">jurukamera<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14c40-10 90-12 194-4" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
       <p class="lead">Letak satu kod QR di majlis anda. Tetamu scan, pilih gambar dari telefon, tulis caption atau ucapan, dan tekan hantar. Semua gambar dan ucapan masuk terus ke galeri peribadi anda.</p>
       <div class="hero-cta">
-        <a class="btn btn-coral" href="#tempah">Tempah sekarang →</a>
+        <a class="btn btn-coral" href="#tempah">Tempah sekarang &#x2192;</a>
         <a class="btn btn-ghost" href="#cara">Macam mana ia berfungsi?</a>
       </div>
       <ul class="hero-trust">
-        <li>✨ Tak perlu app</li>
-        <li>🙌 Tetamu tak perlu daftar</li>
-        <li>💯 Kualiti asal</li>
+        <li>&#x2728; Tak perlu app</li>
+        <li>&#x1F64C; Tetamu tak perlu daftar</li>
+        <li>&#x1F4AF; Kualiti asal</li>
       </ul>
     </div>
 
@@ -500,7 +500,7 @@ body{margin:0!important}
             </g>
           </svg>
         </div>
-        <p>Scan &amp; kongsi gambar serta ucapan anda 💌</p>
+        <p>Scan &amp; kongsi gambar serta ucapan anda &#x1F48C;</p>
       </div>
 
       <div class="phone">
@@ -515,20 +515,20 @@ body{margin:0!important}
           </div>
           <div class="field">
             <label>Caption / Ucapan</label>
-            <div class="caption">Selamat pengantin baru! Semoga bahagia hingga ke Jannah 🤍<span class="cursor"></span></div>
+            <div class="caption">Selamat pengantin baru! Semoga bahagia hingga ke Jannah &#x1F90D;<span class="cursor"></span></div>
           </div>
-          <div class="send">Hantar gambar 🚀</div>
+          <div class="send">Hantar gambar &#x1F680;</div>
         </div>
       </div>
 
       <div class="polaroid">
         <span class="badge-new">Baru masuk!</span>
         <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-selfie"/></svg><img data-gambar="selfie" alt="" loading="lazy"/></div>
-        <q>Geng asrama reunion terus! Barakallah 🥳</q>
-        <span>— Farah &amp; geng · 9:42 malam</span>
+        <q>Geng asrama reunion terus! Barakallah &#x1F973;</q>
+        <span>&#x2014; Farah &amp; geng &#xB7; 9:42 malam</span>
       </div>
-      <span class="float-heart h1">💖</span>
-      <span class="float-heart h2">✨</span>
+      <span class="float-heart h1">&#x1F496;</span>
+      <span class="float-heart h2">&#x2728;</span>
     </div>
   </div>
 </section>
@@ -537,27 +537,27 @@ body{margin:0!important}
 <section class="problem">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">🤔 Kenapa Guest's POV</span>
+      <span class="eyebrow">&#x1F914; Kenapa Guest's POV</span>
       <h2>Ratusan gambar tetamu. Berapa yang sampai kepada anda?</h2>
       <p class="lead">Tetamu ambil gambar dari sudut yang jurugambar tak nampak, tapi gambar itu tersimpan dalam telefon mereka atau hilang dalam group WhatsApp.</p>
     </div>
     <div class="compare">
       <div class="compare-box bad">
-        <h3>😩 Tanpa Guest's POV</h3>
+        <h3>&#x1F629; Tanpa Guest's POV</h3>
         <ul>
-          <li><b>✕</b>Gambar bersepah di WhatsApp, IG Story dan telefon tetamu</li>
-          <li><b>✕</b>Perlu minta satu-satu, berminggu selepas majlis</li>
-          <li><b>✕</b>Gambar dimampatkan dan kualitinya merosot</li>
-          <li><b>✕</b>Ucapan tetamu hilang begitu sahaja</li>
+          <li><b>&#x2715;</b>Gambar bersepah di WhatsApp, IG Story dan telefon tetamu</li>
+          <li><b>&#x2715;</b>Perlu minta satu-satu, berminggu selepas majlis</li>
+          <li><b>&#x2715;</b>Gambar dimampatkan dan kualitinya merosot</li>
+          <li><b>&#x2715;</b>Ucapan tetamu hilang begitu sahaja</li>
         </ul>
       </div>
       <div class="compare-box good">
-        <h3>🥰 Dengan Guest's POV</h3>
+        <h3>&#x1F970; Dengan Guest's POV</h3>
         <ul>
-          <li><b>✓</b>Satu kod QR dan semua gambar terkumpul di satu galeri</li>
-          <li><b>✓</b>Masuk secara langsung semasa majlis berlangsung</li>
-          <li><b>✓</b>Kualiti asal, terus dari kamera tetamu</li>
-          <li><b>✓</b>Setiap gambar disertakan caption dan ucapan tetamu</li>
+          <li><b>&#x2713;</b>Satu kod QR dan semua gambar terkumpul di satu galeri</li>
+          <li><b>&#x2713;</b>Masuk secara langsung semasa majlis berlangsung</li>
+          <li><b>&#x2713;</b>Kualiti asal, terus dari kamera tetamu</li>
+          <li><b>&#x2713;</b>Setiap gambar disertakan caption dan ucapan tetamu</li>
         </ul>
       </div>
     </div>
@@ -568,7 +568,7 @@ body{margin:0!important}
 <section id="cara">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">🪄 Cara guna</span>
+      <span class="eyebrow">&#x1FA84; Cara guna</span>
       <h2>Tiga langkah. Siap dalam 5 minit.</h2>
     </div>
     <div class="steps">
@@ -595,13 +595,13 @@ body{margin:0!important}
 <section class="spotlight">
   <div class="wrap">
     <div class="wall" aria-hidden="true">
-      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-pelamin"/></svg><img data-gambar="pelamin" alt="" loading="lazy"/></div><q>Pelamin paling cantik pernah Kak Ina tengok!</q><span>— Kak Ina</span></div>
-      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-selfie"/></svg><img data-gambar="selfie" alt="" loading="lazy"/></div><q>Geng asrama reunion terus 😂</q><span>— Farah &amp; geng</span></div>
-      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Semoga sakinah, mawaddah wa rahmah 🤲</q><span>— Keluarga Pak Su</span></div>
-      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-kek"/></svg><img data-gambar="kek" alt="" loading="lazy"/></div><q>Kek paling sedap tahun ni!</q><span>— Amir</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-pelamin"/></svg><img data-gambar="pelamin" alt="" loading="lazy"/></div><q>Pelamin paling cantik pernah Kak Ina tengok!</q><span>&#x2014; Kak Ina</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-selfie"/></svg><img data-gambar="selfie" alt="" loading="lazy"/></div><q>Geng asrama reunion terus &#x1F602;</q><span>&#x2014; Farah &amp; geng</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Semoga sakinah, mawaddah wa rahmah &#x1F932;</q><span>&#x2014; Keluarga Pak Su</span></div>
+      <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-kek"/></svg><img data-gambar="kek" alt="" loading="lazy"/></div><q>Kek paling sedap tahun ni!</q><span>&#x2014; Amir</span></div>
     </div>
     <div>
-      <span class="eyebrow">💌 Lebih daripada gambar</span>
+      <span class="eyebrow">&#x1F48C; Lebih daripada gambar</span>
       <h2>Setiap gambar datang bersama <span class="hand" style="color:var(--coral);font-size:1.15em">ucapan.</span></h2>
       <p class="lead">Semasa muat naik, tetamu boleh menulis caption, cerita di sebalik gambar atau doa untuk anda. Galeri anda jadi seperti buku tetamu digital yang penuh kenangan.</p>
       <ul class="checks">
@@ -617,7 +617,7 @@ body{margin:0!important}
 <section id="ciri">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">💡 Ciri</span>
+      <span class="eyebrow">&#x1F4A1; Ciri</span>
       <h2>Mudah untuk tetamu. Tenang untuk tuan rumah.</h2>
     </div>
     <div class="features">
@@ -668,10 +668,10 @@ body{margin:0!important}
 <!-- MAJLIS -->
 <section style="padding-top:0">
   <div class="wrap center">
-    <span class="eyebrow">🎊 Sesuai untuk</span>
+    <span class="eyebrow">&#x1F38A; Sesuai untuk</span>
     <h2>Apa sahaja majlis yang bermakna</h2>
     <div class="occasions">
-      <span>💍 Perkahwinan</span><span>💐 Pertunangan</span><span>👶 Aqiqah</span><span>🎂 Hari jadi</span><span>🏢 Majlis korporat</span><span>🎓 Konvokesyen</span><span>🤝 Reunion</span><span>🌙 Rumah terbuka</span>
+      <span>&#x1F48D; Perkahwinan</span><span>&#x1F490; Pertunangan</span><span>&#x1F476; Aqiqah</span><span>&#x1F382; Hari jadi</span><span>&#x1F3E2; Majlis korporat</span><span>&#x1F393; Konvokesyen</span><span>&#x1F91D; Reunion</span><span>&#x1F319; Rumah terbuka</span>
     </div>
   </div>
 </section>
@@ -680,7 +680,7 @@ body{margin:0!important}
 <section id="harga" class="pricing">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">🏷️ Harga</span>
+      <span class="eyebrow">&#x1F3F7;&#xFE0F; Harga</span>
       <h2>Bayar sekali untuk satu majlis</h2>
       <p class="lead">Tiada langganan dan tiada caj tersembunyi.</p>
     </div>
@@ -701,7 +701,7 @@ body{margin:0!important}
         <a class="btn btn-ghost js-pilih" data-pakej="Asas" href="#tempah">Pilih Asas</a>
       </div>
       <div class="plan pop">
-        <span class="pop-tag">⭐ Paling popular</span>
+        <span class="pop-tag">&#x2B50; Paling popular</span>
         <h3>Standard</h3>
         <p class="for">Kenduri kahwin dan majlis besar</p>
         <div class="price">RM99 <small>/ majlis</small></div>
@@ -741,23 +741,23 @@ body{margin:0!important}
 <section>
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">💬 Kata tuan rumah</span>
+      <span class="eyebrow">&#x1F4AC; Kata tuan rumah</span>
       <h2>Kenangan yang hampir terlepas</h2>
     </div>
     <div class="quotes">
       <figure class="quote">
-        <div class="stars" aria-label="5 bintang">★★★★★</div>
-        <p>“Lebih 400 gambar masuk dalam satu malam. Yang paling saya hargai ialah ucapan-ucapan tetamu, rasa macam baca buku tetamu.”</p>
+        <div class="stars" aria-label="5 bintang">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p>&#x201C;Lebih 400 gambar masuk dalam satu malam. Yang paling saya hargai ialah ucapan-ucapan tetamu, rasa macam baca buku tetamu.&#x201D;</p>
         <footer><span class="avatar" style="background:var(--peach)">NF</span><span><b>Nurul &amp; Faiz</b>Majlis perkahwinan, Shah Alam</span></footer>
       </figure>
       <figure class="quote">
-        <div class="stars" aria-label="5 bintang">★★★★★</div>
-        <p>“Mak saya yang tak pandai teknologi pun boleh scan dan hantar. Dia siap tulis doa panjang untuk cucu.”</p>
+        <div class="stars" aria-label="5 bintang">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p>&#x201C;Mak saya yang tak pandai teknologi pun boleh scan dan hantar. Dia siap tulis doa panjang untuk cucu.&#x201D;</p>
         <footer><span class="avatar" style="background:var(--mint)">PH</span><span><b>Puan Hidayah</b>Majlis aqiqah, Johor Bahru</span></footer>
       </figure>
       <figure class="quote">
-        <div class="stars" aria-label="5 bintang">★★★★★</div>
-        <p>“Kami pilih 50 gambar terbaik untuk slaid di skrin dewan. Staf berebut-rebut nak tengok gambar mereka naik.”</p>
+        <div class="stars" aria-label="5 bintang">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div>
+        <p>&#x201C;Kami pilih 50 gambar terbaik untuk slaid di skrin dewan. Staf berebut-rebut nak tengok gambar mereka naik.&#x201D;</p>
         <footer><span class="avatar" style="background:var(--lilac)">ER</span><span><b>Encik Razak</b>Makan malam syarikat, Kuala Lumpur</span></footer>
       </figure>
     </div>
@@ -768,7 +768,7 @@ body{margin:0!important}
 <section id="tempah" class="booking">
   <div class="wrap">
     <div class="booking-info">
-      <span class="eyebrow">📝 Tempahan</span>
+      <span class="eyebrow">&#x1F4DD; Tempahan</span>
       <h2>Tempah dalam 2 minit</h2>
       <p class="lead">Isi butiran majlis anda. Bila tekan hantar, WhatsApp akan dibuka dengan butiran tempahan yang siap ditulis. Tekan <b>Hantar</b> dalam WhatsApp untuk sahkan.</p>
       <ul class="checks">
@@ -777,7 +777,7 @@ body{margin:0!important}
         <li>Kod QR biasanya siap pada hari yang sama</li>
       </ul>
       <div class="booking-doodle" aria-hidden="true">
-        <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Tak sabar nak tengok semua gambar! 🥹</q><span>— Tuan rumah yang gembira</span></div>
+        <div class="polaroid"><div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#il-keluarga"/></svg><img data-gambar="keluarga" alt="" loading="lazy"/></div><q>Tak sabar nak tengok semua gambar! &#x1F979;</q><span>&#x2014; Tuan rumah yang gembira</span></div>
       </div>
     </div>
 
@@ -785,9 +785,9 @@ body{margin:0!important}
       <fieldset>
         <legend><i>1</i>Pilih pakej</legend>
         <div class="pkg-pick">
-          <label><input type="radio" name="pakej" value="Asas" data-harga="29"/><b>Asas</b><span>RM29</span><small>200 gambar · 2 minggu</small></label>
-          <label><input type="radio" name="pakej" value="Standard" data-harga="99" checked='checked'/><b>Standard</b><span>RM99</span><small>Tanpa had · 6 bulan</small></label>
-          <label><input type="radio" name="pakej" value="Premium" data-harga="199"/><b>Premium</b><span>RM199</span><small>+ Slaid 50 gambar · 12 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Asas" data-harga="29"/><b>Asas</b><span>RM29</span><small>200 gambar &#xB7; 2 minggu</small></label>
+          <label><input type="radio" name="pakej" value="Standard" data-harga="99" checked='checked'/><b>Standard</b><span>RM99</span><small>Tanpa had &#xB7; 6 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Premium" data-harga="199"/><b>Premium</b><span>RM199</span><small>+ Slaid 50 gambar &#xB7; 12 bulan</small></label>
         </div>
       </fieldset>
 
@@ -804,7 +804,7 @@ body{margin:0!important}
         <div class="grid2">
           <div class="fld"><label for="f-jenis">Jenis majlis <i>*</i></label>
             <select id="f-jenis" name="jenis" required='required'>
-              <option value="">Pilih…</option>
+              <option value="">Pilih&#x2026;</option>
               <option>Perkahwinan</option><option>Pertunangan</option><option>Aqiqah</option><option>Hari jadi</option>
               <option>Majlis korporat</option><option>Konvokesyen</option><option>Reunion</option><option>Rumah terbuka</option><option>Lain-lain</option>
             </select><span class="err">Sila pilih jenis majlis.</span></div>
@@ -812,7 +812,7 @@ body{margin:0!important}
           <div class="fld"><label for="f-tarikh">Tarikh majlis <i>*</i></label><input id="f-tarikh" name="tarikh" type="date" required='required'/><span class="err">Sila pilih tarikh majlis (hari ini atau selepasnya).</span></div>
           <div class="fld"><label for="f-tetamu">Anggaran tetamu</label>
             <select id="f-tetamu" name="tetamu">
-              <option value="">Pilih…</option><option>Bawah 100</option><option>100 – 300</option><option>300 – 700</option><option>700 – 1,500</option><option>Lebih 1,500</option>
+              <option value="">Pilih&#x2026;</option><option>Bawah 100</option><option>100 &#x2013; 300</option><option>300 &#x2013; 700</option><option>700 &#x2013; 1,500</option><option>Lebih 1,500</option>
             </select></div>
         </div>
         <div class="fld" style="margin-top:14px"><label for="f-lokasi">Lokasi majlis <i>*</i></label><input id="f-lokasi" name="lokasi" placeholder="cth: Dewan Seri Melati, Shah Alam" required='required' maxlength="120"/><span class="err">Sila isi lokasi majlis.</span></div>
@@ -821,7 +821,7 @@ body{margin:0!important}
 
       <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
       <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan via WhatsApp</button>
-      <p class="form-sent" id="tempah-siap" hidden='hidden'>✅ Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
+      <p class="form-sent" id="tempah-siap" hidden='hidden'>&#x2705; Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
       <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
     </form>
   </div>
@@ -831,7 +831,7 @@ body{margin:0!important}
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">🙋 Soalan lazim</span>
+      <span class="eyebrow">&#x1F64B; Soalan lazim</span>
       <h2>Ada soalan?</h2>
     </div>
     <div class="faq">
@@ -857,7 +857,7 @@ body{margin:0!important}
       </details>
       <details>
         <summary>Berapa lama untuk siap selepas tempah?</summary>
-        <p>Kod QR digital biasanya siap pada hari yang sama. Kad meja ikut tema (fail cetak) siap dalam 1–2 hari bekerja. Semua fail dihantar secara digital, jadi anda boleh cetak sendiri di mana-mana kedai cetak.</p>
+        <p>Kod QR digital biasanya siap pada hari yang sama. Kad meja ikut tema (fail cetak) siap dalam 1&#x2013;2 hari bekerja. Semua fail dihantar secara digital, jadi anda boleh cetak sendiri di mana-mana kedai cetak.</p>
       </details>
       <details>
         <summary>Bagaimana slaid skrin dewan berfungsi? (Premium)</summary>
@@ -870,10 +870,10 @@ body{margin:0!important}
 <!-- CTA AKHIR -->
 <section style="padding-top:0">
   <div class="final">
-    <span class="eyebrow">💖 Jangan biar kenangan tertinggal</span>
+    <span class="eyebrow">&#x1F496; Jangan biar kenangan tertinggal</span>
     <h2>Kumpulkan setiap gambar dan ucapan dari majlis anda.</h2>
     <p>Tempah sekarang dan terima kod QR anda hari ini juga.</p>
-    <a class="btn" href="#tempah">Tempah sekarang →</a>
+    <a class="btn" href="#tempah">Tempah sekarang &#x2192;</a>
   </div>
 </section>
 </main>
@@ -882,7 +882,7 @@ body{margin:0!important}
   <div class="wrap">
     <a href="#" class="logo"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-text">guest's <b>pov</b></span></a>
     <p>Gambar &amp; ucapan tetamu, terus ke galeri anda.</p>
-    <p>© <span id="tahun">2026</span> Guest's POV. Hak cipta terpelihara.</p>
+    <p>&#xA9; <span id="tahun">2026</span> Guest's POV. Hak cipta terpelihara.</p>
   </div>
 </footer>
 
@@ -892,7 +892,7 @@ body{margin:0!important}
 
 <div class='blogger-hidden'>
   <b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
-    <b:widget id='Blog1' locked='true' title='Catatan' type='Blog' version='2' visible='true'/>
+    <b:widget id='Blog1' locked='true' title='Catatan' type='Blog'/>
   </b:section>
 </div>
 
@@ -971,7 +971,7 @@ body{margin:0!important}
     var r = borang.querySelector('input[name="pakej"]:checked');
     var v = function (k) { return String(f.get(k) || "").trim(); };
     var baris = [
-      "*TEMPAHAN BAHARU — Guest's POV*",
+      "*TEMPAHAN BAHARU \u2014 Guest's POV*",
       "",
       "*Pakej:* " + r.value + " (RM" + r.getAttribute("data-harga") + ")",
       "",

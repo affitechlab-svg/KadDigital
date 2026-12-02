@@ -190,3 +190,14 @@ Format setiap entri:
 - Status: Kod siap. **Perlu tindakan anda** sebelum guna dengan pelanggan sebenar: cipta projek
   Supabase baharu, ikut langkah dalam `guests-pov/README.md`, dan uji sekali dengan telefon
   sebenar. Supabase sebenar tidak dapat dijalankan dalam sandbox ini.
+
+## 2026-12-02 (UTC) — Baiki upload templat Blogger ("Could not upload theme")
+- Diminta: Fail XML Blogger gagal di-upload dari telefon dengan ralat "Could not upload theme".
+- Dibuat: Blogger tidak beri sebab, jadi saya buang semua punca yang boleh dikawal dari pihak kita:
+  (1) fail kini teks ASCII tulen, dengan emoji dan simbol ditulis sebagai kod supaya tidak rosak di telefon;
+  (2) struktur ikut templat standard Blogger (tambah `all-head-content`, buang tetapan widget
+  versi 3 yang ketat). Saya tambah juga fail kecil `ujian-blogger-minimum.xml` untuk uji sama ada
+  upload berfungsi, dan panduan baharu dengan cara alternatif "Edit HTML → tampal kod" yang memaparkan
+  mesej ralat tepat.
+- Status: Siap. Rupa page tidak berubah dan borang WhatsApp masih betul. **Belum diuji di Blogger
+  sebenar** (tidak boleh dari sandbox). Sila cuba fail ujian dahulu, sebaiknya dari komputer.

@@ -308,3 +308,21 @@
   - Pelan menyebut status `dibayar`; dilaksana sebagai `baru → aktif` (dibayar_pada direkod) kerana bayaran manual terus mengaktifkan.
   - PNG dijana di pelayar, bukan `sharp` di server (fon Google tidak tersedia pada librsvg server); `sharp` dibuang.
   - Pakej `qrcode` ditambah (diluluskan pemilik).
+
+## [2026-12-02 01:00] — Guest's POV: templat Blogger ASCII + struktur standard
+- **Fasa:** luar fasa
+- **Buat apa:** `jana-xml.py` kini menukar bukan-ASCII kepada rujukan aksara XML (markup), escape CSS
+  (`b:skin`) dan `\uXXXX` (JS), dan gagal jika hasil masih bukan-ASCII. `<html>` guna atribut standard
+  (`b:version='2' class='v2' b:responsive='true'`; buang `b:layoutsVersion='3'`, `b:defaultwidgetversion`,
+  `b:css`), tambah `<b:include data='blog' name='all-head-content'/>`, widget `Blog1` tanpa `version`.
+  Tambah `ujian-blogger-minimum.xml` untuk diagnosis.
+- **Fail disentuh:** `landing/guests-pov/blogger/jana-xml.py`, `landing/guests-pov/blogger/guests-pov-blogger.xml`,
+  `landing/guests-pov/blogger/ujian-blogger-minimum.xml`, `landing/guests-pov/blogger/README.md`, `WORK-LOG.md`,
+  `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** `xmllint --noout` lulus (kedua-dua fail); `file` → "ASCII text", 0 aksara bukan-ASCII; render
+  Playwright (tag `b:` dibuang): tiada scroll mendatar 360/390/1280px, emoji/simbol dipapar, borang →
+  `wa.me/601136898377` dengan teks betul (em-dash dinyahkod), tiada ralat JS.
+- **Belum siap / TODO:** pengesahan upload sebenar di Blogger oleh pemilik (tidak boleh dari sandbox).
+- **Beza dari dokumen:** tiada

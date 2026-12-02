@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:responsive='true' b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<!-- Templat UJIAN minimum: untuk semak sama ada upload tema ke Blogger berfungsi. -->
+<head>
+<b:include data='blog' name='all-head-content'/>
+<title>Ujian Guest's POV</title>
+<b:skin><![CDATA[
+body { margin: 0; font-family: sans-serif; background: #fff8f2; color: #2d1b3d; }
+.ujian { padding: 48px 20px; text-align: center; }
+.ujian h1 { color: #ff6f61; }
+]]></b:skin>
+</head>
+<body>
+<div class='ujian'>
+  <h1>Ujian Guest's POV berjaya</h1>
+  <p>Jika anda nampak halaman ini, upload tema ke Blogger berfungsi. Sekarang upload guests-pov-blogger.xml.</p>
+</div>
+<b:section class='main' id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Catatan' type='Blog'/>
+</b:section>
+</body>
+</html>
