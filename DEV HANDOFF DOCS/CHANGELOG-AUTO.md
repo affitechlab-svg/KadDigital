@@ -546,3 +546,13 @@
   - Production: pakej 4 baris; EXECUTE simpan_gambar hanya service_role; bucket 41943040; `/admin/masuk` 200
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** PRD/DATA-MODEL dikemas kini dalam commit sama
+
+## [2026-12-04 23:34] — Prompt gambar AI behind the scene (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Tambah seksyen "Behind the scene" dengan 8 prompt AI (momen di luar kamera jurugambar), panduan gaya dan idea caption pemasaran.
+- **Fail disentuh:** `landing/guests-pov/gambar/PROMPT-GAMBAR.md`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** paparan markdown (blok kod & senarai) sahaja; tiada perubahan kod
+- **Belum siap / TODO:** slot `bts-*` belum dipaparkan di landing page (pilihan pemilik)
+- **Beza dari dokumen:** tiada

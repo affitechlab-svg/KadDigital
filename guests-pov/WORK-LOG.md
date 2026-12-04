@@ -134,3 +134,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - Production: 4 pakej betul, deploy berjaya
 - Status: Siap. Nota: tempahan ujian GP-1001 kekal Premium dengan harga lama (RM199) yang direkod semasa tempahan.
   Upload semula XML ke Blogger.
+
+## 2026-12-04 — Prompt gambar AI "behind the scene"
+- Diminta: Prompt gambar untuk momen di luar kamera jurugambar (tetamu ambil lauk, lepak tepi dewan, basuh pinggan, budak main di walkway pengantin).
+- Dibuat: Seksyen baharu dalam `landing/guests-pov/gambar/PROMPT-GAMBAR.md`: 8 prompt sedia salin (`bts-*.jpg`), panduan gaya "gambar telefon tetamu", 4 idea caption hook untuk media sosial.
+- Diuji: semakan paparan markdown.
+- Status: Siap. Gambar `bts-*` untuk konten media sosial; belum dipaparkan di landing page.
