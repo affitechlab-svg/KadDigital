@@ -12,7 +12,7 @@ Muzik latar disintesis sendiri (`jana-muzik.py`), jadi **bebas hak cipta**.
 | 8–11s | Logo guest's pov · Digital photobook, by guest |
 | 11–21s | 1 Letak kod QR · 2 Tetamu scan, upload & tulis caption · 3 Semua masuk galeri peribadi (PIN) |
 | 21–25s | Kenapa tuan rumah suka: 6 kelebihan |
-| 25–30s | Dari RM10 · RM10/RM39/RM69/RM89 · Tempah sekarang · WhatsApp 011-3689 8377 |
+| 25–30s | Mula RM10 sahaja (pakej termurah sahaja, untuk tarik klik) · QR siap hari yang sama · Tempah sekarang · WhatsApp 011-3689 8377 |
 
 ## Tukar teks / harga / nombor
 Edit `explainer.html` (teks dalam HTML; masa babak dalam fungsi `render(t)`), kemudian jana semula

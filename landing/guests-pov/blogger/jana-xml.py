@@ -74,8 +74,8 @@ for attr in ("required", "checked", "novalidate", "hidden"):
 # --- Skrip: masukkan konfigurasi URL gambar ---
 skrip = skrip.replace(
     "  var NOMBOR_WA",
-    """  // Tampal URL gambar (upload ke Blogger/Google Photos) di sini. Kosong = guna ilustrasi.
-  var GAMBAR = { pelamin: "", selfie: "", keluarga: "", kek: "" };
+    """  // Gambar dibenam terus (data URI) daripada folder ../gambar/. Kosong = guna ilustrasi.
+  var GAMBAR = __GAMBAR__;
   document.querySelectorAll("img[data-gambar]").forEach(function (img) {
     var url = GAMBAR[img.getAttribute("data-gambar")];
     if (!url) { img.remove(); return; }
@@ -92,6 +92,30 @@ css_blogger = """
 #navbar,#navbar-iframe,.navbar,#Navbar1,.blogger-hidden{display:none!important}
 body{margin:0!important}
 """
+
+# --- Benam gambar: setiap slot data-gambar diisi dari ../gambar/<nama>.jpg (dikecilkan) ---
+def jana_gambar() -> str:
+    import base64, io, json
+    nama = sorted(set(re.findall(r'data-gambar="([a-z]+)"', badan)))
+    peta = {}
+    for n in nama:
+        f = SINI.parent / "gambar" / f"{n}.jpg"
+        if not f.exists():
+            peta[n] = ""
+            continue
+        try:
+            from PIL import Image
+            im = Image.open(f).convert("RGB")
+            im.thumbnail((760, 760))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=66, optimize=True, progressive=True)
+            data = buf.getvalue()
+        except ImportError:
+            data = f.read_bytes()
+        peta[n] = "data:image/jpeg;base64," + base64.b64encode(data).decode("ascii")
+    return json.dumps(peta)
+
+skrip = skrip.replace("__GAMBAR__", jana_gambar())
 
 kepala = ascii_markup(kepala)
 badan = ascii_markup(badan)

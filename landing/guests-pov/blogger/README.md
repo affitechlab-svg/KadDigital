@@ -31,12 +31,11 @@ dimuat turun di telefon.
      Guna **komputer**, atau dalam Chrome telefon pilih **⋮ → Laman desktop (Desktop site)** dan cuba semula.
 3. Pastikan anda log masuk sebagai **pentadbir (Admin)** blog tersebut.
 
-## Tukar gambar ilustrasi kepada gambar sebenar
-1. Upload gambar (contoh: dalam satu catatan Blogger) dan salin URL gambar.
-2. Blogger → **Tema → ▾ → Edit HTML**, cari baris:
-   `var GAMBAR = { pelamin: "", selfie: "", keluarga: "", kek: "" };`
-3. Tampal URL dalam tanda petik, contoh: `pelamin: "https://blogger.googleusercontent.com/....jpg"`.
-4. Simpan. Slot yang dibiarkan kosong kekal guna ilustrasi.
+## Gambar
+Gambar dalam folder `../gambar/` (`pelamin`, `selfie`, `keluarga`, `reunion`, `walkway`, `lepak`) **dibenam terus**
+dalam XML semasa dijana (dikecilkan ke 760px), jadi tak perlu upload gambar berasingan ke Blogger.
+Untuk tukar gambar: ganti fail `.jpg` dalam `../gambar/` (nama sama), kemudian jana semula XML.
+Saiz XML ±670KB. Kalau Blogger menolak kerana terlalu besar, kecilkan gambar dalam `jana-xml.py` (760 → 600).
 
 ## Nota developer
 - `guests-pov-blogger.xml` **dijana automatik** daripada `../index.html`:

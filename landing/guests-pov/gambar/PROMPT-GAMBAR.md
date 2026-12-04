@@ -6,6 +6,9 @@ Landing page kini guna **ilustrasi SVG** sebagai gambar lalai. Untuk tukar kepad
 2. Simpan sebagai **JPG** dalam folder ini (`landing/guests-pov/gambar/`) dengan **nama fail tepat** seperti dalam jadual.
 3. Siap. Page akan papar gambar AI secara automatik. Kalau fail tiada, ilustrasi SVG kekal dipaparkan.
 
+> **Status (2026-12-04):** gambar sebenar dah dipasang: `pelamin`, `selfie`, `keluarga`, `reunion`, `walkway`, `lepak`
+> (`.jpg`). `kek.jpg` tidak lagi digunakan. Nama fail mesti huruf kecil tanpa sengkang supaya XML Blogger boleh membenamkannya.
+
 **Saiz disyorkan:** nisbah **4:3**, contohnya 1200 × 900 px. Mampatkan (contoh: squoosh.app) supaya setiap fail < 300 KB.
 
 | Nama fail | Dipapar di | Prompt (Bahasa Inggeris — hasil AI lebih baik) |

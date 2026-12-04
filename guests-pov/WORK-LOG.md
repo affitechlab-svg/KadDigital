@@ -146,3 +146,13 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Prompt ke-9 `bts-geng-reunion.jpg` dalam `landing/guests-pov/gambar/PROMPT-GAMBAR.md` (boleh tukar 5/10 orang) + 1 idea caption.
 - Diuji: semakan paparan markdown.
 - Status: Siap.
+
+## 2026-12-04 — Tema warna baharu, gambar sebenar, video harga termurah
+- Diminta: (1) video hanya tunjuk pakej paling murah; (2) masukkan 6 gambar ke landing page; (3) tukar tema warna ikut rujukan Clay Red / Bone White / Acid Green.
+- Dibuat:
+  - **Video:** babak akhir kini "Mula RM10 sahaja! 🍛 · Kurang dari harga sepinggan nasi minyak · QR siap hari yang sama ⚡" (4 harga dibuang). MP4 dijana semula.
+  - **Gambar:** pelamin, selfie, keluarga, reunion dipasang (hero, dinding polaroid, tempahan). Seksyen baharu **"Behind the scene: Momen ni jurugambar tak sempat tangkap. Tetamu anda sempat."** dengan gambar budak di walkway & pakcik lepak.
+  - **Tema:** latar Bone White #F2E8DC, warna utama Clay Red #C15334, butang tempah & sorotan Acid Green #B6FF2E. Bahagian "Psst…" kini blok merah tanah liat. Logo ikut warna baharu.
+  - **XML Blogger:** gambar dibenam terus dalam XML (tak perlu upload gambar ke Blogger).
+- Diuji: landing 360/1280px tiada skrol mendatar, tiada ralat JS, semua 9 slot gambar dimuat; XML sah (xmllint, ASCII) dengan 9 gambar terbenam; video 1080×1920, 30s, bingkai harga disemak.
+- Status: Siap. Upload semula XML ke Blogger.

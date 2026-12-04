@@ -566,3 +566,13 @@
 - **Diuji:** paparan markdown sahaja; tiada perubahan kod
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-04 23:56] — Landing tema Clay/Bone/Acid + gambar sebenar + video harga termurah (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Token warna landing ditukar (Clay Red/Bone White/Acid Green), 6 foto dipasang + seksyen "Behind the scene", jana-xml.py membenam gambar sebagai data URI JPEG 760px q66, babak harga video tinggal RM10 sahaja.
+- **Fail disentuh:** `landing/guests-pov/index.html`, `landing/guests-pov/logo.svg`, `landing/guests-pov/gambar/*.jpg` (6 baharu), `landing/guests-pov/gambar/PROMPT-GAMBAR.md`, `landing/guests-pov/blogger/{jana-xml.py,README.md,guests-pov-blogger.xml}`, `landing/guests-pov/video/{explainer.html,README.md,guests-pov-explainer-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada (video dijana dengan `PLAYWRIGHT_EXECUTABLE_PATH=/opt/pw-browsers/chromium`)
+- **Diuji:** Playwright 360/1280 scrollWidth = viewport, 0 ralat JS, gambar dimuat; tiruan Blogger 9/9 slot data URI; xmllint OK; ffprobe 1080×1920 30s
+- **Belum siap / TODO:** XML ±670KB; jika Blogger tolak saiz, kecilkan gambar. Video masih palet lama (logo sahaja warna baharu).
+- **Beza dari dokumen:** tiada
