@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Logo } from "@/komponen/Logo";
 import { UploadTetamu } from "@/komponen/tetamu/UploadTetamu";
-import { cariPesananIkut, dapatkanPakej, kiraGambar } from "@/lib/data";
+import { bakiMedia, cariPesananIkut, dapatkanPakej } from "@/lib/data";
 import { cariTema } from "@/lib/kad/tema";
 import { ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
 import { formatTarikh } from "@/lib/util/tarikh";
@@ -35,12 +35,13 @@ export default async function HalamanTetamu({ params }: { params: Promise<{ slug
   } else if (p.status !== "aktif" || !p.upload_tutup_pada || Date.now() > Date.parse(p.upload_tutup_pada)) {
     isi = <Keadaan ikon="🔒" tajuk="Upload telah ditutup" teks="Terima kasih kerana meraikan majlis ini bersama tuan rumah!" />;
   } else {
-    const baki = pakej.had_gambar === null ? null : Math.max(0, pakej.had_gambar - (await kiraGambar(sb, p.id)));
+    const baki = await bakiMedia(sb, pakej, p.id);
+    const penuh = baki.imej === 0 && (baki.video === 0 || !baki.bolehVideo);
     isi =
-      baki === 0 ? (
+      penuh ? (
         <Keadaan ikon="📸" tajuk="Galeri sudah penuh" teks="Had gambar untuk majlis ini telah dicapai. Terima kasih!" />
       ) : (
-        <UploadTetamu slug={slug} bolehVideo={pakej.boleh_video} baki={baki} />
+        <UploadTetamu slug={slug} bolehVideo={baki.bolehVideo} bakiImej={baki.imej} bakiVideo={baki.video} />
       );
   }
 

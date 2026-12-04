@@ -49,7 +49,7 @@ body{font-family:Nunito,sans-serif;color:var(--ink)}
 .polaroid p{font-family:Caveat,cursive;font-size:34px;line-height:1.05;margin-top:10px}
 .cip{position:absolute;left:50%;background:#fff;border:4px solid #f1e2d8;border-radius:999px;padding:22px 40px;font-family:Fredoka,sans-serif;font-weight:600;font-size:46px;white-space:nowrap;box-shadow:0 14px 30px -22px rgba(61,35,82,.6)}
 .harga{display:flex;gap:22px;justify-content:center}
-.harga div{background:#fff;border:4px solid #f1e2d8;border-radius:30px;padding:22px 30px;text-align:center;font-family:Fredoka,sans-serif}
+.harga div{background:#fff;border:4px solid #f1e2d8;border-radius:30px;padding:20px 22px;text-align:center;font-family:Fredoka,sans-serif}
 .harga b{display:block;font-size:30px;font-weight:600}
 .harga span{display:block;font-size:56px;font-weight:700}
 .harga .pop{background:var(--plum);color:#fff;border-color:var(--plum)}
@@ -132,11 +132,12 @@ body{font-family:Nunito,sans-serif;color:var(--ink)}
   <!-- F: CTA -->
   <section class="babak" id="F">
     <svg class="abs" style="left:440px;top:240px;width:200px;height:200px" viewBox="0 0 48 48"><use href="#logo-mark"/></svg>
-    <p class="abs tengah tajuk" id="F-tajuk" style="top:500px;width:960px">Dari <span style="color:var(--coral)">RM29</span> sahaja / majlis</p>
+    <p class="abs tengah tajuk" id="F-tajuk" style="top:500px;width:960px">Dari <span style="color:var(--coral)">RM10</span> sahaja / majlis</p>
     <div class="abs tengah harga" id="F-harga" style="top:740px;width:1000px">
-      <div><b>Asas</b><span>RM29</span></div>
-      <div class="pop"><b>Standard ⭐</b><span>RM99</span></div>
-      <div><b>Premium</b><span>RM199</span></div>
+      <div><b>Mini</b><span>RM10</span></div>
+      <div><b>Asas</b><span>RM39</span></div>
+      <div class="pop"><b>Popular ⭐</b><span>RM69</span></div>
+      <div><b>Premium</b><span>RM89</span></div>
     </div>
     <div class="abs tengah cta" id="F-cta" style="top:1080px;white-space:nowrap">
       <svg width="64" height="64" viewBox="0 0 24 24"><use href="#i-wa" style="color:#fff"/></svg>Tempah sekarang
@@ -171,7 +172,7 @@ $("C-konfeti").innerHTML = KONFETI.map((k, i) => `<i class="abs" id="kf${i}" sty
 const POL = [["il-pelamin", "Pelamin paling cantik!", 120, 560, -5], ["il-selfie", "Geng asrama reunion 😂", 680, 540, 4], ["il-keluarga", "Semoga bahagia 🤲", 120, 930, 3], ["il-kek", "Kek terbaik!", 680, 920, -4]];
 $("D3-polaroid").innerHTML = POL.map(([il, cap, x, y, r], i) => `<div class="polaroid" id="pol${i}" style="left:${x}px;top:${y}px;--r:${r}deg"><i><svg class="svg-penuh" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#${il}"/></svg></i><p>${cap}</p></div>`).join("");
 
-const CIP = ["✨ Tak perlu app", "💯 Gambar kualiti asal", "💌 Caption setiap gambar", "⬇️ Muat turun ZIP", "🎞️ Slaid skrin dewan", "🔐 Privasi terjamin"];
+const CIP = ["✨ Tak perlu app", "💯 Gambar kualiti asal", "💌 Caption setiap gambar", "⬇️ Muat turun ZIP", "🎥 Video pendek tetamu", "🔐 Privasi terjamin"];
 $("E-cip").innerHTML = CIP.map((c, i) => `<div class="cip" id="cip${i}" style="top:${520 + i * 170}px">${c}</div>`).join("");
 
 const LANGKAH = ["Letak kod QR di majlis", "Tetamu scan, upload & tulis caption", "Semua masuk galeri peribadi anda"];

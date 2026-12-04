@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const MAKS_FAIL_SEKALI = 20;
 export const MAKS_BAIT_IMEJ = 15 * 1024 * 1024;
-export const MAKS_BAIT_VIDEO = 100 * 1024 * 1024;
+export const MAKS_BAIT_VIDEO = 40 * 1024 * 1024; // video pendek (±15 saat)
 
 export const MIME_IMEJ = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"] as const;
 export const MIME_VIDEO = ["video/mp4", "video/quicktime"] as const;

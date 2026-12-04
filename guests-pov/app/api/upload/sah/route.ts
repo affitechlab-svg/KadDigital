@@ -8,6 +8,7 @@ const MESEJ_RALAT_DB: Record<string, [string, number]> = {
   UPLOAD_DITUTUP: ["Upload untuk majlis ini telah ditutup.", 403],
   KUOTA_PENUH: ["Maaf, had gambar untuk majlis ini sudah penuh.", 409],
   VIDEO_TIDAK_DIBENARKAN: ["Video tidak dibenarkan untuk majlis ini.", 400],
+  KUOTA_VIDEO_PENUH: ["Maaf, had video untuk majlis ini sudah penuh.", 409],
   LALUAN_TIDAK_SAH: ["Fail tidak sah.", 400],
 };
 

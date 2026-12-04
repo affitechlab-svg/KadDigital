@@ -20,7 +20,7 @@ set role anon; select simpan_gambar('slugA','Hacker',null,'[]'::jsonb); select s
 \echo '--- 5. admin nampak pesanan (jangka 1)'
 set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
 select count(*) as admin_pesanan from pesanan;
-\echo '--- 6. anon boleh baca pakej (jangka 3)'
+\echo '--- 6. anon boleh baca pakej (jangka 4)'
 reset role; set role anon; select count(*) as anon_pakej from pakej; reset role;
 \echo '--- 7. service_role simpan 2 gambar (jangka 2), kemudian 1 lagi (jangka KUOTA_PENUH)'
 set role service_role;
@@ -33,6 +33,13 @@ select right(laluan,5) as fail, caption from gambar where nama_tetamu='Mak Ngah'
 \echo '--- 8. video pada pakej Asas (jangka VIDEO_TIDAK_DIBENARKAN)'
 update pakej set had_gambar = null where kod='asas';
 select simpan_gambar('slugA','Pak Su',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/v.mp4","jenis":"video","jenis_mime":"video/mp4","saiz_bait":100}]');
+\echo '--- 8b. pakej Popular: kuota video berasingan (had_video=1): video 1 OK, video 2 KUOTA_VIDEO_PENUH; imej tidak dikira'
+update pakej set had_video = 1 where kod = 'popular';
+update pesanan set pakej_kod = 'popular' where slug_upload = 'slugA';
+select simpan_gambar('slugA','Zul',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/v1.mp4","jenis":"video","jenis_mime":"video/mp4","saiz_bait":100}]') as video_1;
+select simpan_gambar('slugA','Zul',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/v2.mp4","jenis":"video","jenis_mime":"video/mp4","saiz_bait":100}]');
+select simpan_gambar('slugA','Zul',null,'[{"laluan":"11111111-1111-1111-1111-111111111111/i9.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100}]') as imej_ok;
+update pesanan set pakej_kod = 'asas' where slug_upload = 'slugA';
 \echo '--- 9. laluan pesanan lain (jangka LALUAN_TIDAK_SAH)'
 select simpan_gambar('slugA','Pak Su',null,'[{"laluan":"22222222-2222-2222-2222-222222222222/x.jpg","jenis":"imej","jenis_mime":"image/jpeg","saiz_bait":100}]');
 \echo '--- 10. slug salah (jangka UPLOAD_DITUTUP)'

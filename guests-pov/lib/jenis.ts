@@ -1,4 +1,4 @@
-export type KodPakej = "asas" | "standard" | "premium";
+export type KodPakej = "mini" | "asas" | "popular" | "premium";
 export type StatusPesanan = "baru" | "aktif" | "tamat" | "batal";
 export type JenisMedia = "imej" | "video";
 
@@ -6,7 +6,8 @@ export interface Pakej {
   kod: KodPakej;
   nama: string;
   harga_sen: number;
-  had_gambar: number | null;
+  had_gambar: number | null; // imej sahaja; null = tanpa had
+  had_video: number | null; // null = tanpa had, 0 = tiada video
   tempoh_simpan_hari: number;
   boleh_video: boolean;
   slaid_maks: number;

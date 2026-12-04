@@ -229,7 +229,9 @@ section{padding:80px 0;scroll-margin-top:64px}
 .plan.pop li.no{color:#9c84ad}
 .plan .btn{width:100%}
 .price-note{text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:26px;font-weight:600}
-@media (min-width:920px){.plans{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.plans{grid-template-columns:repeat(4,1fr)}}
+.price-hook{display:inline-block;margin-top:14px;background:var(--butter);border-radius:999px;padding:8px 18px;font-weight:800}
 
 /* Borang tempahan */
 .booking .wrap{display:grid;gap:36px;align-items:start}
@@ -252,7 +254,8 @@ section{padding:80px 0;scroll-margin-top:64px}
 .fld.invalid input,.fld.invalid select{border-color:#e5513f}
 .fld.invalid .err{display:block}
 .pkg-pick{display:grid;gap:10px}
-@media (min-width:600px){.pkg-pick{grid-template-columns:repeat(3,1fr)}}
+.pkg-pick{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.pkg-pick{grid-template-columns:repeat(4,1fr)}}
 .pkg-pick label{position:relative;display:block;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s,transform .15s}
 .pkg-pick label:hover{transform:translateY(-2px)}
 .pkg-pick input{position:absolute;opacity:0;pointer-events:none}
@@ -470,13 +473,14 @@ footer.site .logo{margin-bottom:12px}
       <p class="lead tagline">Setiap gambar ada cerita. Biar tetamu yang menceritakannya. 💛</p>
       <p class="lead">Momen terindah majlis anda sedang dirakam sekarang… dalam telefon tetamu. Dengan satu kod QR, semuanya sampai kepada anda: gambar dan ucapan ikhlas mereka, tersusun dalam satu photobook digital.</p>
       <div class="hero-cta">
-        <a class="btn btn-coral" href="#tempah">Tempah sekarang →</a>
+        <a class="btn btn-coral" href="#tempah">Tempah dari RM10 →</a>
         <a class="btn btn-ghost" href="#cara">Macam mana ia berfungsi?</a>
       </div>
       <ul class="hero-trust">
         <li>✨ Tak perlu app</li>
         <li>🙌 Tetamu tak perlu daftar</li>
         <li>💯 Kualiti asal</li>
+        <li>⚡ QR siap hari yang sama</li>
       </ul>
     </div>
 
@@ -572,7 +576,7 @@ footer.site .logo{margin-bottom:12px}
       <div class="step">
         <div class="step-num">1</div>
         <h3>Tempah &amp; terima kod QR</h3>
-        <p>Pilih pakej dan beri nama majlis serta tarikh. Kami sediakan kod QR, dan untuk pakej Standard ke atas, kad meja yang direka ikut tema majlis anda.</p>
+        <p>Pilih pakej dan beri nama majlis serta tarikh. Anda terus dapat kad QR digital, pilih tema sendiri dan cetak di rumah atau kedai cetak.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -652,7 +656,7 @@ footer.site .logo{margin-bottom:12px}
       <div class="feature">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
         <h3>Reka ikut tema</h3>
-        <p>Kad meja QR ikut warna serta gaya majlis anda.</p>
+        <p>Kad QR digital ikut warna & gaya majlis anda. Cetak sendiri di mana-mana kedai.</p>
       </div>
       <div class="feature">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>
@@ -679,58 +683,74 @@ footer.site .logo{margin-bottom:12px}
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">🏷️ Harga</span>
-      <h2>Bayar sekali untuk satu majlis</h2>
-      <p class="lead">Tiada langganan dan tiada caj tersembunyi.</p>
+      <h2>Satu jurugambar = satu sudut.<br>100 tetamu = 100 sudut.</h2>
+      <p class="lead">Bayar sekali untuk satu majlis. Tiada langganan, tiada caj tersembunyi. Kad QR digital ikut tema untuk <b>semua pakej</b>, jadi anda cetak sendiri.</p>
+      <p class="price-hook">🍛 Mula RM10, kurang daripada harga sepinggan nasi minyak</p>
     </div>
     <div class="plans">
       <div class="plan">
-        <h3>Asas</h3>
-        <p class="for">Majlis kecil dan sederhana</p>
-        <div class="price">RM29 <small>/ majlis</small></div>
+        <h3>Mini</h3>
+        <p class="for">Majlis kecil &amp; nak cuba dulu</p>
+        <div class="price">RM10 <small>/ majlis</small></div>
         <ul>
-          <li>1 kod QR (fail digital)</li>
-          <li>Sehingga 200 gambar</li>
-          <li>Caption &amp; ucapan tetamu</li>
-          <li>Galeri disimpan 2 minggu</li>
+          <li>Sehingga 50 gambar</li>
+          <li>Caption &amp; ucapan setiap gambar</li>
+          <li>Kad QR digital ikut tema</li>
+          <li>Galeri peribadi berkunci PIN</li>
+          <li>Galeri disimpan 7 hari</li>
           <li>Muat turun ZIP</li>
-          <li class="no">Reka ikut tema</li>
-          <li class="no">Muat naik video</li>
+          <li class="no">Video pendek</li>
+        </ul>
+        <a class="btn btn-ghost js-pilih" data-pakej="Mini" href="#tempah">Pilih Mini</a>
+      </div>
+      <div class="plan">
+        <h3>Asas</h3>
+        <p class="for">Aqiqah, hari jadi, kenduri kecil</p>
+        <div class="price">RM39 <small>/ majlis</small></div>
+        <ul>
+          <li>Sehingga 200 gambar</li>
+          <li>Caption &amp; ucapan setiap gambar</li>
+          <li>Kad QR digital ikut tema</li>
+          <li>Galeri peribadi berkunci PIN</li>
+          <li>Galeri disimpan 1 bulan</li>
+          <li>Muat turun ZIP + senarai caption</li>
+          <li class="no">Video pendek</li>
         </ul>
         <a class="btn btn-ghost js-pilih" data-pakej="Asas" href="#tempah">Pilih Asas</a>
       </div>
       <div class="plan pop">
         <span class="pop-tag">⭐ Paling popular</span>
-        <h3>Standard</h3>
-        <p class="for">Kenduri kahwin dan majlis besar</p>
-        <div class="price">RM99 <small>/ majlis</small></div>
+        <h3>Popular</h3>
+        <p class="for">Kenduri kahwin &amp; majlis besar</p>
+        <div class="price">RM69 <small>/ majlis</small></div>
         <ul>
-          <li>Kod QR + kad meja ikut tema (fail cetak)</li>
-          <li>Gambar tanpa had</li>
-          <li>Caption &amp; ucapan tetamu</li>
-          <li>Galeri disimpan 6 bulan</li>
+          <li>Sehingga 500 gambar</li>
+          <li><span><b>+ 50 video pendek</b> (±15 saat)</span></li>
+          <li>Caption &amp; ucapan setiap gambar</li>
+          <li>Kad QR digital ikut tema</li>
+          <li>Galeri peribadi berkunci PIN</li>
+          <li>Galeri disimpan 3 bulan</li>
           <li>Muat turun ZIP + senarai caption</li>
-          <li>Galeri berkunci PIN</li>
-          <li class="no">Muat naik video</li>
-          <li class="no">Slaid skrin dewan</li>
         </ul>
-        <a class="btn btn-coral js-pilih" data-pakej="Standard" href="#tempah">Pilih Standard</a>
+        <a class="btn btn-coral js-pilih" data-pakej="Popular" href="#tempah">Pilih Popular</a>
       </div>
       <div class="plan">
         <h3>Premium</h3>
-        <p class="for">Majlis istimewa yang lengkap</p>
-        <div class="price">RM199 <small>/ majlis</small></div>
+        <p class="for">Majlis besar, tetamu ramai</p>
+        <div class="price">RM89 <small>/ majlis</small></div>
         <ul>
-          <li>Semua dalam Standard</li>
-          <li>Slaid untuk skrin dewan: sehingga 50 gambar pilihan anda</li>
-          <li>Muat naik video pendek</li>
-          <li>Galeri disimpan 12 bulan</li>
-          <li>Pilihan sambung ke beberapa sesi majlis</li>
+          <li><b>Gambar tanpa had</b></li>
+          <li><span><b>+ 100 video pendek</b> (±15 saat)</span></li>
+          <li>Caption &amp; ucapan setiap gambar</li>
+          <li>Kad QR digital ikut tema</li>
+          <li>Galeri peribadi berkunci PIN</li>
+          <li>Galeri disimpan 6 bulan</li>
           <li>Sokongan WhatsApp diutamakan</li>
         </ul>
         <a class="btn btn-ghost js-pilih" data-pakej="Premium" href="#tempah">Pilih Premium</a>
       </div>
     </div>
-    <p class="price-note">Perlukan pakej korporat atau beberapa majlis? <a class="js-wa" data-pakej="Korporat / tersuai" href="#" target="_blank" rel="noopener">Hubungi kami</a> untuk sebut harga.</p>
+    <p class="price-note">💡 300 tetamu dengan pakej Popular = <b>kurang 25 sen seorang</b> untuk ratusan kenangan dari sudut mereka.<br>Perlukan pakej korporat atau beberapa majlis? <a class="js-wa" data-pakej="Korporat / tersuai" href="#" target="_blank" rel="noopener">Hubungi kami</a> untuk sebut harga.</p>
   </div>
 </section>
 
@@ -755,7 +775,7 @@ footer.site .logo{margin-bottom:12px}
       </figure>
       <figure class="quote">
         <div class="stars" aria-label="5 bintang">★★★★★</div>
-        <p>“Kami pilih 50 gambar terbaik untuk slaid di skrin dewan. Staf berebut-rebut nak tengok gambar mereka naik.”</p>
+        <p>“Masa tarian kompang, tetamu hantar video pendek dari setiap sudut dewan. Lebih seronok daripada video rasmi!”</p>
         <footer><span class="avatar" style="background:var(--lilac)">ER</span><span><b>Encik Razak</b>Makan malam syarikat, Kuala Lumpur</span></footer>
       </figure>
     </div>
@@ -783,9 +803,10 @@ footer.site .logo{margin-bottom:12px}
       <fieldset>
         <legend><i>1</i>Pilih pakej</legend>
         <div class="pkg-pick">
-          <label><input type="radio" name="pakej" value="Asas" data-harga="29"><b>Asas</b><span>RM29</span><small>200 gambar · 2 minggu</small></label>
-          <label><input type="radio" name="pakej" value="Standard" data-harga="99" checked><b>Standard</b><span>RM99</span><small>Tanpa had · 6 bulan</small></label>
-          <label><input type="radio" name="pakej" value="Premium" data-harga="199"><b>Premium</b><span>RM199</span><small>+ Slaid 50 gambar · 12 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Mini" data-harga="10"><b>Mini</b><span>RM10</span><small>50 gambar · 7 hari</small></label>
+          <label><input type="radio" name="pakej" value="Asas" data-harga="39"><b>Asas</b><span>RM39</span><small>200 gambar · 1 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Popular" data-harga="69" checked><b>Popular ⭐</b><span>RM69</span><small>500 gambar + 50 video · 3 bulan</small></label>
+          <label><input type="radio" name="pakej" value="Premium" data-harga="89"><b>Premium</b><span>RM89</span><small>Tanpa had + 100 video · 6 bulan</small></label>
         </div>
       </fieldset>
 
@@ -817,7 +838,7 @@ footer.site .logo{margin-bottom:12px}
         <div class="fld" style="margin-top:14px"><label for="f-catatan">Catatan (tema warna, permintaan khas)</label><textarea id="f-catatan" name="catatan" maxlength="500" placeholder="cth: Tema sage green &amp; emas"></textarea></div>
       </fieldset>
 
-      <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Standard</span></span><strong id="ringkas-harga">RM99</strong></div>
+      <div class="summary" aria-live="polite"><span>Jumlah: <span id="ringkas-pakej">Pakej Popular</span></span><strong id="ringkas-harga">RM69</strong></div>
       <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan melalui WhatsApp</button>
       <p class="form-sent" id="tempah-siap" hidden>✅ Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
       <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
@@ -847,7 +868,7 @@ footer.site .logo{margin-bottom:12px}
       </details>
       <details>
         <summary>Di mana gambar disimpan dan berapa lama?</summary>
-        <p>Gambar disimpan dengan selamat dalam galeri dalam talian Guest's POV. Tempoh simpanan ikut pakej: 2 minggu (Asas), 6 bulan (Standard) atau 12 bulan (Premium), dikira <b>selepas upload tetamu ditutup</b> (7 hari selepas majlis). Anda boleh muat turun semuanya dalam ZIP pada bila-bila masa sepanjang tempoh itu.</p>
+        <p>Gambar disimpan dengan selamat dalam galeri dalam talian Guest's POV. Tempoh simpanan ikut pakej: 7 hari (Mini), 1 bulan (Asas), 3 bulan (Popular) atau 6 bulan (Premium), dikira <b>selepas upload tetamu ditutup</b> (7 hari selepas majlis). Muat turun semuanya dalam ZIP pada bila-bila masa sepanjang tempoh itu.</p>
       </details>
       <details>
         <summary>Siapa yang boleh melihat gambar?</summary>
@@ -859,11 +880,11 @@ footer.site .logo{margin-bottom:12px}
       </details>
       <details>
         <summary>Berapa lama untuk siap selepas tempah?</summary>
-        <p>Kod QR digital biasanya siap pada hari yang sama. Kad meja ikut tema (fail cetak) siap dalam 1–2 hari bekerja. Semua fail dihantar secara digital, jadi anda boleh cetak sendiri di mana-mana kedai cetak.</p>
+        <p>Biasanya pada hari yang sama, selepas bayaran disahkan. Anda terima pautan untuk pilih tema dan muat turun kad QR digital (saiz kad meja A6 dan poster A4), kemudian cetak sendiri di rumah atau di mana-mana kedai cetak.</p>
       </details>
       <details>
-        <summary>Bagaimana slaid skrin dewan berfungsi? (Premium)</summary>
-        <p>Dari galeri anda, pilih sehingga 50 gambar kegemaran. Kami sediakan slaid yang boleh dimainkan di skrin atau projektor dewan melalui satu link.</p>
+        <summary>Boleh tetamu upload video?</summary>
+        <p>Boleh untuk pakej <b>Popular</b> (50 video) dan <b>Premium</b> (100 video). Video pendek, kira-kira 15 saat, maksimum 40MB setiap satu. Pakej Mini dan Asas untuk gambar sahaja.</p>
       </details>
     </div>
   </div>
@@ -872,9 +893,9 @@ footer.site .logo{margin-bottom:12px}
 <!-- CTA AKHIR -->
 <section style="padding-top:0">
   <div class="final">
-    <span class="eyebrow">💖 Jangan biar kenangan tertinggal</span>
-    <h2>Kumpulkan setiap gambar dan ucapan dari majlis anda.</h2>
-    <p>Tempah sekarang dan terima kod QR anda hari ini juga.</p>
+    <span class="eyebrow">⏰ Majlis dah dekat?</span>
+    <h2>Kod QR siap hari ini juga. Tetamu anda tinggal scan.</h2>
+    <p>Mula dari RM10 sahaja. Bayar selepas tempahan disahkan melalui WhatsApp.</p>
     <a class="btn" href="#tempah">Tempah sekarang →</a>
   </div>
 </section>

@@ -100,3 +100,37 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Diuji: 1080×1920, 30fps, 30.0s, audio AAC (purata −16dB, puncak −1.9dB); semakan bingkai daripada MP4 sebenar;
   teks dalam zon selamat Reels/TikTok.
 - Status: Siap.
+
+## 2026-12-04 — Pakej baharu + copywriting landing yang menjual
+- Diminta: 4 pakej baharu; buang slaid skrin dewan & kad cetak; hook dan copywriting yang convert.
+  - RM10: 50 gambar
+  - RM39: 200 gambar
+  - RM69: 500 gambar + 50 video pendek
+  - RM89: tanpa had + 100 video
+- Dibuat:
+  - **Pakej:**
+    - Mini RM10 (7 hari) · Asas RM39 (1 bulan) · **Popular RM69 ⭐** (3 bulan) · Premium RM89 (6 bulan)
+    - semua dengan kad QR digital ikut tema (cetak sendiri)
+    - video pendek ±15 saat, maks 40MB
+  - **Sistem:**
+    - kuota gambar & video dikira berasingan
+    - tetamu nampak baki "x gambar · y video lagi"
+    - slaid tidak lagi dipapar
+    - database production dikemas kini
+  - **Landing:**
+    - CTA "Tempah dari RM10"
+    - hook harga "Satu jurugambar = satu sudut. 100 tetamu = 100 sudut."
+    - "Mula RM10, kurang daripada harga sepinggan nasi minyak"
+    - "kurang 25 sen seorang" (300 tetamu, Popular)
+    - "⚡ QR siap hari yang sama"
+    - CTA akhir "Majlis dah dekat?"
+    - FAQ video baharu; semua sebutan slaid/fail cetak dibuang
+    - borang 4 pakej
+    - XML Blogger dijana semula
+  - **Video penerangan** dijana semula dengan harga baharu.
+- Diuji:
+  - Ujian aliran penuh lulus; ujian SQL (kuota video berasingan) lulus
+  - Landing: borang hantar "Popular (RM69)", tiada skrol mendatar
+  - Production: 4 pakej betul, deploy berjaya
+- Status: Siap. Nota: tempahan ujian GP-1001 kekal Premium dengan harga lama (RM199) yang direkod semasa tempahan.
+  Upload semula XML ke Blogger.

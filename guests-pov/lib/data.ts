@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Pakej, Pesanan } from "@/lib/jenis";
+import type { JenisMedia, Pakej, Pesanan } from "@/lib/jenis";
 
 export async function dapatkanSemuaPakej(sb: SupabaseClient): Promise<Pakej[]> {
   const { data, error } = await sb.from("pakej").select("*").order("susunan");
@@ -30,8 +30,24 @@ export async function cariPesananIkut(
   return data as Pesanan | null;
 }
 
-export async function kiraGambar(sb: SupabaseClient, pesananId: string): Promise<number> {
-  const { count, error } = await sb.from("gambar").select("id", { count: "exact", head: true }).eq("pesanan_id", pesananId);
+export async function kiraGambar(sb: SupabaseClient, pesananId: string, jenis?: JenisMedia): Promise<number> {
+  let q = sb.from("gambar").select("id", { count: "exact", head: true }).eq("pesanan_id", pesananId);
+  if (jenis) q = q.eq("jenis", jenis);
+  const { count, error } = await q;
   if (error) throw new Error(`Gagal kira gambar: ${error.message}`);
   return count ?? 0;
+}
+
+export interface BakiMedia {
+  imej: number | null; // null = tanpa had
+  video: number | null; // null = tanpa had; 0 = tiada / penuh
+  bolehVideo: boolean;
+}
+
+/** Baki kuota gambar & video untuk satu pesanan (dikira berasingan). */
+export async function bakiMedia(sb: SupabaseClient, pakej: Pakej, pesananId: string): Promise<BakiMedia> {
+  const bolehVideo = pakej.boleh_video && pakej.had_video !== 0;
+  const imej = pakej.had_gambar === null ? null : Math.max(0, pakej.had_gambar - (await kiraGambar(sb, pesananId, "imej")));
+  const video = !bolehVideo ? 0 : pakej.had_video === null ? null : Math.max(0, pakej.had_video - (await kiraGambar(sb, pesananId, "video")));
+  return { imej, video, bolehVideo };
 }

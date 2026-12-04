@@ -4,7 +4,7 @@ import { normalTelefon } from "@/lib/util/whatsapp";
 const teks = (maks: number, mesej: string) => z.string().trim().min(1, mesej).max(maks, `Maksimum ${maks} aksara`);
 
 export const skemaPesananBaru = z.object({
-  pakej_kod: z.enum(["asas", "standard", "premium"], { message: "Sila pilih pakej" }),
+  pakej_kod: z.enum(["mini", "asas", "popular", "premium"], { message: "Sila pilih pakej" }),
   nama_customer: teks(80, "Sila isi nama customer"),
   telefon: z
     .string()

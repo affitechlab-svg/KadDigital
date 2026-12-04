@@ -20,7 +20,7 @@ function Medan({ nama, label, ralat, children }: { nama: string; label: string; 
 
 export function BorangTempahan({ pakej }: { pakej: Pakej[] }) {
   const [keadaan, tindakan, sibuk] = useActionState<KeadaanBorang, FormData>(ciptaPesanan, {});
-  const [nilai, setNilai] = useState<HasilHurai>({ pakej_kod: "standard" });
+  const [nilai, setNilai] = useState<HasilHurai>({ pakej_kod: "popular" });
   const [kunciBorang, setKunciBorang] = useState(0);
   const [infoHurai, setInfoHurai] = useState<string | null>(null);
   const tampal = useRef<HTMLTextAreaElement>(null);
@@ -31,7 +31,7 @@ export function BorangTempahan({ pakej }: { pakej: Pakej[] }) {
     const bil = Object.keys(h).length;
     setInfoHurai(bil ? `${bil} medan diisi daripada mesej. Sila semak sebelum simpan.` : "Format mesej tidak dikenali.");
     if (bil) {
-      setNilai({ pakej_kod: "standard", ...h });
+      setNilai({ pakej_kod: "popular", ...h });
       setKunciBorang((k) => k + 1); // set semula defaultValue
     }
   }

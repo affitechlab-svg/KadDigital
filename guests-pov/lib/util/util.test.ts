@@ -94,6 +94,12 @@ describe("WhatsApp", () => {
     });
   });
 
+  it("hurai nama 4 pakej baharu", () => {
+    for (const [teks, kod] of [["Mini (RM10)", "mini"], ["Asas (RM39)", "asas"], ["Popular (RM69)", "popular"], ["Premium (RM89)", "premium"]] as const) {
+      expect(huraiMesejTempahan(`*Pakej:* ${teks}`).pakej_kod).toBe(kod);
+    }
+  });
+
   it("mesej hantar mengandungi semua pautan & PIN", () => {
     const m = binaMesejHantar({
       namaCustomer: "Siti",

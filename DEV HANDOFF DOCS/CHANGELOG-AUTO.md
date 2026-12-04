@@ -515,3 +515,34 @@
   bingkai diekstrak dari MP4 disemak visual; tiada ralat JS semasa render.
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-04 01:00] — Guest's POV: 4 pakej baharu, kuota video, copywriting landing
+- **Fasa:** luar fasa
+- **Buat apa:**
+  - Migrasi 0010:
+    - `pakej.had_video`, kod mini/asas/popular/premium, upsert harga, padam `standard`
+    - bucket 40MB
+    - `simpan_gambar` kuota imej/video berasingan + `KUOTA_VIDEO_PENUH`, GRANT eksplisit
+  - App: `bakiMedia()`, route mula semak per jenis, UI baki, parser 4 pakej, `MAKS_BAIT_VIDEO` 40MB.
+  - Landing:
+    - harga 4 kad (2/4 lajur), borang 4 pakej
+    - hook/CTA baharu, FAQ video; buang slaid/fail cetak
+    - XML
+  - Video: babak harga + cip video; MP4 dijana semula.
+- **Fail disentuh:**
+  - `guests-pov/supabase/{migrations/20261204000010_pakej_baharu.sql,seed.sql,tests/ujian-rls.sql}`
+  - `guests-pov/lib/{jenis,data}.ts`, `guests-pov/lib/skema/{pesanan,upload}.ts`, `guests-pov/lib/util/{whatsapp,util.test}.ts`
+  - `guests-pov/app/api/upload/{mula,sah}/route.ts`, `guests-pov/app/u/[slug]/page.tsx`
+  - `guests-pov/komponen/{tetamu/UploadTetamu,admin/BorangTempahan}.tsx`
+  - `guests-pov/e2e/*`, `guests-pov/docs/{PRD,DATA-MODEL}.md`, `guests-pov/WORK-LOG.md`
+  - `landing/guests-pov/{index.html,blogger/guests-pov-blogger.xml,video/*}`
+- **Migrasi DB:** `20261204000010_pakej_baharu.sql` (production)
+- **Env baru:** tiada
+- **Diuji:**
+  - `pnpm typecheck/lint` lulus; `pnpm test` 20 lulus
+  - `jalan-ujian-sql.sh` (8b kuota video) lulus; `pnpm test:aliran` semua lulus
+  - Landing: Playwright borang Popular (RM69) → wa.me, 360/1280 tiada scroll mendatar, `grep` slaid/RM199/fail cetak = 0, xmllint ASCII
+  - Video: ffprobe 1080×1920 30s
+  - Production: pakej 4 baris; EXECUTE simpan_gambar hanya service_role; bucket 41943040; `/admin/masuk` 200
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** PRD/DATA-MODEL dikemas kini dalam commit sama

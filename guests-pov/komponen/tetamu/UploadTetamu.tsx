@@ -17,12 +17,13 @@ interface Pilihan {
 interface Prop {
   slug: string;
   bolehVideo: boolean;
-  baki: number | null;
+  bakiImej: number | null;
+  bakiVideo: number | null;
 }
 
 type Tahap = "pilih" | "hantar" | "siap";
 
-export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
+export function UploadTetamu({ slug, bolehVideo, bakiImej, bakiVideo }: Prop) {
   const [pilihan, setPilihan] = useState<Pilihan[]>([]);
   const [nama, setNama] = useState("");
   const [ralat, setRalat] = useState<string | null>(null);
@@ -30,7 +31,12 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
   const [kemajuan, setKemajuan] = useState({ siap: 0, jumlah: 0 });
   const input = useRef<HTMLInputElement>(null);
   const terima = [...MIME_IMEJ, ...(bolehVideo ? MIME_VIDEO : [])];
-  const had = Math.min(MAKS_FAIL_SEKALI, baki ?? MAKS_FAIL_SEKALI);
+  const jumlahBaki = bakiImej === null || (bolehVideo && bakiVideo === null) ? null : (bakiImej ?? 0) + (bolehVideo ? bakiVideo ?? 0 : 0);
+  const had = Math.min(MAKS_FAIL_SEKALI, jumlahBaki ?? MAKS_FAIL_SEKALI);
+  const infoBaki = [
+    bakiImej !== null ? `${bakiImej} gambar` : null,
+    bolehVideo && bakiVideo !== null ? `${bakiVideo} video` : null,
+  ].filter(Boolean).join(" · ");
 
   // Lepaskan URL pratonton bila komponen ditutup sahaja (bukan setiap kali senarai berubah).
   const semasa = useRef<Pilihan[]>([]);
@@ -166,7 +172,8 @@ export function UploadTetamu({ slug, bolehVideo, baki }: Prop) {
           📷 {pilihan.length ? "Tambah lagi" : bolehVideo ? "Pilih gambar / video" : "Pilih gambar"}
         </label>
         <p className="text-center text-xs font-semibold text-dakwat-lembut">
-          Maks {had} fail sekali hantar{baki !== null ? ` · ${baki} lagi boleh dihantar untuk majlis ini` : ""}
+          Maks {had} fail sekali hantar{infoBaki ? ` · ${infoBaki} lagi untuk majlis ini` : ""}
+          {bolehVideo ? " · Video pendek (±15 saat, maks 40MB)" : ""}
         </p>
       </div>
 

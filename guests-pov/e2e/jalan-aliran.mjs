@@ -78,11 +78,11 @@ try {
   lapor("log masuk admin");
 
   await a.click("text=+ Tempahan");
-  const mesej = ["*TEMPAHAN BAHARU — Guest's POV*", "", "*Pakej:* Premium (RM199)", "", "*Nama:* Siti Aminah", "*Telefon:* 012-345 6789", "", "*Jenis majlis:* Perkahwinan", "*Nama majlis:* Aisyah & Hakim", "*Tarikh:* 14 Mac 2027", "*Lokasi:* Dewan Seri Melati, Shah Alam", "*Anggaran tetamu:* 300 – 700", "", "*Catatan:* Tema sage green"].join("\n");
+  const mesej = ["*TEMPAHAN BAHARU — Guest's POV*", "", "*Pakej:* Popular (RM69)", "", "*Nama:* Siti Aminah", "*Telefon:* 012-345 6789", "", "*Jenis majlis:* Perkahwinan", "*Nama majlis:* Aisyah & Hakim", "*Tarikh:* 14 Mac 2027", "*Lokasi:* Dewan Seri Melati, Shah Alam", "*Anggaran tetamu:* 300 – 700", "", "*Catatan:* Tema sage green"].join("\n");
   await a.fill('textarea[aria-label="Mesej tempahan WhatsApp"]', mesej);
   await a.click("text=Isi borang dari mesej");
   await a.waitForSelector("text=9 medan diisi");
-  semak((await a.inputValue("#f-tarikh_majlis")) === "2027-03-14" && (await a.isChecked("input[value=premium]")), "hurai mesej gagal");
+  semak((await a.inputValue("#f-tarikh_majlis")) === "2027-03-14" && (await a.isChecked("input[value=popular]")), "hurai mesej gagal");
   lapor("tampal mesej WhatsApp -> borang diisi");
   await a.click("text=Simpan tempahan");
   await a.waitForURL(/tempahan\/[0-9a-f-]{36}$/);
@@ -149,8 +149,7 @@ try {
   for (const c of caption.filter(Boolean)) semak(await g.isVisible(`text=${c}`), `caption hilang: ${c}`);
   lapor("galeri: setiap gambar papar caption sendiri (2 ucapan, 1 tanpa caption)");
   lapor("galeri: PIN salah ditolak, PIN betul dibuka");
-  await g.click('button:has-text("☆ Slaid") >> nth=0');
-  await g.waitForSelector("text=⭐ Dalam slaid");
+  semak((await g.locator("text=Slaid").count()) === 0, "slaid tidak sepatutnya dipapar (dibuang dari pakej)");
   // ---------- PRIVASI: admin perlu kebenaran tuan rumah ----------
   await a.goto(B + `/api/admin/galeri/${idPesanan}`);
   await a.waitForSelector("text=Akses ditolak: tiada kebenaran tuan rumah");

@@ -11,7 +11,7 @@ Migrasi: `supabase/migrations/`. Seed: `supabase/seed.sql`. Kemas kini fail ini 
 ### `pakej` (sumber tunggal harga)
 | Lajur | Jenis | Nota |
 |---|---|---|
-| kod | text PK | `asas` / `standard` / `premium` |
+| kod | text PK | `mini` / `asas` / `popular` / `premium` |
 | nama | text | |
 | harga_sen | int | RM29 = 2900 |
 | had_gambar | int null | null = tanpa had |
@@ -21,7 +21,8 @@ Migrasi: `supabase/migrations/`. Seed: `supabase/seed.sql`. Kemas kini fail ini 
 | kad_tema | bool | false = kad QR ringkas sahaja |
 | susunan | int | |
 
-Seed: Asas RM29 (200 gambar, 14 hari) · Standard RM99 (tanpa had, 183 hari) · Premium RM199 (tanpa had, 365 hari, video, slaid 50).
+Seed (migrasi 0010): Mini RM10 (50 gambar, 7h) · Asas RM39 (200, 30h) · Popular RM69 (500 + 50 video, 90h) · Premium RM89 (tanpa had + 100 video, 180h). Semua `kad_tema=true`, `slaid_maks=0`.
+`had_video` (0010): null = tanpa had, 0 = tiada video. `simpan_gambar` mengira kuota imej & video **berasingan** (`KUOTA_PENUH` / `KUOTA_VIDEO_PENUH`). Bucket 40MB.
 
 ### `profil`
 Admin sahaja. `id` → `auth.users`. Dicipta **manual** (tiada trigger daftar automatik).

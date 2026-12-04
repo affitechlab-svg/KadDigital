@@ -10,9 +10,10 @@ let noPesanan = 1001;
 const PENGGUNA = { id: "00000000-0000-0000-0000-00000000000a", email: "admin@guestspov.my", aud: "authenticated", role: "authenticated" };
 
 db.pakej.push(
-  { kod: "asas", nama: "Asas", harga_sen: 2900, had_gambar: 200, tempoh_simpan_hari: 14, boleh_video: false, slaid_maks: 0, kad_tema: false, susunan: 1 },
-  { kod: "standard", nama: "Standard", harga_sen: 9900, had_gambar: null, tempoh_simpan_hari: 183, boleh_video: false, slaid_maks: 0, kad_tema: true, susunan: 2 },
-  { kod: "premium", nama: "Premium", harga_sen: 19900, had_gambar: null, tempoh_simpan_hari: 365, boleh_video: true, slaid_maks: 50, kad_tema: true, susunan: 3 },
+  { kod: "mini", nama: "Mini", harga_sen: 1000, had_gambar: 50, had_video: 0, tempoh_simpan_hari: 7, boleh_video: false, slaid_maks: 0, kad_tema: true, susunan: 1 },
+  { kod: "asas", nama: "Asas", harga_sen: 3900, had_gambar: 200, had_video: 0, tempoh_simpan_hari: 30, boleh_video: false, slaid_maks: 0, kad_tema: true, susunan: 2 },
+  { kod: "popular", nama: "Popular", harga_sen: 6900, had_gambar: 500, had_video: 50, tempoh_simpan_hari: 90, boleh_video: true, slaid_maks: 0, kad_tema: true, susunan: 3 },
+  { kod: "premium", nama: "Premium", harga_sen: 8900, had_gambar: null, had_video: 100, tempoh_simpan_hari: 180, boleh_video: true, slaid_maks: 0, kad_tema: true, susunan: 4 },
 );
 db.profil.push({ id: PENGGUNA.id, nama: "Admin", peranan: "admin" });
 

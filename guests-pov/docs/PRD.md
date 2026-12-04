@@ -13,15 +13,15 @@ WhatsApp/telefon dan tidak sampai kepada tuan rumah.
 | Customer (tuan rumah) | link rahsia + PIN | reka & muat turun kad QR, lihat galeri, sembunyi/padam gambar, pilih slaid, muat turun ZIP, kunci galeri, benarkan/tarik balik bantuan admin |
 | Tetamu | scan QR (awam) | upload gambar/video (ikut pakej) + nama + caption |
 
-## 3. Pakej (harga dari jadual `pakej`)
-| | Asas RM29 | Standard RM99 | Premium RM199 |
-|---|---|---|---|
-| Had gambar | 200 | tanpa had | tanpa had |
-| Simpan | 14 hari | 6 bulan | 12 bulan |
-| Kad ikut tema | ✗ (kad ringkas) | ✓ | ✓ |
-| Video | ✗ | ✗ | ✓ |
-| Slaid skrin dewan | ✗ | ✗ | ✓ (50 gambar) |
+## 3. Pakej (harga dari jadual `pakej`; dikemas kini 2026-12-04)
+| | Mini RM10 | Asas RM39 | Popular RM69 ⭐ | Premium RM89 |
+|---|---|---|---|---|
+| Had gambar | 50 | 200 | 500 | tanpa had |
+| Video pendek (±15s, maks 40MB) | – | – | 50 | 100 |
+| Simpan (selepas upload tutup) | 7 hari | 1 bulan | 3 bulan | 6 bulan |
+| Kad QR digital ikut tema (cetak sendiri) | ✓ | ✓ | ✓ | ✓ |
 
+Slaid skrin dewan dan kad cetak fizikal **tidak lagi** ditawarkan (kod slaid kekal tetapi tidak aktif: `slaid_maks = 0`).
 Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **selepas upload ditutup**.
 
 ## 4. Skrin & laluan

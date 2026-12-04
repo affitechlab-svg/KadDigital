@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { cariPesananIkut, dapatkanPakej, kiraGambar } from "@/lib/data";
+import { bakiMedia, cariPesananIkut, dapatkanPakej } from "@/lib/data";
 import { hadSaiz, jenisDariMime, SAMBUNGAN, skemaMulaUpload } from "@/lib/skema/upload";
 import { BUCKET_GAMBAR, ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
 import { dalamHad, jawapanRalat } from "@/lib/util/had";
@@ -22,19 +22,24 @@ export async function POST(req: Request) {
   }
   const pakej = await dapatkanPakej(sb, p.pakej_kod);
 
+  const baki = await bakiMedia(sb, pakej, p.id);
+  const bilVideo = fail.filter((f) => jenisDariMime(f.jenis_mime) === "video").length;
+  const bilImej = fail.length - bilVideo;
+  if (bilVideo > 0 && !baki.bolehVideo) {
+    return jawapanRalat("Video tidak dibenarkan untuk majlis ini. Sila hantar gambar sahaja.", 400);
+  }
   for (const f of fail) {
-    if (jenisDariMime(f.jenis_mime) === "video" && !pakej.boleh_video) {
-      return jawapanRalat("Video tidak dibenarkan untuk majlis ini. Sila hantar gambar sahaja.", 400);
-    }
     if (f.saiz > hadSaiz(f.jenis_mime)) {
       return jawapanRalat(`Fail terlalu besar (maks ${hadSaiz(f.jenis_mime) / 1024 / 1024}MB).`, 413);
     }
   }
-  if (pakej.had_gambar !== null) {
-    const sedia = await kiraGambar(sb, p.id);
-    const baki = pakej.had_gambar - sedia;
-    if (baki <= 0) return jawapanRalat("Maaf, had gambar untuk majlis ini sudah penuh.", 409);
-    if (fail.length > baki) return jawapanRalat(`Hanya ${baki} gambar lagi boleh dihantar untuk majlis ini.`, 409);
+  if (baki.imej !== null && bilImej > 0) {
+    if (baki.imej <= 0) return jawapanRalat("Maaf, had gambar untuk majlis ini sudah penuh.", 409);
+    if (bilImej > baki.imej) return jawapanRalat(`Hanya ${baki.imej} gambar lagi boleh dihantar untuk majlis ini.`, 409);
+  }
+  if (baki.video !== null && bilVideo > 0) {
+    if (baki.video <= 0) return jawapanRalat("Maaf, had video untuk majlis ini sudah penuh.", 409);
+    if (bilVideo > baki.video) return jawapanRalat(`Hanya ${baki.video} video lagi boleh dihantar untuk majlis ini.`, 409);
   }
 
   const bucket = sb.storage.from(BUCKET_GAMBAR);

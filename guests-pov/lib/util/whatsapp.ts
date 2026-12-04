@@ -38,9 +38,9 @@ export function huraiMesejTempahan(mesej: string): HasilHurai {
   const hasil: HasilHurai = {};
 
   const pakej = medan.get("pakej")?.toLowerCase() ?? "";
-  if (pakej.startsWith("asas")) hasil.pakej_kod = "asas";
-  else if (pakej.startsWith("standard")) hasil.pakej_kod = "standard";
-  else if (pakej.startsWith("premium")) hasil.pakej_kod = "premium";
+  for (const kod of ["mini", "asas", "popular", "premium"] as const) {
+    if (pakej.startsWith(kod)) hasil.pakej_kod = kod;
+  }
 
   const isi = (kunci: string, sasaran: keyof HasilHurai) => {
     const v = medan.get(kunci);
