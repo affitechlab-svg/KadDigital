@@ -140,3 +140,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Seksyen baharu dalam `landing/guests-pov/gambar/PROMPT-GAMBAR.md`: 8 prompt sedia salin (`bts-*.jpg`), panduan gaya "gambar telefon tetamu", 4 idea caption hook untuk media sosial.
 - Diuji: semakan paparan markdown.
 - Status: Siap. Gambar `bts-*` untuk konten media sosial; belum dipaparkan di landing page.
+
+## 2026-12-04 — Prompt gambar AI: geng reunion
+- Diminta: Satu prompt untuk geng reunion datang majlis, 5–10 orang dalam satu gambar, posing random.
+- Dibuat: Prompt ke-9 `bts-geng-reunion.jpg` dalam `landing/guests-pov/gambar/PROMPT-GAMBAR.md` (boleh tukar 5/10 orang) + 1 idea caption.
+- Diuji: semakan paparan markdown.
+- Status: Siap.

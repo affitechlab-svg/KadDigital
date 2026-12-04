@@ -556,3 +556,13 @@
 - **Diuji:** paparan markdown (blok kod & senarai) sahaja; tiada perubahan kod
 - **Belum siap / TODO:** slot `bts-*` belum dipaparkan di landing page (pilihan pemilik)
 - **Beza dari dokumen:** tiada
+
+## [2026-12-04 23:45] — Prompt gambar AI geng reunion (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Tambah prompt ke-9 (geng reunion 5–10 orang, posing random) dan satu idea caption.
+- **Fail disentuh:** `landing/guests-pov/gambar/PROMPT-GAMBAR.md`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** paparan markdown sahaja; tiada perubahan kod
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

@@ -67,6 +67,13 @@ Candid smartphone photo of a Malay kompang drum troupe in matching baju melayu r
 Heartwarming candid photo of a small Malaysian child in baju melayu asleep on his mother's lap at the end of a wedding reception, the mother in hijab smiling softly, empty plates and a bunga telur favour on the table, fairy lights in background, evening ambience, taken quietly on a guest's phone, photorealistic, 4:3
 ```
 
+### 9. Geng reunion datang majlis · `bts-geng-reunion.jpg`
+```
+Candid group photo taken on a smartphone by a guest at a Malay wedding reception in Malaysia: a reunion of about 8 old school friends in their 30s (mix of men in baju melayu and women in pastel baju kurung and hijab) crowding together in front of a floral backdrop, everyone doing random funny poses at the same time — peace signs, finger hearts, one pretending to faint, one jumping, one photobombing from behind, some laughing mid-pose — slightly chaotic and joyful, wedding decorations and canopy in the background, slightly tilted framing, warm natural light, a little motion blur, authentic and unposed, photorealistic, no text, 4:3
+```
+- Tukar `about 8` kepada `5` atau `10` ikut bilangan orang yang anda mahu.
+- Untuk 10 orang, tambah `wide angle, two rows` supaya semua muat dalam gambar.
+
 ### Panduan gaya supaya nampak "betul-betul dari telefon tetamu"
 - Tambah: `shot on a phone by a guest, slightly tilted, imperfect framing, natural light`.
 - Kanak-kanak bergerak: tambah `slight motion blur`.
@@ -79,6 +86,7 @@ Heartwarming candid photo of a small Malaysian child in baju melayu asleep on hi
 - *"Yang basuh pinggan pun ada cerita. Biar semua sudut masuk dalam album anda. 💛"*
 - *"Budak-budak 'rasmikan' walkway dulu sebelum pengantin. 😂 Satu QR, semua momen terkumpul."*
 - *"Gambar rasmi = pelamin. Gambar tetamu = SEMUA yang berlaku di sekeliling pelamin."*
+- *"Geng sekolah jumpa balik kat majlis. Gambar ni takkan ada dalam album rasmi. 😂"*
 
 ---
 
