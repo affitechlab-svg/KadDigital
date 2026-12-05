@@ -86,6 +86,26 @@ export function BorangTetapanBayaran({ tetapan, urlQr }: Prop) {
         </p>
       </fieldset>
 
+      <fieldset className="kad flex flex-col gap-4 lg:col-span-2">
+        <legend className="sr-only">Maklumat perniagaan</legend>
+        <h2 className="text-xl font-bold">🧾 Maklumat perniagaan (kepala invois)</h2>
+        <p className="text-sm font-semibold text-dakwat-lembut">
+          Dicetak pada invois yang dijana bila tempahan disahkan dibayar. Medan kosong tidak dipaparkan.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Medan ralat={k.ralat?.nama_perniagaan} nama="nama_perniagaan" label="Nama perniagaan" nilai={tetapan.nama_perniagaan} required />
+          <Medan ralat={k.ralat?.no_ssm} nama="no_ssm" label="No pendaftaran SSM (pilihan)" nilai={tetapan.no_ssm} placeholder="cth: 202503123456 (JM1234567-X)" />
+          <Medan ralat={k.ralat?.emel} nama="emel" label="E-mel (pilihan)" nilai={tetapan.emel} type="email" />
+          <Medan ralat={k.ralat?.telefon} nama="telefon" label="No telefon (pilihan)" nilai={tetapan.telefon} inputMode="tel" placeholder="cth: 011-3689 8377" />
+          <div className="md:col-span-2">
+            <label className="label" htmlFor="alamat">Alamat (pilihan)</label>
+            <textarea id="alamat" name="alamat" className="input min-h-20" defaultValue={tetapan.alamat} maxLength={250} />
+            {k.ralat?.alamat && <p className="ralat">{k.ralat.alamat}</p>}
+          </div>
+          <Medan ralat={k.ralat?.nota_cukai} nama="nota_cukai" label="Nota cukai (pilihan)" nilai={tetapan.nota_cukai} placeholder="cth: Tidak berdaftar di bawah SST" />
+        </div>
+      </fieldset>
+
       <div className="flex flex-wrap items-center gap-3 lg:col-span-2">
         <button className="butang-utama" disabled={sibuk}>{sibuk ? "Menyimpan…" : "Simpan tetapan bayaran"}</button>
         {k.mesej && <p className={k.ok ? "font-bold text-wa" : "ralat"} role="status">{k.mesej}</p>}

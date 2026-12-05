@@ -88,6 +88,10 @@ try {
   await a.fill("#nama_pemegang", "Guest's POV Enterprise");
   await a.fill("#catatan", "Letak kod tempahan sebagai rujukan.");
   await a.setInputFiles('input[name="qr"]', failQr);
+  await a.fill("#nama_perniagaan", "Guest's POV Enterprise");
+  await a.fill("#no_ssm", "202503123456 (JM1234567-X)");
+  await a.fill("#alamat", "No 1, Jalan Contoh,\n40000 Shah Alam, Selangor");
+  await a.fill("#nota_cukai", "Tidak berdaftar di bawah SST");
   await a.click("text=Simpan tetapan bayaran");
   await a.waitForSelector("text=Tetapan bayaran disimpan");
   await a.reload();
@@ -150,6 +154,7 @@ try {
   const pb = keadaan.pesanan.find((x) => x.id === idPesanan);
   semak(pb.status === "baru" && pb.kaedah_dipilih === "duitnow" && /^resit\//.test(pb.resit_laluan), "resit tidak direkod / status berubah");
   semak((await fetch(B + "/bayar/" + "X".repeat(24))).status === 404, "token bayar salah tidak 404");
+  semak((await fetch(B + "/invois/" + tokenBayar)).status === 404, "invois sepatutnya 404 sebelum dibayar");
   await a.goto(B + "/admin");
   await a.waitForSelector("text=1 resit menunggu semakan");
   await a.click("text=Semak sekarang");
@@ -170,6 +175,24 @@ try {
   semak(/^\d{6}$/.test(pin) && wa.startsWith("https://wa.me/60123456789") && teks.includes(pin), "mesej hantar tidak lengkap");
   const slug = teks.match(/\/u\/([a-z2-9]{10})/)[1];
   const token = teks.match(/\/g\/([A-Za-z0-9]{24})/)[1];
+  semak((await fetch(B + "/invois/" + tokenBayar)).status === 200, "invois tiada selepas dibayar");
+  const pautanInvois = teks.match(/\/invois\/([A-Za-z0-9]{24})/);
+  semak(pautanInvois && pautanInvois[1] === tokenBayar, "mesej WhatsApp tiada link invois");
+  {
+    const iv = await telB.newPage();
+    iv.on("pageerror", (e) => ralatJs.push("invois: " + e.message));
+    await iv.goto(B + "/invois/" + tokenBayar);
+    const isi = await iv.textContent("article");
+    semak(/INV-\d{4}-0001/.test(isi) && isi.includes("DIBAYAR") && isi.includes("Guest's POV Enterprise") && isi.includes("202503123456") && isi.includes("Tidak berdaftar di bawah SST") && isi.includes("Siti Aminah"), "kandungan invois tidak lengkap");
+    semak((await iv.textContent('[data-ujian="jumlah-invois"]')).trim() === "RM 69.00", "jumlah invois salah");
+    semak((await iv.evaluate(() => document.documentElement.scrollWidth)) <= 390, "invois melebar pada 390px");
+    await iv.screenshot({ path: join(HASIL, "invois-390.png"), fullPage: true });
+    await iv.setViewportSize({ width: 900, height: 1200 });
+    await iv.emulateMedia({ media: "print" });
+    await iv.screenshot({ path: join(HASIL, "invois-cetak.png"), fullPage: true });
+    await iv.close();
+  }
+  lapor("invois: INV-tahun-0001, DIBAYAR, maklumat perniagaan, RM 69.00; link dalam mesej WhatsApp");
   lapor("dibayar: PIN dipapar & mesej WhatsApp lengkap");
   await by.goto(B + "/bayar/" + tokenBayar);
   await by.waitForSelector("text=Bayaran telah disahkan");

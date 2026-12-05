@@ -80,6 +80,7 @@ export interface DataMesejHantar {
   tarikhTutupUpload: string;
   tarikhSimpanHingga: string;
   pautanSlaid?: string;
+  pautanInvois?: string;
 }
 
 export function binaMesejHantar(d: DataMesejHantar): string {
@@ -99,6 +100,7 @@ export function binaMesejHantar(d: DataMesejHantar): string {
     `PIN galeri: *${d.pin}* (jangan kongsi dengan tetamu)`,
   ];
   if (d.pautanSlaid) baris.push("", "*4. Slaid skrin dewan* (pilih 50 gambar dalam galeri dahulu):", d.pautanSlaid);
+  if (d.pautanInvois) baris.push("", "🧾 *Invois (simpan untuk rekod):*", d.pautanInvois);
   baris.push(
     "",
     `📌 Tetamu boleh upload sehingga ${d.tarikhTutupUpload}.`,

@@ -186,3 +186,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Halaman utama admin kini papar banner hijau "🧾 N resit menunggu semakan" (tekan untuk semak). Tab tapisan baharu "🧾 Resit perlu disemak" (resit terbaru di atas). Dalam butiran tempahan, gambar resit terus dipapar dalam kotak "Invois & bayaran" (PDF: butang buka). Banner hilang selepas "Tandakan dibayar".
 - Diuji: lint, typecheck, 24 ujian unit, build, ujian aliran penuh (banner → tapisan → pratonton resit → sahkan → banner hilang). Deploy production.
 - Status: Siap.
+
+## 2026-12-05 — Invois hitam putih bila tempahan disahkan
+- Diminta: Salinan invois untuk diberi kepada customer & simpan untuk cukai; templat hitam putih.
+- Dibuat: Bila admin tekan "Tandakan dibayar", tempahan dapat nombor invois automatik INV-tahun-0001, 0002… (berturutan, tidak boleh diubah). Halaman invois A4 hitam putih dengan butang "Cetak / Simpan PDF". Link invois masuk dalam mesej WhatsApp pengesahan, di halaman bayaran customer, dan di butiran tempahan admin. Menu 💳 Bayaran ada bahagian baharu "Maklumat perniagaan" (nama, SSM, alamat, e-mel, telefon, nota cukai).
+- Diuji: lint, typecheck, 24 ujian unit, build, ujian SQL (nombor berturutan & kekal, jadual kiraan tertutup), ujian aliran penuh (invois 404 sebelum bayar, kandungan & RM 69.00 betul, 390px & mod cetak).
+- Status: Kod siap & di-push. BELUM di production: migrasi 0012 disekat oleh semakan keselamatan, menunggu izin pemilik; deploy ditangguh sehingga migrasi dijalankan.

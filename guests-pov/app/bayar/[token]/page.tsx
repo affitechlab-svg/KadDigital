@@ -3,6 +3,7 @@ import { Logo } from "@/komponen/Logo";
 import { PilihanBayar } from "@/komponen/bayar/PilihanBayar";
 import { cariPesananIkut, dapatkanPakej, dapatkanTetapanBayaran } from "@/lib/data";
 import { ciptaKlienPentadbir } from "@/lib/supabase/pentadbir";
+import { pautan } from "@/lib/util/persekitaran";
 import { formatRinggit, formatTarikh } from "@/lib/util/tarikh";
 import { NO_WA_PERNIAGAAN, pautanWhatsApp } from "@/lib/util/whatsapp";
 
@@ -40,6 +41,11 @@ export default async function HalamanBayar({ params }: { params: Promise<{ token
         <h1 className="text-3xl font-bold">Bayaran telah disahkan ✅</h1>
         <p className="font-semibold text-dakwat-lembut">Terima kasih, {p.nama_customer}! Pautan kad QR & galeri telah dihantar melalui WhatsApp.</p>
         {Ringkasan}
+        {p.no_invois && (
+          <a className="butang-kedua" href={pautan.invois(token)} target="_blank" rel="noopener noreferrer">
+            🧾 Lihat / simpan invois {p.no_invois}
+          </a>
+        )}
       </main>
     );
   }

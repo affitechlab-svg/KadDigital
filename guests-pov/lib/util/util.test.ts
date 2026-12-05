@@ -113,8 +113,9 @@ describe("WhatsApp", () => {
       tarikhTutupUpload: "21 Mac 2027",
       tarikhSimpanHingga: "28 Mac 2027",
       pautanSlaid: "https://x/s/T",
+      pautanInvois: "https://x/invois/B",
     });
-    for (const s of ["GP-1001", "https://x/kad/T", "https://x/u/s", "https://x/g/T", "123456", "https://x/s/T", "28 Mac 2027"]) {
+    for (const s of ["GP-1001", "https://x/kad/T", "https://x/u/s", "https://x/g/T", "123456", "https://x/s/T", "28 Mac 2027", "https://x/invois/B"]) {
       expect(m).toContain(s);
     }
     expect(pautanWhatsApp("60123456789", "a b&c")).toBe("https://wa.me/60123456789?text=a%20b%26c");
@@ -159,7 +160,9 @@ describe("Invois & bayaran", () => {
   });
 
   it("skema tetapan: no akaun nombor sahaja, minit 1–60", () => {
-    const asasT = { nama_bank: "Maybank", no_akaun: "5641 2345", nama_pemegang: "X", catatan: "", minit_qr: "5" };
+    const asasT = { nama_bank: "Maybank", no_akaun: "5641 2345", nama_pemegang: "X", catatan: "", minit_qr: "5", nama_perniagaan: "Guest's POV", no_ssm: "", alamat: "", emel: "", telefon: "", nota_cukai: "" };
+    expect(skemaTetapanBayaran.safeParse({ ...asasT, emel: "bukan-emel" }).success).toBe(false);
+    expect(skemaTetapanBayaran.safeParse({ ...asasT, nama_perniagaan: "" }).success).toBe(false);
     expect(skemaTetapanBayaran.safeParse(asasT).success).toBe(true);
     expect(skemaTetapanBayaran.safeParse({ ...asasT, no_akaun: "abc" }).success).toBe(false);
     expect(skemaTetapanBayaran.safeParse({ ...asasT, minit_qr: "0" }).success).toBe(false);

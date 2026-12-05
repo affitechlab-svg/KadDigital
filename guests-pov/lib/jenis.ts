@@ -58,6 +58,8 @@ export interface Pesanan {
   resit_laluan: string | null;
   resit_dihantar_pada: string | null;
   kaedah_dipilih: KaedahBayar | null;
+  no_invois: string | null;
+  invois_pada: string | null;
   dicipta_pada: string;
 }
 
@@ -70,6 +72,12 @@ export interface TetapanBayaran {
   qr_laluan: string | null;
   catatan: string;
   minit_qr: number;
+  nama_perniagaan: string;
+  no_ssm: string;
+  alamat: string;
+  emel: string;
+  telefon: string;
+  nota_cukai: string;
   dikemas_pada: string;
 }
 

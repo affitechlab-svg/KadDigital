@@ -54,6 +54,7 @@ function binaHantar(p: Pesanan, pin: string, adaSlaid: boolean): HasilHantar {
     tarikhTutupUpload: formatTarikh(p.upload_tutup_pada!, true),
     tarikhSimpanHingga: formatTarikh(p.simpan_hingga!, true),
     pautanSlaid: adaSlaid ? pautan.slaid(p.token_galeri!) : undefined,
+    pautanInvois: p.token_bayar && p.no_invois ? pautan.invois(p.token_bayar) : undefined,
   });
   return { ok: true, pin, teksWa, pautanWa: pautanWhatsApp(p.telefon, teksWa) };
 }

@@ -627,3 +627,14 @@
 - **Diuji:** lint/typecheck/24 unit/build lulus; `pnpm test:aliran` lulus (banner, tapisan 1 tempahan, pratonton resit dimuat, banner hilang selepas dibayar); deploy Vercel, `/admin` 307.
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 14:40] — Guest's POV: invois hitam putih (INV-YYYY-NNNN) bila disahkan dibayar
+- **Fasa:** luar fasa (G7, Guest's POV)
+- **Buat apa:** Pencetus `beri_no_invois` memberi `pesanan.no_invois` berturutan setiap tahun (jadual `kiraan_invois`) bila dibayar, dan mengunci nilai itu. Halaman `/invois/[token]` (token bayar) A4 hitam putih + `window.print()`. Link invois dalam `binaMesejHantar`, `/bayar` (status dibayar) dan admin. Medan kepala invois dalam `tetapan_bayaran` + borang admin.
+- **Fail disentuh:** `guests-pov/supabase/migrations/20261205000012_invois.sql`, `guests-pov/app/invois/[token]/page.tsx`, `guests-pov/komponen/invois/ButangCetak.tsx`, `guests-pov/komponen/admin/BorangTetapanBayaran.tsx`, `guests-pov/app/admin/tindakan.ts`, `guests-pov/app/admin/(dalam)/tempahan/[id]/page.tsx`, `guests-pov/app/bayar/[token]/page.tsx`, `guests-pov/lib/{jenis.ts,skema/bayar.ts,util/whatsapp.ts,util/persekitaran.ts,util/util.test.ts}`, `guests-pov/e2e/{jalan-aliran,supabase-palsu}.mjs`, `guests-pov/supabase/tests/ujian-rls.sql`, `guests-pov/docs/{DATA-MODEL,PRD,ACCEPTANCE-CRITERIA}.md`, `guests-pov/{WORK-LOG,PROGRESS}.md`
+- **Migrasi DB:** `20261205000012_invois.sql` (pesanan.no_invois/invois_pada, kiraan_invois tanpa GRANT anon/authenticated, pencetus security definer, isi pesanan lama, medan perniagaan tetapan_bayaran). **Belum dijalankan di production** (disekat semakan auto mode; menunggu izin pemilik).
+- **Env baru:** tiada
+- **Diuji:** lint/typecheck/24 unit/build lulus; SQL: INV-2026-0001 → 0002, cubaan tukar kekal, kiraan_invois ditolak x2; `pnpm test:aliran` lulus (invois 404 sebelum bayar, kandungan, RM 69.00, link WhatsApp, 390px, cetak).
+- **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
+- **Belum siap / TODO:** jalankan migrasi 0012 di production + deploy Vercel.
+- **Beza dari dokumen:** tiada

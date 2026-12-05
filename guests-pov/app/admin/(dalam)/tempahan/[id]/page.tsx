@@ -71,6 +71,9 @@ export default async function ButiranTempahan({
           <Baris label="Anggaran tetamu">{p.anggaran_tetamu ?? "—"}</Baris>
           <Baris label="Catatan">{p.catatan ?? "—"}</Baris>
           <Baris label="Bayaran">{p.dibayar_pada ? `${p.kaedah_bayaran} · ${formatTarikh(p.dibayar_pada)}` : "Belum dibayar"}</Baris>
+          {p.no_invois && p.token_bayar && (
+            <Baris label="Invois"><a className="underline" href={pautan.invois(p.token_bayar)} target="_blank" rel="noopener noreferrer">{p.no_invois}</a></Baris>
+          )}
           {p.resit_laluan && urlResit && (
             <Baris label="Resit customer"><a className="underline" href={urlResit} target="_blank" rel="noopener noreferrer">Lihat resit</a></Baris>
           )}
@@ -102,6 +105,9 @@ export default async function ButiranTempahan({
         {aktif && (
           <>
             <Link href={`/admin/tempahan/${p.id}/kad`} className="butang-utama">🎨 Studio kad QR</Link>
+            {p.no_invois && p.token_bayar && (
+              <a href={pautan.invois(p.token_bayar)} target="_blank" rel="noopener noreferrer" className="butang-kedua">🧾 Invois {p.no_invois}</a>
+            )}
             {p.benarkan_sokongan ? (
               <a href={`/api/admin/galeri/${p.id}`} className="butang-kedua">🖼️ Buka galeri ({bilGambar}) · direkod</a>
             ) : (

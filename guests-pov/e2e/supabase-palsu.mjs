@@ -7,6 +7,14 @@ const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [
 const storan = new Map(); // "bucket/path" -> Buffer
 const tokenUpload = new Map(); // token -> "bucket/path"
 let noPesanan = 1001;
+const kiraanInvois = {}; // tahun -> nombor terakhir (tiru pencetus beri_no_invois)
+function beriNoInvois(r) {
+  if (r.no_invois || !["aktif", "tamat"].includes(r.status) || !r.dibayar_pada) return;
+  const tahun = new Date(r.dibayar_pada).getFullYear();
+  kiraanInvois[tahun] = (kiraanInvois[tahun] ?? 0) + 1;
+  r.no_invois = `INV-${tahun}-${String(kiraanInvois[tahun]).padStart(4, "0")}`;
+  r.invois_pada = r.dibayar_pada;
+}
 const PENGGUNA = { id: "00000000-0000-0000-0000-00000000000a", email: "admin@guestspov.my", aud: "authenticated", role: "authenticated" };
 
 db.pakej.push(
@@ -16,7 +24,7 @@ db.pakej.push(
   { kod: "premium", nama: "Premium", harga_sen: 8900, had_gambar: null, had_video: 100, tempoh_simpan_hari: 180, boleh_video: true, slaid_maks: 0, kad_tema: true, susunan: 4 },
 );
 db.profil.push({ id: PENGGUNA.id, nama: "Admin", peranan: "admin" });
-db.tetapan_bayaran.push({ id: 1, nama_bank: "", no_akaun: "", nama_pemegang: "", qr_laluan: null, catatan: "", minit_qr: 5, dikemas_pada: new Date().toISOString() });
+db.tetapan_bayaran.push({ id: 1, nama_bank: "", no_akaun: "", nama_pemegang: "", qr_laluan: null, catatan: "", minit_qr: 5, nama_perniagaan: "Guest's POV", no_ssm: "", alamat: "", emel: "", telefon: "", nota_cukai: "", dikemas_pada: new Date().toISOString() });
 
 const cors = {
   "access-control-allow-origin": "*",
@@ -58,7 +66,7 @@ function padan(baris, params) {
 function lalai(jadual, b) {
   const kini = new Date().toISOString();
   if (jadual === "pesanan")
-    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, token_bayar: null, resit_laluan: null, resit_dihantar_pada: null, kaedah_dipilih: null, dicipta_pada: kini, ...b };
+    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, token_bayar: null, no_invois: null, invois_pada: null, resit_laluan: null, resit_dihantar_pada: null, kaedah_dipilih: null, dicipta_pada: kini, ...b };
   if (jadual === "log_akses_galeri") return { id: randomUUID(), dicipta_pada: kini, ...b };
   if (jadual === "gambar") return { id: randomUUID(), laluan_kecil: null, caption: null, dipilih_slaid: false, disembunyi: false, dicipta_pada: kini, ...b };
   return b;
@@ -93,11 +101,17 @@ function rest(req, res, jadual, params, isi) {
   let baris = t.filter((r) => padan(r, params));
   if (req.method === "POST") {
     const masuk = [].concat(JSON.parse(isi.toString() || "[]")).map((b) => lalai(jadual, b));
+    if (jadual === "pesanan") masuk.forEach(beriNoInvois);
     t.push(...masuk);
     baris = masuk;
   } else if (req.method === "PATCH") {
     const ubah = JSON.parse(isi.toString());
-    baris.forEach((r) => Object.assign(r, ubah));
+    baris.forEach((r) => {
+      const bebas = { ...ubah };
+      if (r.no_invois) { delete bebas.no_invois; delete bebas.invois_pada; } // nombor invois kekal
+      Object.assign(r, bebas);
+      if (jadual === "pesanan") beriNoInvois(r);
+    });
   } else if (req.method === "DELETE") {
     db[jadual] = t.filter((r) => !baris.includes(r));
   }

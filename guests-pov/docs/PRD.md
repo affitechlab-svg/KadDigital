@@ -34,6 +34,7 @@ Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **sel
 | `/admin/tempahan/[id]` | Butiran, **Invois & bayaran** (hantar invois WhatsApp, lihat resit), Tandakan dibayar → PIN + mesej WhatsApp, Hantar semula |
 | `/admin/tempahan/[id]/kad` | Studio kad QR (tema, warna, teks, muat turun PNG/SVG) |
 | `/bayar/[token]` | Customer: invois, Online Banking (salin) / DuitNow QR (pemasa 5 min), upload resit |
+| `/invois/[token]` | Invois hitam putih A4 (token bayar), selepas dibayar; Cetak / Simpan PDF |
 | `/kad/[token]` | Customer muat turun kad |
 | `/u/[slug]` | Tetamu upload (mobile) |
 | `/g/[token]` | Galeri (PIN) |
@@ -47,7 +48,8 @@ Landing page jualan berasingan: Blogger (`../landing/guests-pov/`).
    Customer bayar (Online Banking / DuitNow QR) dan upload resit di `/bayar/[token]`.
    Admin semak wang masuk, kemudian **Tandakan dibayar**. Sistem jana link upload, link galeri dan PIN.
    (Pemasa QR hanya menyembunyikan QR di halaman; QR DuitNow statik tidak dibatalkan di bank.)
-3. Admin tekan **Hantar via WhatsApp**: customer terima link kad, link upload, galeri dan PIN.
+3. Admin tekan **Hantar via WhatsApp**: customer terima link kad, link upload, galeri, PIN dan **link invois**
+   (no invois `INV-YYYY-NNNN` diberi automatik semasa disahkan dibayar; simpan untuk rekod/cukai).
 4. Admin/customer pilih tema kad dan cetak kad meja A6 / standee A4.
 5. Hari majlis: tetamu scan, pilih gambar, tulis nama + caption, hantar.
 6. Customer buka galeri dengan PIN, pilih slaid, muat turun ZIP.

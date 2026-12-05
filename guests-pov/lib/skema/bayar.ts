@@ -34,5 +34,11 @@ export const skemaTetapanBayaran = z.object({
   nama_pemegang: z.string().trim().max(80, "Maksimum 80 aksara"),
   catatan: z.string().trim().max(300, "Maksimum 300 aksara"),
   minit_qr: z.coerce.number().int().min(1, "Minimum 1 minit").max(60, "Maksimum 60 minit"),
+  nama_perniagaan: z.string().trim().min(1, "Sila isi nama perniagaan").max(80, "Maksimum 80 aksara"),
+  no_ssm: z.string().trim().max(40, "Maksimum 40 aksara"),
+  alamat: z.string().trim().max(250, "Maksimum 250 aksara"),
+  emel: z.union([z.literal(""), z.string().trim().email("E-mel tidak sah").max(120)]),
+  telefon: z.string().trim().max(30, "Maksimum 30 aksara").regex(/^[0-9 +-]*$/, "No telefon hanya nombor"),
+  nota_cukai: z.string().trim().max(200, "Maksimum 200 aksara"),
   buang_qr: z.enum(["ya", "tidak"]).default("tidak"),
 });

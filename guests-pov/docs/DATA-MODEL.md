@@ -42,6 +42,7 @@ Admin sahaja. `id` → `auth.users`. Dicipta **manual** (tiada trigger daftar au
 | upload_tutup_pada | tarikh majlis + 7 hari, 23:59 MYT |
 | simpan_hingga | **upload_tutup_pada + `tempoh_simpan_hari`**, 23:59 MYT (dikira selepas upload ditutup) |
 | token_bayar | 24 aksara rahsia, unik (`/bayar/[token]`); dijana semasa tempahan dicipta (migrasi 0011; pesanan lama diisi) |
+| no_invois, invois_pada | `INV-YYYY-NNNN` (berturutan setiap tahun, MYT). Diberi **automatik** oleh pencetus `beri_no_invois` bila pesanan dibayar (`aktif`/`tamat` + `dibayar_pada`); **tidak boleh diubah** selepas diberi (migrasi 0012; pesanan lama diisi ikut tarikh bayar) |
 | resit_laluan, resit_dihantar_pada, kaedah_dipilih | resit diupload customer (`resit/{pesanan_id}/{uuid}.{ext}` dalam bucket `bayaran`); `kaedah_dipilih` = `bank` / `duitnow`. **Tidak** mengubah status, admin tetap sahkan bayaran |
 
 Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan tarikh.
@@ -61,6 +62,12 @@ Satu baris sahaja (`id = 1`, check). `nama_bank`, `no_akaun`, `nama_pemegang`, `
 `bayaran`, `tetapan/qr-{uuid}.{ext}`), `catatan`, `minit_qr` (1–60, lalai 5: pemasa paparan QR), `dikemas_pada`.
 RLS: admin baca/ubah; anon tiada akses. Halaman `/bayar/[token]` membacanya melalui service role selepas token disahkan.
 GRANT: authenticated SELECT/UPDATE (ditapis RLS admin), service_role ALL.
+
+Medan kepala invois (migrasi 0012): `nama_perniagaan` (lalai "Guest's POV"), `no_ssm`, `alamat`, `emel`, `telefon`, `nota_cukai`.
+
+### `kiraan_invois` (migrasi 0012)
+`(tahun, akhir)`: nombor invois terakhir setiap tahun. Tiada GRANT kepada anon/authenticated; hanya pencetus
+`beri_no_invois()` (security definer, `before insert or update on pesanan`) & service_role.
 
 ### `had_kadar`
 `(kunci, tetingkap) → kiraan`. Kunci = ruang + hash IP (HMAC; IP mentah tidak disimpan).
@@ -83,7 +90,7 @@ Migrasi 0006 membuang semuanya dan memberi semula hanya: `pakej` SELECT (anon, a
 | pakej | baca | baca; tulis jika admin | |
 | profil | – | baca sendiri | |
 | pesanan, gambar | – | semua jika admin | tetamu/galeri melalui route handler server (service role) selepas slug/token/PIN disahkan |
-| had_kadar | – | – | fungsi definer sahaja |
+| had_kadar, kiraan_invois | – | – | fungsi definer sahaja |
 | tetapan_bayaran | – | baca/ubah jika admin | halaman bayaran melalui route handler server (service role) |
 
 ## Storan

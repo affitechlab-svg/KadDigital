@@ -72,3 +72,13 @@ reset role; reset request.jwt.claim.sub;
 insert into tetapan_bayaran (id) values (2);
 \echo '--- 15. kaedah_dipilih hanya bank/duitnow (jangka ralat)'
 update pesanan set kaedah_dipilih = 'tunai' where slug_upload = 'slugA';
+\echo '--- 16. invois: pesanan aktif dapat nombor; pesanan baharu dibayar dapat nombor berikutnya; nombor kekal'
+select no_invois from pesanan where id = '11111111-1111-1111-1111-111111111111';
+insert into pesanan (id,nama_customer,telefon,jenis_majlis,tajuk_majlis,tarikh_majlis,lokasi,pakej_kod,harga_sen) values ('33333333-3333-3333-3333-333333333333','Ali','60123456789','A','B','2027-01-01','C','asas',1000);
+select no_invois as belum_bayar from pesanan where id = '33333333-3333-3333-3333-333333333333';
+update pesanan set status='aktif', dibayar_pada=now(), slug_upload='slugB', token_galeri='tokB', pin_hash='x', upload_tutup_pada=now()+interval '1 day', simpan_hingga=now()+interval '2 days' where id = '33333333-3333-3333-3333-333333333333';
+update pesanan set no_invois = 'INV-PALSU' where id = '33333333-3333-3333-3333-333333333333';
+select no_invois as kekal from pesanan where id = '33333333-3333-3333-3333-333333333333';
+\echo '--- 17. kiraan_invois: anon & authenticated ditolak (jangka ralat x2)'
+set role anon; select * from kiraan_invois; reset role;
+set role authenticated; select * from kiraan_invois; reset role;

@@ -49,6 +49,8 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 - [ ] Semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus (ujian majlis sebenar dari telefon)
 - [x] Invois & halaman bayaran (bank / DuitNow QR + pemasa + upload resit) — migrasi 0011 di production (2026-12-05)
 - [x] Admin: banner & tapisan "Resit perlu disemak" + pratonton resit (2026-12-05)
+- [x] Invois hitam putih INV-YYYY-NNNN (kod siap, 2026-12-05)
+- [ ] Invois: migrasi 0012 di production + deploy (menunggu izin pemilik)
 - [ ] Pemilik isi akaun bank + upload QR DuitNow di `/admin/tetapan`, uji bayaran sebenar
 
 ## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜

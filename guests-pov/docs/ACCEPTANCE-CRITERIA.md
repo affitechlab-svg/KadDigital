@@ -17,6 +17,8 @@ Tanda ✅ hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan �
 - [x] [T] `/bayar/[token]`: jumlah betul, butang Salin no akaun, QR DuitNow dengan pemasa 5:00 → kabur bila tamat → jana semula.
 - [x] [T] Customer upload resit (gambar/PDF ≤5MB); status kekal `baru`; admin nampak "Resit diterima" + boleh lihat resit.
 - [x] [T] Selepas admin sahkan, `/bayar/[token]` papar "Bayaran telah disahkan"; token salah / tempahan batal = 404.
+- [x] [T] Bila disahkan dibayar, pesanan dapat no invois `INV-YYYY-NNNN` berturutan yang tidak boleh diubah; `kiraan_invois` tertutup kepada anon/authenticated.
+- [x] [T] `/invois/[token]` (hitam putih, A4): maklumat perniagaan, DIBAYAR, customer, pakej, RM; 404 sebelum dibayar; link dalam mesej WhatsApp; muat 390px & mod cetak.
 - [ ] [P] Pemilik isi akaun bank sebenar + upload QR DuitNow, dan uji bayar RM sebenar dari telefon.
 
 ## AC-3 Kad QR
