@@ -172,7 +172,9 @@ $("C-konfeti").innerHTML = KONFETI.map((k, i) => `<i class="abs" id="kf${i}" sty
 const POL = [["il-pelamin", "Pelamin paling cantik!", 120, 560, -5], ["il-selfie", "Geng asrama reunion 😂", 680, 540, 4], ["il-keluarga", "Semoga bahagia 🤲", 120, 930, 3], ["il-kek", "Kek terbaik!", 680, 920, -4]];
 $("D3-polaroid").innerHTML = POL.map(([il, cap, x, y, r], i) => `<div class="polaroid" id="pol${i}" style="left:${x}px;top:${y}px;--r:${r}deg"><i><svg class="svg-penuh" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#${il}"/></svg></i><p>${cap}</p></div>`).join("");
 
-const CIP = ["✨ Tak perlu app", "💯 Gambar kualiti asal", "💌 Caption setiap gambar", "⬇️ Muat turun ZIP", "🎥 Video pendek tetamu", "🔐 Privasi terjamin"];
+const CIP = ["✨ Tak perlu app", "💯 Gambar kualiti asal", "🔐 Privasi terjamin", "💌 Caption setiap gambar", "⬇️ Muat turun ZIP", "🎥 Video pendek tetamu"];
+// Masa cip muncul: 3 pertama ikut sebutan suara ("Tak perlu app, gambar kualiti asal, privasi terjamin").
+const MASA_CIP = [21.05, 22.0, 23.4, 23.9, 24.15, 24.4];
 $("E-cip").innerHTML = CIP.map((c, i) => `<div class="cip" id="cip${i}" style="top:${520 + i * 170}px">${c}</div>`).join("");
 
 const LANGKAH = ["Letak kod QR di majlis", "Tetamu scan, upload & tulis caption", "Semua masuk galeri peribadi anda"];
@@ -272,7 +274,7 @@ window.render = function (t) {
   // E — Kelebihan (21–25.2)
   if (babak("E", t, 21, 25.2)) {
     CIP.forEach((_, i) => {
-      const p = lantun(seg(t, 21.3 + i * 0.35, 21.8 + i * 0.35));
+      const p = lantun(seg(t, MASA_CIP[i], MASA_CIP[i] + 0.45));
       $("cip" + i).style.transform = `translateX(-50%) scale(${p}) rotate(${i % 2 ? 2 : -2}deg)`;
     });
   }

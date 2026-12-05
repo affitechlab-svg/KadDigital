@@ -156,3 +156,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
   - **XML Blogger:** gambar dibenam terus dalam XML (tak perlu upload gambar ke Blogger).
 - Diuji: landing 360/1280px tiada skrol mendatar, tiada ralat JS, semua 9 slot gambar dimuat; XML sah (xmllint, ASCII) dengan 9 gambar terbenam; video 1080×1920, 30s, bingkai harga disemak.
 - Status: Siap. Upload semula XML ke Blogger.
+
+## 2026-12-05 — Suara ElevenLabs dalam video penerangan
+- Diminta: Padankan audio suara ElevenLabs dengan video POV, pastikan sync.
+- Dibuat: Setiap babak video kini bertukar tepat ketika ayatnya disebut (Psst… → WhatsApp → logo → Satu/Dua/Tiga → kelebihan → RM10). Cip "Tak perlu app", "Kualiti asal", "Privasi terjamin" muncul ikut sebutan. Muzik latar kekal tetapi diperlahankan automatik bila suara bercakap.
+- Diuji: 13 bingkai pada permulaan setiap ayat disemak (babak betul); 1080×1920, 30.0s; purata −16dB, puncak −1.3dB.
+- Status: Siap.

@@ -576,3 +576,13 @@
 - **Diuji:** Playwright 360/1280 scrollWidth = viewport, 0 ralat JS, gambar dimuat; tiruan Blogger 9/9 slot data URI; xmllint OK; ffprobe 1080×1920 30s
 - **Belum siap / TODO:** XML ±670KB; jika Blogger tolak saiz, kecilkan gambar. Video masih palet lama (logo sahaja warna baharu).
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 00:20] — Video penerangan: suara ElevenLabs disegerakkan (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Peta masa (sauh suara→animasi) dalam jana-video.mjs supaya babak ikut ayat; campuran audio loudnorm suara + muzik sidechain-duck + alimiter; susunan & masa cip kelebihan ikut skrip.
+- **Fail disentuh:** `landing/guests-pov/video/{jana-video.mjs,explainer.html,README.md,suara-elevenlabs.mp3,guests-pov-explainer-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** contact sheet 13 bingkai pada mula ayat (silencedetect d=0.12); ffprobe 30.0s 1080×1920; volumedetect mean −16.4dB / max −1.3dB
+- **Belum siap / TODO:** video masih palet warna lama (pilihan pemilik)
+- **Beza dari dokumen:** tiada
