@@ -198,3 +198,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Akaun ElevenLabs pelan percuma tak boleh jana video AI, jadi gambar dianimasikan sendiri: zum ke jurugambar → masuk ke skrin telefon nenek, budak menari, geng selfie → gambar terbang jadi photobook dalam telefon → logo + "Satu QR. Semua kenangan." + "Dari RM10". Suara: 4 take Aisyah (2 Lifestyle, 2 Luxury) + 1 Jessica; video guna Aisyah Lifestyle take 2. Muzik piano lembut dijana sendiri.
 - Diuji: 1080×1920, 30fps, tepat 10.0s, 5.4MB, puncak audio −1.5dB; semakan bingkai (teks tidak bertindih, dalam zon selamat).
 - Status: Siap. Fail: `landing/guests-pov/video/konten-sudut/guests-pov-sudut-9x16.mp4`.
+
+## 2026-12-05 — Video konten 17s "Majlis lagi 2 hari, photographer belum ada? Psst… hack jimat"
+- Diminta: Video untuk customer last minute (majlis lagi 2 hari, jurugambar belum ada): hack jimat guna Guest's POV, masih ada galeri kenangan. Video dibuat di sini; ElevenLabs untuk audio sahaja. Invois ditangguh.
+- Dibuat: Video 17s: kalendar H-2 + chat jurugambar "dah penuh" → "Psst… hack nak jimat" → logo → tetamu scan QR → galeri terisi → "Jimat", "Kenangan tetap ada", "Dari RM10 · QR siap hari ini". Suara Aisyah Lifestyle (2 take, guna take 2), muzik ceria dijana sendiri.
+- Diuji: 1080×1920, 30fps, 17.0s, 2.8MB, puncak audio −1.3dB; semakan bingkai setiap babak.
+- Status: Siap. Fail: `landing/guests-pov/video/konten-last-minit/guests-pov-last-minit-9x16.mp4`.

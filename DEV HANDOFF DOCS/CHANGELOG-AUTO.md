@@ -648,3 +648,13 @@
 - **Diuji:** ffprobe 1080×1920/30fps/10.0s/AAC, 5.4MB; volumedetect puncak −1.5dB; contact sheet 9 bingkai pratonton + 6 bingkai MP4 akhir; tiada ralat JS.
 - **Belum siap / TODO:** tiada (versi klip AI sebenar boleh dibuat jika pelan ElevenLabs dinaik taraf)
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 18:00] — Guest's POV: video konten 17s "hack last minit" (9:16)
+- **Fasa:** luar fasa (pemasaran Guest's POV)
+- **Buat apa:** Animasi HTML deterministik `render(t)` (kalendar H-2, chat WhatsApp, psst, logo, kad QR + telefon scan, galeri terisi, pelekat CTA), masa babak diikat pada masa perkataan suara ElevenLabs (+0.2s). Playwright 510 bingkai → ffmpeg; suara `adelay` + muzik `jana-muzik.py` dengan sidechain.
+- **Fail disentuh:** `landing/guests-pov/video/konten-last-minit/{last-minit.html,jana.mjs,README.md,suara.mp3,suara-take1.mp3,guests-pov-last-minit-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** ffprobe 1080×1920/30fps/17.0s/AAC, 2.8MB; volumedetect puncak −1.3dB; contact sheet pratonton + MP4 akhir; tiada ralat JS.
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada (pelan asal ±15s; jadi 17s supaya suara penuh muat)

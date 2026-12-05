@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Guest's POV · Hack last minit</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=block" rel="stylesheet">
+<style>
+/* Tema jenama: Clay Red #C15334 · Bone White #F2E8DC · Acid Green #B6FF2E */
+:root{--bg:#f2e8dc;--ink:#1c1a17;--soft:#5e554c;--coral:#c15334;--peach:#f0cdbe;--acid:#b6ff2e;--wa:#075e54}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:Nunito,sans-serif;color:var(--ink)}
+#pentas{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.abs{position:absolute}
+.babak{position:absolute;inset:0;opacity:0}
+.tajuk{left:60px;right:60px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:84px;line-height:1.08;letter-spacing:-.02em}
+.tajuk b{color:var(--coral)}
+.kapsyen{left:40px;right:40px;top:1410px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:62px;line-height:1.1}
+.kapsyen b{color:var(--coral)}
+/* A: kalendar + chat */
+#kalendar{left:340px;top:500px;width:400px;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 30px 50px -26px rgba(40,28,20,.55);text-align:center}
+#kalendar div{background:var(--coral);color:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:42px;padding:14px 0;letter-spacing:.08em}
+#kalendar strong{display:block;font-family:Fredoka,sans-serif;font-size:200px;line-height:1.05;color:var(--coral)}
+#kalendar span{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:44px;padding-bottom:26px}
+#chat{left:110px;top:1000px;width:860px;height:480px;border-radius:40px;background:#efe7dd;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+#chat header{height:110px;background:var(--wa);color:#fff;display:flex;align-items:center;gap:22px;padding:0 32px;font-family:Fredoka,sans-serif;font-size:40px;font-weight:600}
+#chat header i{width:66px;height:66px;border-radius:50%;background:#b9e6d3;display:grid;place-items:center;font-style:normal;font-size:38px}
+.gelembung{position:absolute;max-width:600px;padding:18px 26px;border-radius:24px;font-size:38px;font-weight:700;box-shadow:0 3px 6px rgba(0,0,0,.08)}
+.saya{right:28px;background:#d9fdd3}
+.dia{left:28px;background:#fff}
+#taip span{display:inline-block;width:16px;height:16px;border-radius:50%;background:#99a;margin:0 4px}
+#panik{left:780px;top:880px;font-size:170px}
+/* B: psst */
+#babakB{background:var(--ink)}
+#syh{left:0;right:0;top:560px;text-align:center;font-size:300px}
+#psst{left:0;right:0;top:960px;text-align:center;font-family:Caveat,cursive;font-size:180px;color:#fff}
+#hack{left:50%;top:1210px;white-space:nowrap;background:var(--acid);border-radius:999px;padding:16px 46px;font-family:Fredoka,sans-serif;font-weight:700;font-size:64px}
+/* C/D */
+#jenama{left:0;right:0;top:230px;display:flex;align-items:center;justify-content:center;gap:22px}
+#jenama svg{width:110px;height:110px}
+.wordmark{font-family:Fredoka,sans-serif;font-weight:700;font-size:86px;letter-spacing:-.03em}
+.wordmark b{color:var(--coral)}
+#tagJ{left:0;right:0;top:1000px;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:54px;color:var(--soft)}
+#tagJ em{font-family:Caveat,cursive;font-style:normal;font-size:70px;color:var(--coral)}
+#kadqr{left:330px;top:520px;width:420px;background:#fbf7f1;border-radius:34px;padding:30px;text-align:center;box-shadow:0 30px 50px -26px rgba(40,28,20,.55)}
+#kadqr small{display:block;font-family:Fredoka,sans-serif;font-weight:600;color:var(--coral);font-size:32px}
+#kadqr strong{display:block;font-family:Caveat,cursive;font-size:62px;line-height:1;margin:6px 0 16px}
+#kadqr svg{width:100%;border:4px dashed var(--peach);border-radius:20px;padding:12px;background:#fff}
+.fon{width:200px;height:360px;border-radius:38px;background:var(--ink);padding:12px}
+.fon i{display:block;width:100%;height:100%;border-radius:28px;background:#2b2f3a;position:relative;overflow:hidden}
+.fon b{position:absolute;left:8%;right:8%;height:6px;border-radius:3px;background:var(--acid);box-shadow:0 0 18px var(--acid)}
+#galeri{left:290px;top:400px;width:500px;height:960px;border-radius:70px;background:var(--ink);padding:16px}
+#galeri .skrin{width:100%;height:100%;border-radius:56px;background:#fffaf3;overflow:hidden;padding:70px 22px 22px}
+#galeri h4{font-family:Fredoka,sans-serif;font-size:40px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin:0 8px 16px}
+#galeri h4 span{font-size:28px;background:var(--acid);border-radius:999px;padding:4px 16px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#grid i{display:block;height:228px;border-radius:16px}
+.pelekat{white-space:nowrap;border-radius:999px;padding:16px 36px;font-family:Fredoka,sans-serif;font-weight:700;font-size:54px;box-shadow:0 20px 34px -18px rgba(40,28,20,.6)}
+#p1{left:600px;top:560px;background:var(--acid)}
+#p2{left:60px;top:900px;background:var(--coral);color:#fff}
+#harga{left:50%;top:1420px;white-space:nowrap;background:var(--acid);border-radius:999px;padding:16px 40px;font-family:Fredoka,sans-serif;font-weight:700;font-size:54px}
+</style>
+</head>
+<body>
+<!--SIMBOL-->
+<div id="pentas">
+  <div class="babak" id="babakA">
+    <div class="abs tajuk" id="A1" style="top:240px">Majlis lagi <b>2 hari</b>…</div>
+    <div class="abs tajuk" id="A2" style="top:340px">photographer belum ada?</div>
+    <div class="abs" id="kalendar"><div>MAJLIS</div><strong>H-2</strong><span>hari lagi!</span></div>
+    <div class="abs" id="chat">
+      <header><i>📷</i>Photographer</header>
+      <div class="gelembung saya" id="g1" style="top:140px">Bro, free tak lusa? 🙏</div>
+      <div class="gelembung dia" id="taip" style="top:250px"><span></span><span></span><span></span></div>
+      <div class="gelembung dia" id="g2" style="top:250px">Maaf, tarikh tu dah penuh 😔</div>
+    </div>
+    <div class="abs" id="panik">😱</div>
+  </div>
+  <div class="babak" id="babakB">
+    <div class="abs" id="syh">🤫</div>
+    <div class="abs" id="psst">Psst…</div>
+    <div class="abs" id="hack">hack nak jimat 💸</div>
+  </div>
+  <div class="babak" id="babakC">
+    <div class="abs" id="jenama"><svg viewBox="0 0 48 48"><use href="#logo-mark"/></svg><div class="wordmark">Guest's <b>POV</b></div></div>
+    <div class="abs" id="tagJ">Digital photobook, <em>by guest</em></div>
+    <div class="abs" id="kadqr"><small>Kongsi gambar majlis</small><strong>Scan sini 📸</strong><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
+    <div class="abs fon" id="fonK" style="left:40px;top:760px"><i><b></b></i></div>
+    <div class="abs fon" id="fonN" style="left:840px;top:760px"><i><b></b></i></div>
+    <div class="abs" id="galeri"><div class="skrin"><h4>Galeri Majlis 💕<span id="kira">📸 0</span></h4><div id="grid"></div></div></div>
+    <div class="abs pelekat" id="p1">💸 Jimat</div>
+    <div class="abs pelekat" id="p2">💕 Kenangan tetap ada</div>
+    <div class="abs kapsyen" id="C1">Tetamu <b>scan QR</b> 📲</div>
+    <div class="abs kapsyen" id="C2">Semua gambar masuk <b>1 galeri</b> ✨</div>
+    <div class="abs" id="harga">Dari RM10 · QR siap hari ini ⚡</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const had = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const keluar = (x) => 1 - Math.pow(1 - x, 3);
+const lancar = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const fasa = (t, a, b) => had((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.6 ? lerp(0, 1.1, keluar(x / 0.6)) : lerp(1.1, 1, (x - 0.6) / 0.4));
+// Papar elemen dengan "pop" dari masa m; sembunyi selepas h (pilihan)
+function muncul(id, t, m, h = 99, asas = "") {
+  const s = pop(fasa(t, m, m + 0.35)) * (1 - fasa(t, h - 0.15, h));
+  $(id).style.opacity = had(s * 2);
+  $(id).style.transform = `${asas} scale(${s || 0.001})`;
+}
+
+// Corak QR hiasan (bukan kod sebenar): tiga penanda bucu + modul pseudo-rawak tetap
+let qr = "";
+let benih = 7;
+const rawak = () => ((benih = (benih * 9301 + 49297) % 233280) / 233280);
+const penanda = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+  const bucu = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+  if (!bucu && rawak() > 0.52) qr += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+}
+$("qr").innerHTML = `<g fill="#1c1a17">${qr}${penanda(0, 0)}${penanda(18, 0)}${penanda(0, 18)}</g>`;
+
+// jana.mjs menggantikan penanda FOTO dengan data URI gambar sebenar
+const FOTO = ["FOTO:pelamin", "FOTO:selfie", "FOTO:keluarga", "FOTO:reunion", "FOTO:walkway", "FOTO:lepak"];
+$("grid").innerHTML = FOTO.map((u, i) => `<i id="gb${i}" style="background:url(${u}) center/cover"></i>`).join("");
+
+// Masa ikut perkataan suara (take 2 + 0.2s): "Majlis" 0.28 · "Psst" 4.04 · "Guna Guest's POV" 6.36 ·
+// "Tetamu scan QR" 8.04 · "semua gambar" 9.48 · "Jimat" 11.96 · "kenangan" 13.0 · "Mula sepuluh ringgit" 14.92
+window.render = function (t) {
+  // --- A: panik (0–3.9) ---
+  $("babakA").style.opacity = 1 - fasa(t, 3.8, 3.95);
+  muncul("A1", t, 0.2);
+  muncul("A2", t, 2.3);
+  const goyang = t > 0.6 && t < 3.8 ? Math.sin(t * 40) * 3 * (0.5 + 0.5 * Math.sin(t * 3)) : 0;
+  const kal = pop(fasa(t, 0.25, 0.65));
+  $("kalendar").style.opacity = had(kal * 2);
+  $("kalendar").style.transform = `rotate(${goyang - 4}deg) scale(${(kal || 0.001) * (1 + 0.04 * Math.sin(t * 9))})`;
+  const ch = keluar(fasa(t, 0.5, 0.9));
+  $("chat").style.opacity = ch;
+  $("chat").style.transform = `translateY(${(1 - ch) * 160}px)`;
+  muncul("g1", t, 0.9);
+  muncul("taip", t, 1.45, 2.05);
+  $("taip").querySelectorAll("span").forEach((s, i) => (s.style.transform = `translateY(${Math.sin(t * 14 - i) * 6}px)`));
+  muncul("g2", t, 2.05);
+  muncul("panik", t, 2.6, 99, `rotate(${Math.sin(t * 30) * 8}deg)`);
+
+  // --- B: psst (3.8–6.3) ---
+  const b = fasa(t, 3.8, 4.0) * (1 - fasa(t, 6.15, 6.35));
+  $("babakB").style.opacity = b;
+  $("babakB").style.clipPath = `circle(${fasa(t, 3.8, 4.1) * 1200}px at 540px 900px)`;
+  muncul("syh", t, 3.95, 99, `rotate(${Math.sin(t * 4) * 6}deg)`);
+  muncul("psst", t, 4.2);
+  muncul("hack", t, 5.2, 99, "translateX(-50%)");
+
+  // --- C + D: penyelesaian (6.2–17) ---
+  $("babakC").style.opacity = fasa(t, 6.15, 6.35);
+  // Logo besar di tengah semasa "Guna Guest's POV", kemudian naik ke atas
+  const jn = pop(fasa(t, 6.35, 6.75)), naik = lancar(fasa(t, 7.5, 7.9));
+  $("jenama").style.opacity = had(jn * 2);
+  $("jenama").style.transform = `translateY(${(1 - naik) * 560}px) scale(${(jn || 0.001) * lerp(1.45, 1, naik)})`;
+  muncul("tagJ", t, 6.8, 7.7);
+  // QR + telefon scan (8.0–9.6)
+  const q = pop(fasa(t, 7.85, 8.2)) * (1 - fasa(t, 9.3, 9.55));
+  $("kadqr").style.opacity = had(q * 2);
+  $("kadqr").style.transform = `scale(${q || 0.001}) rotate(-3deg)`;
+  [["fonK", -1], ["fonN", 1]].forEach(([id, arah], i) => {
+    const f = keluar(fasa(t, 8.0 + i * 0.15, 8.4 + i * 0.15)) * (1 - fasa(t, 9.3, 9.5));
+    $(id).style.opacity = f;
+    $(id).style.transform = `translateX(${arah * (1 - f) * 300}px) rotate(${arah * -10}deg)`;
+    $(id).querySelector("b").style.top = `${50 + 40 * Math.sin(t * 6 + i)}%`;
+  });
+  muncul("C1", t, 8.0, 9.45);
+  // Galeri terisi (9.5–11.5)
+  const g = keluar(fasa(t, 9.35, 9.8));
+  const kecil = 1 - 0.06 * lancar(fasa(t, 14.8, 15.3));
+  $("galeri").style.opacity = g;
+  $("galeri").style.transform = `translateY(${(1 - g) * 200}px) scale(${(0.9 + 0.1 * g) * kecil})`;
+  for (let i = 0; i < 6; i++) {
+    const m = 9.7 + i * 0.28;
+    const s = pop(fasa(t, m, m + 0.35));
+    $("gb" + i).style.opacity = had(s * 2);
+    $("gb" + i).style.transform = `translateY(${(1 - Math.min(s, 1)) * 300}px) scale(${s || 0.001})`;
+  }
+  $("kira").textContent = "📸 " + Math.round(lerp(0, 128, keluar(fasa(t, 9.7, 11.8))));
+  muncul("C2", t, 9.5, 11.95);
+  // Jimat + kenangan (12–)
+  muncul("p1", t, 11.96, 99, `rotate(${6 + Math.sin(t * 3) * 2}deg)`);
+  muncul("p2", t, 13.0, 99, `rotate(${-5 + Math.sin(t * 3 + 1) * 2}deg)`);
+  const nadi = t > 15.4 ? 1 + 0.035 * Math.sin((t - 15.4) * 7) : 1;
+  muncul("harga", t, 14.9, 99, "translateX(-50%)");
+  if (t > 15.3) $("harga").style.transform = `translateX(-50%) scale(${nadi})`;
+};
+render(0);
+</script>
+</body>
+</html>
