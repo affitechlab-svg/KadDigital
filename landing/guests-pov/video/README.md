@@ -22,7 +22,7 @@ Ganti `suara-elevenlabs.mp3` (nama sama, ±30s), kemudian kemas kini jadual `SAU
 (masa setiap ayat bermula; cari dengan `ffmpeg -i suara-elevenlabs.mp3 -af silencedetect=noise=-38dB:d=0.12 -f null -`).
 Masa cip kelebihan: `MASA_CIP` dalam `explainer.html`. Padam fail suara = video muzik sahaja.
 
-termurah sahaja, untuk tarik klik) · QR siap hari yang sama · Tempah sekarang · WhatsApp 011-3689 8377 |
+termurah sahaja, untuk tarik klik) · QR siap hari yang sama · Tempah sekarang |
 
 ## Tukar teks / harga / nombor
 Edit `explainer.html` (teks dalam HTML; masa babak dalam fungsi `render(t)`), kemudian jana semula

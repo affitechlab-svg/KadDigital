@@ -596,3 +596,13 @@
 - **Diuji:** contact sheet 8 bingkai (2.5–28.5s); volumedetect max −1.3dB; MP4 5.2MB
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 00:59] — Video penerangan: buang nombor telefon (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Buang elemen F-no (nombor WhatsApp) dan animasinya dari babak CTA; F-tag dinaikkan ke 1300px.
+- **Fail disentuh:** `landing/guests-pov/video/{explainer.html,README.md,guests-pov-explainer-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** bingkai 28.5s; grep 3689 = 0; ffprobe 30.0s
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

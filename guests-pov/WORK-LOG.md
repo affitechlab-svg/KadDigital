@@ -168,3 +168,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Warna video kini Clay Red / Bone White / Acid Green (butang "Tempah sekarang" hijau acid). Semua ilustrasi diganti gambar sebenar: 5 telefon di hook, gambar dalam group WhatsApp, skrin upload tetamu, dan 4 polaroid galeri (pelamin, reunion, keluarga, budak di walkway). Suara & penyegerakan kekal sama.
 - Diuji: 8 bingkai kunci disemak; 30.0s, puncak audio −1.3dB.
 - Status: Siap.
+
+## 2026-12-05 — Buang nombor telefon dari video
+- Diminta: Buang nombor telefon dalam video.
+- Dibuat: Baris "WhatsApp 011-3689 8377" di babak akhir dibuang; tagline "Satu QR. Ratusan kenangan." dinaikkan sedikit.
+- Diuji: bingkai akhir disemak (tiada nombor); video 30.0s.
+- Status: Siap.

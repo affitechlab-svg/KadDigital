@@ -143,8 +143,7 @@ body{font-family:Nunito,sans-serif;color:var(--ink)}
     <div class="abs tengah cta" id="F-cta" style="top:1080px;white-space:nowrap">
       <svg width="64" height="64" viewBox="0 0 24 24"><use href="#i-wa" style="color:#1c1a17"/></svg>Tempah sekarang
     </div>
-    <p class="abs tengah kecil" id="F-no" style="top:1290px;white-space:nowrap">WhatsApp <b>011-3689 8377</b></p>
-    <p class="abs tengah tangan" id="F-tag" style="top:1380px;font-size:72px;white-space:nowrap;color:var(--coral)">Satu QR. Ratusan kenangan.</p>
+    <p class="abs tengah tangan" id="F-tag" style="top:1300px;font-size:72px;white-space:nowrap;color:var(--coral)">Satu QR. Ratusan kenangan.</p>
   </section>
 </div>
 
@@ -294,7 +293,6 @@ window.render = function (t) {
     $("F-harga").style.opacity = keluar(seg(t, 25.6, 26.1));
     const c = lantun(seg(t, 26.2, 26.8));
     $("F-cta").style.transform = `translateX(-50%) scale(${c * (1 + Math.max(0, Math.sin((t - 27) * 5)) * 0.03)})`;
-    $("F-no").style.opacity = keluar(seg(t, 26.7, 27.1));
     $("F-tag").style.opacity = keluar(seg(t, 27.2, 27.7));
     $("F-tag").style.transform = `translateX(-50%) rotate(-2deg)`;
   }
