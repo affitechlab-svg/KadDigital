@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Guest's POV · Jurugambar 1 sudut</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=block" rel="stylesheet">
+<style>
+/* Palet video: ivory, blush, champagne gold, sage + warna jenama (Clay Red #C15334, Acid Green #B6FF2E) */
+:root{--ivory:#fbf4ea;--blush:#f2d3cf;--emas:#c9a46a;--emas2:#e9cf9c;--sage:#a8b796;--ink:#1c1a17;--coral:#c15334;--acid:#b6ff2e}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1c1a17}
+body{font-family:Nunito,sans-serif;color:var(--ink)}
+#pentas{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.babak{position:absolute;inset:0}
+#foto{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;will-change:transform}
+#vinyet{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(40,22,10,.45) 100%)}
+#denyar{background:#fff;opacity:0}
+.pil{left:50%;top:250px;transform:translateX(-50%);white-space:nowrap;background:rgba(251,244,234,.94);border-radius:999px;padding:20px 46px;font-family:Fredoka,sans-serif;font-weight:700;font-size:62px;letter-spacing:-.01em;box-shadow:0 18px 40px -18px rgba(40,22,10,.6)}
+.pil b{color:var(--coral)}
+.cip{left:50%;top:1390px;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:14px 34px;font-family:Fredoka,sans-serif;font-weight:600;font-size:44px}
+.cip i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#ff4d4d;margin-right:14px;vertical-align:middle;font-style:normal}
+/* Babak photobook */
+#babakBuku{opacity:0;background:radial-gradient(ellipse at 50% 45%,#fffaf2 0%,var(--ivory) 45%,var(--blush) 100%)}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(233,207,156,.9),rgba(233,207,156,0) 70%)}
+#jenama{left:0;right:0;top:250px;display:flex;align-items:center;justify-content:center;gap:26px}
+#jenama svg{width:120px;height:120px}
+.wordmark{font-family:Fredoka,sans-serif;font-weight:700;font-size:92px;letter-spacing:-.03em}
+.wordmark b{color:var(--coral)}
+#fon{left:290px;top:470px;width:500px;height:900px;border-radius:70px;background:var(--ink);padding:16px}
+#skrin{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#fffaf3;perspective:1800px}
+.halaman{position:absolute;inset:0;background:#fffaf3;transform-origin:0 50%;backface-visibility:hidden;padding:64px 34px 34px;display:flex;flex-direction:column;gap:22px}
+.halaman .gb{flex:1;border-radius:18px;box-shadow:0 8px 18px -10px rgba(0,0,0,.35);border:8px solid #fff}
+.halaman p{font-family:Caveat,cursive;font-size:42px;line-height:1;color:#6b4f3a;margin-top:-8px}
+#kulit{background:linear-gradient(160deg,#f6e3c4,#e9cf9c 55%,#d8b47c);align-items:center;justify-content:center;text-align:center;gap:10px}
+#kulit svg{width:150px;height:150px;margin-bottom:18px}
+#kulit h3{font-family:Fredoka,sans-serif;font-weight:700;font-size:58px;line-height:1.05}
+#kulit em{font-family:Caveat,cursive;font-style:normal;font-size:54px;color:var(--coral)}
+#kulit small{font-family:Fredoka,sans-serif;font-weight:600;font-size:28px;color:#6b4f3a;margin-top:24px}
+.polaroid{position:absolute;width:250px;padding:14px 14px 18px;background:#fff;border-radius:10px;box-shadow:0 22px 40px -20px rgba(40,22,10,.7)}
+.polaroid i{display:block;height:230px;border-radius:6px}
+#tag{left:0;right:0;top:1400px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:64px;letter-spacing:-.02em}
+#harga{left:50%;top:1484px;white-space:nowrap;background:var(--acid);border-radius:999px;padding:6px 30px;font-family:Fredoka,sans-serif;font-weight:700;font-size:40px}
+</style>
+</head>
+<body>
+<!--SIMBOL-->
+<div id="pentas">
+  <div class="babak" id="babakFoto">
+    <img id="foto" src="FOTO:rujukan" alt="">
+    <div class="babak" id="vinyet"></div>
+    <div class="babak" id="denyar"></div>
+    <div class="abs pil" id="teksA">Jurugambar tangkap <b>1 sudut</b> 📸</div>
+    <div class="abs pil" id="teksB">Tetamu tangkap <b>SEMUA</b> 📱</div>
+    <div class="abs cip" id="cip"><i></i><span id="cipTeks"></span></div>
+  </div>
+  <div class="babak" id="babakBuku">
+    <div id="bokeh"></div>
+    <div class="abs" id="jenama"><svg viewBox="0 0 48 48"><use href="#logo-mark"/></svg><div class="wordmark">Guest's <b>POV</b></div></div>
+    <div class="abs" id="fon"><div id="skrin">
+      <div class="halaman" id="h3"><i class="gb" style="background:url(FOTO:walkway) center/cover"></i><p>Si kecil curi tumpuan 😂</p><i class="gb" style="background:url(FOTO:lepak) center/cover"></i><p>Lepak lepas makan ☕</p></div>
+      <div class="halaman" id="h2"><i class="gb" style="background:url(FOTO:keluarga) center/cover"></i><p>Satu keluarga, satu frame 💕</p><i class="gb" style="background:url(FOTO:reunion) center/cover"></i><p>Geng sekolah datang! 🎉</p></div>
+      <div class="halaman" id="h1"><i class="gb" style="background:url(FOTO:pelamin) center/cover"></i><p>Tahniah sayang! — Mak Long</p><i class="gb" style="background:url(FOTO:selfie) center/cover"></i><p>Selfie wajib 🤳</p></div>
+      <div class="halaman" id="kulit"><svg viewBox="0 0 48 48"><use href="#logo-mark"/></svg><h3>Photobook<br>Tetamu</h3><em>by guest</em><small>128 gambar · 64 tetamu</small></div>
+    </div></div>
+    <div id="pol"></div>
+    <div class="abs" id="tag">Satu QR. Semua kenangan.</div>
+    <div class="abs" id="harga">Dari RM10 · Tempah sekarang</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const had = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lancar = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const keluar = (x) => 1 - Math.pow(1 - x, 3);
+const fasa = (t, a, b) => had((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+// Lonjakan "pop": 0 -> 1.08 -> 1
+const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.6 ? lerp(0, 1.08, keluar(x / 0.6)) : lerp(1.08, 1, (x - 0.6) / 0.4));
+
+// Kamera atas gambar rujukan (koordinat piksel gambar 941×1672): [masa, cx, cy, zum]
+const KAMERA = [
+  [0, 470, 836, 1.0],
+  [2.75, 600, 430, 1.55],  // jurugambar & pelamin
+  [3.25, 175, 690, 2.5],   // telefon nenek
+  [3.9, 178, 700, 2.62],
+  [4.3, 768, 815, 2.7],    // telefon budak menari
+  [4.85, 768, 822, 2.82],
+  [5.25, 385, 1240, 2.1],  // telefon selfie
+  [5.7, 385, 1246, 2.22],
+];
+// Segmen "tahan" (drift perlahan) guna linear; segmen bergerak guna lancar
+const TAHAN = new Set([2, 4, 6]);
+function kamera(t) {
+  for (let i = 1; i < KAMERA.length; i++) {
+    const [t0, ...a] = KAMERA[i - 1];
+    const [t1, ...b] = KAMERA[i];
+    if (t <= t1 || i === KAMERA.length - 1) {
+      const x = had((t - t0) / (t1 - t0));
+      const e = TAHAN.has(i - 1) ? x : lancar(x);
+      return a.map((v, k) => lerp(v, b[k], e));
+    }
+  }
+}
+
+const CIP = [[3.2, 3.95, "😭 Nenek terharu"], [4.25, 4.85, "💃 Si kecil menari"], [5.2, 5.75, "🤳 Geng selfie"]];
+
+// Polaroid terbang ke dalam photobook
+const GAMBAR = ["pelamin", "selfie", "keluarga", "reunion", "walkway", "lepak"];
+// jana.mjs menggantikan penanda FOTO dengan data URI gambar sebenar
+const URL_FOTO = { pelamin: "FOTO:pelamin", selfie: "FOTO:selfie", keluarga: "FOTO:keluarga", reunion: "FOTO:reunion", walkway: "FOTO:walkway", lepak: "FOTO:lepak" };
+const MULA_POL = [[-320, 380, -14], [1120, 560, 12], [-300, 1100, 9], [1110, 1260, -10], [140, 1950, -6], [700, 1980, 8]];
+const TENGAH_POL = [[60, 560, -10], [770, 640, 9], [40, 1080, 6], [790, 1150, -8], [200, 1330, -4], [640, 1360, 6]];
+$("pol").innerHTML = GAMBAR.map((n, i) => `<div class="polaroid" id="pol${i}"><i style="background:url(${URL_FOTO[n]}) center/cover"></i></div>`).join("");
+$("bokeh").innerHTML = Array.from({ length: 14 }, (_, i) => {
+  const s = 60 + ((i * 37) % 120);
+  return `<div class="bokeh" id="bk${i}" style="width:${s}px;height:${s}px"></div>`;
+}).join("");
+
+window.render = function (t) {
+  // --- Babak foto (0–5.75s) ---
+  const [cx, cy, z] = kamera(t);
+  const S = (1080 / 941) * z;
+  const x = had(540 - cx * S, 1080 - 941 * S, 0);
+  const y = had(960 - cy * S, 1920 - 1672 * S, 0);
+  $("foto").style.transform = `translate(${x}px,${y}px) scale(${S})`;
+  // Denyar kamera jurugambar
+  const d = t - 2.15;
+  $("denyar").style.opacity = d < 0 ? 0 : Math.max(0, 0.75 * Math.exp(-d * 9));
+  const a = pop(fasa(t, 0.35, 0.8)) * (1 - fasa(t, 2.75, 2.95));
+  $("teksA").style.opacity = had(a * 2);
+  $("teksA").style.transform = `translateX(-50%) scale(${a || 0.001})`;
+  const bt = pop(fasa(t, 2.95, 3.4)) * (1 - fasa(t, 5.35, 5.5));
+  $("teksB").style.opacity = had(bt * 2);
+  $("teksB").style.transform = `translateX(-50%) scale(${bt || 0.001})`;
+  const c = CIP.find(([m, h]) => t >= m && t < h);
+  if (c) {
+    const s = pop(fasa(t, c[0], c[0] + 0.25)) * (1 - fasa(t, Math.min(c[1], 5.5) - 0.12, Math.min(c[1], 5.5)));
+    $("cipTeks").textContent = c[2];
+    $("cip").style.opacity = had(s * 2);
+    $("cip").style.transform = `translateX(-50%) scale(${s || 0.001})`;
+    $("cip").querySelector("i").style.opacity = Math.floor(t * 4) % 2 ? 0.35 : 1;
+  } else $("cip").style.opacity = 0;
+
+  // --- Peralihan ke photobook (5.5–5.85s) ---
+  const pb = fasa(t, 5.5, 5.85);
+  $("babakBuku").style.opacity = pb;
+  $("babakFoto").style.opacity = 1 - fasa(t, 5.7, 5.9);
+
+  for (let i = 0; i < 14; i++) {
+    const bx = (i * 173) % 1080, by = ((i * 311) % 1920) - ((t * (14 + (i % 5) * 6)) % 200);
+    const el = $("bk" + i);
+    el.style.left = bx + "px";
+    el.style.top = by + "px";
+    el.style.opacity = 0.35 + 0.35 * Math.sin(t * 2 + i);
+  }
+
+  const j = pop(fasa(t, 5.6, 6.0));
+  $("jenama").style.opacity = had(j * 2);
+  $("jenama").style.transform = `scale(${j || 0.001})`;
+
+  const f = keluar(fasa(t, 5.55, 6.0));
+  const cahaya = 40 + 30 * Math.sin(t * 3);
+  $("fon").style.transform = `translateY(${(1 - f) * 120}px) scale(${0.9 + 0.1 * f})`;
+  $("fon").style.opacity = f;
+  $("fon").style.boxShadow = `0 0 ${cahaya + 40}px ${cahaya / 3}px rgba(233,200,140,${0.35 + 0.25 * fasa(t, 6.4, 7)}), 0 40px 70px -30px rgba(40,22,10,.7)`;
+
+  GAMBAR.forEach((_, i) => {
+    const t0 = 5.6 + i * 0.1;
+    const m = keluar(fasa(t, t0, t0 + 0.4));
+    const k = lancar(fasa(t, t0 + 0.55, t0 + 1.0));
+    const [x0, y0, r0] = MULA_POL[i], [x1, y1, r1] = TENGAH_POL[i];
+    const px = lerp(lerp(x0, x1, m), 415, k), py = lerp(lerp(y0, y1, m), 790, k);
+    const el = $("pol" + i);
+    el.style.transform = `translate(${px}px,${py}px) rotate(${lerp(lerp(r0, r1, m), 0, k)}deg) scale(${lerp(1, 0.35, k)})`;
+    el.style.opacity = t < t0 ? 0 : 1 - fasa(t, t0 + 0.85, t0 + 1.0);
+  });
+
+  // Halaman photobook dibuka satu demi satu
+  [["kulit", 7.0], ["h1", 7.75], ["h2", 8.5]].forEach(([id, m]) => {
+    const p = lancar(fasa(t, m, m + 0.5));
+    $(id).style.transform = `rotateY(${-178 * p}deg)`;
+    $(id).style.boxShadow = p > 0 && p < 1 ? `${-30 * Math.sin(p * Math.PI)}px 0 40px rgba(0,0,0,.25)` : "none";
+  });
+
+  const g = pop(fasa(t, 7.1, 7.5));
+  $("tag").style.opacity = had(g * 2);
+  $("tag").style.transform = `scale(${g || 0.001})`;
+  const h = pop(fasa(t, 8.3, 8.7));
+  const nadi = t > 8.7 ? 1 + 0.03 * Math.sin((t - 8.7) * 7) : 1;
+  $("harga").style.opacity = had(h * 2);
+  $("harga").style.transform = `translateX(-50%) scale(${(h || 0.001) * nadi})`;
+};
+render(0);
+</script>
+</body>
+</html>

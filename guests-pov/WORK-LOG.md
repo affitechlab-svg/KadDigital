@@ -192,3 +192,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Bila admin tekan "Tandakan dibayar", tempahan dapat nombor invois automatik INV-tahun-0001, 0002… (berturutan, tidak boleh diubah). Halaman invois A4 hitam putih dengan butang "Cetak / Simpan PDF". Link invois masuk dalam mesej WhatsApp pengesahan, di halaman bayaran customer, dan di butiran tempahan admin. Menu 💳 Bayaran ada bahagian baharu "Maklumat perniagaan" (nama, SSM, alamat, e-mel, telefon, nota cukai).
 - Diuji: lint, typecheck, 24 ujian unit, build, ujian SQL (nombor berturutan & kekal, jadual kiraan tertutup), ujian aliran penuh (invois 404 sebelum bayar, kandungan & RM 69.00 betul, 390px & mod cetak).
 - Status: Kod siap & di-push. BELUM di production: migrasi 0012 disekat oleh semakan keselamatan, menunggu izin pemilik; deploy ditangguh sehingga migrasi dijalankan.
+
+## 2026-12-05 — Video konten 10s "Jurugambar 1 sudut, tetamu tangkap SEMUA"
+- Diminta: Video menegak 10s dari gambar rujukan (jurugambar + 3 telefon tetamu) dengan ending photobook, teks, muzik & suara ElevenLabs. Kemudian minta suara dijana semula dengan 2 suara Aisyah.
+- Dibuat: Akaun ElevenLabs pelan percuma tak boleh jana video AI, jadi gambar dianimasikan sendiri: zum ke jurugambar → masuk ke skrin telefon nenek, budak menari, geng selfie → gambar terbang jadi photobook dalam telefon → logo + "Satu QR. Semua kenangan." + "Dari RM10". Suara: 4 take Aisyah (2 Lifestyle, 2 Luxury) + 1 Jessica; video guna Aisyah Lifestyle take 2. Muzik piano lembut dijana sendiri.
+- Diuji: 1080×1920, 30fps, tepat 10.0s, 5.4MB, puncak audio −1.5dB; semakan bingkai (teks tidak bertindih, dalam zon selamat).
+- Status: Siap. Fail: `landing/guests-pov/video/konten-sudut/guests-pov-sudut-9x16.mp4`.

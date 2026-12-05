@@ -638,3 +638,13 @@
 - **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
 - **Belum siap / TODO:** jalankan migrasi 0012 di production + deploy Vercel.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 17:30] — Guest's POV: video konten 10s "jurugambar 1 sudut" (9:16)
+- **Fasa:** luar fasa (pemasaran Guest's POV)
+- **Buat apa:** Animasi HTML deterministik (`render(t)`) atas gambar rujukan pemilik: kamera keyframe (zum/pan, clamp tepi) ke jurugambar dan 3 skrin telefon, kemudian babak photobook (polaroid terbang, halaman flip 3D, logo, CTA). Playwright 300 bingkai → ffmpeg. Suara ElevenLabs dipotong dua (`atrim` + `adelay`) supaya jenama selari dengan logo; muzik sintesis numpy + sidechain.
+- **Fail disentuh:** `landing/guests-pov/video/konten-sudut/{sudut.html,jana.mjs,muzik-lembut.py,README.md,rujukan.jpg,suara*.mp3,guests-pov-sudut-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada (hos `elevenlabsusercontent.com` ditambah pada persekitaran cloud untuk muat turun MP3)
+- **Diuji:** ffprobe 1080×1920/30fps/10.0s/AAC, 5.4MB; volumedetect puncak −1.5dB; contact sheet 9 bingkai pratonton + 6 bingkai MP4 akhir; tiada ralat JS.
+- **Belum siap / TODO:** tiada (versi klip AI sebenar boleh dibuat jika pelan ElevenLabs dinaik taraf)
+- **Beza dari dokumen:** tiada
