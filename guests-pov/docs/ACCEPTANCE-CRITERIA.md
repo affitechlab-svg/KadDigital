@@ -12,6 +12,12 @@ Tanda ✅ hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan �
 - [x] [T] "Tandakan dibayar" memaparkan PIN 6 digit **sekali** + butang WhatsApp dengan semua link.
 - [x] [T] PIN disimpan sebagai hash sahaja. "Hantar semula" menjana PIN baharu.
 - [ ] [P] Mesej WhatsApp sampai ke telefon customer dan semua link boleh dibuka.
+- [x] [T] Admin simpan tetapan bayaran (bank + QR DuitNow) di `/admin/tetapan`; anon tidak boleh baca `tetapan_bayaran`.
+- [x] [T] Invois WhatsApp mengandungi jumlah dari `pesanan.harga_sen`, maklumat bank dan link `/bayar/[token]`.
+- [x] [T] `/bayar/[token]`: jumlah betul, butang Salin no akaun, QR DuitNow dengan pemasa 5:00 → kabur bila tamat → jana semula.
+- [x] [T] Customer upload resit (gambar/PDF ≤5MB); status kekal `baru`; admin nampak "Resit diterima" + boleh lihat resit.
+- [x] [T] Selepas admin sahkan, `/bayar/[token]` papar "Bayaran telah disahkan"; token salah / tempahan batal = 404.
+- [ ] [P] Pemilik isi akaun bank sebenar + upload QR DuitNow, dan uji bayar RM sebenar dari telefon.
 
 ## AC-3 Kad QR
 - [x] [T] 6 tema + kad ringkas (Asas). QR setiap tema boleh di-scan (dinyahkod OpenCV).

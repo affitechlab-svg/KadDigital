@@ -82,7 +82,12 @@ export default async function SenaraiTempahan({
                     <p className="text-xs font-extrabold text-dakwat-lembut">{p.kod_rujukan} · {p.jenis_majlis}</p>
                     <p className="truncate font-tajuk text-xl font-semibold">{p.tajuk_majlis}</p>
                   </div>
-                  <LencanaStatus status={p.status} />
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <LencanaStatus status={p.status} />
+                    {p.status === "baru" && p.resit_laluan && (
+                      <span className="rounded-full bg-pudina px-2 py-0.5 text-xs font-extrabold">🧾 Resit diterima</span>
+                    )}
+                  </div>
                 </div>
                 <p className="text-sm font-semibold text-dakwat-lembut">
                   📅 {formatTarikh(p.tarikh_majlis)} · 👤 {p.nama_customer} · 🏷️ {p.pakej_kod} {formatRinggit(p.harga_sen)}

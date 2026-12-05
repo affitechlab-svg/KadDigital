@@ -59,3 +59,16 @@ reset role; reset request.jwt.claim.sub;
 \echo '--- 12. kekangan aktif_lengkap (jangka ralat)'
 insert into pesanan (nama_customer,telefon,jenis_majlis,tajuk_majlis,tarikh_majlis,lokasi,pakej_kod,harga_sen,status) values ('X','60123456789','A','B','2027-01-01','C','asas',0,'aktif');
 select kod_rujukan from pesanan;
+\echo '--- 13. tetapan_bayaran: anon ditolak; bukan admin 0 baris; admin baca & ubah (jangka ralat, 0, 1, Maybank)'
+set role anon; select count(*) from tetapan_bayaran; reset role;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+select count(*) as bukan_admin from tetapan_bayaran;
+reset role; reset request.jwt.claim.sub;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+update tetapan_bayaran set nama_bank = 'Maybank' where id = 1;
+select count(*) as admin_baca, max(nama_bank) as bank from tetapan_bayaran;
+reset role; reset request.jwt.claim.sub;
+\echo '--- 14. tetapan_bayaran satu baris sahaja (jangka ralat check)'
+insert into tetapan_bayaran (id) values (2);
+\echo '--- 15. kaedah_dipilih hanya bank/duitnow (jangka ralat)'
+update pesanan set kaedah_dipilih = 'tunai' where slug_upload = 'slugA';

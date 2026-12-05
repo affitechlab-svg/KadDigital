@@ -27,7 +27,7 @@ export async function ciptaPesanan(_k: KeadaanBorang, fd: FormData): Promise<Kea
   const pakej = await dapatkanPakej(sb, hasil.data.pakej_kod);
   const { data, error } = await sb
     .from("pesanan")
-    .insert({ ...hasil.data, harga_sen: pakej.harga_sen })
+    .insert({ ...hasil.data, harga_sen: pakej.harga_sen, token_bayar: janaToken() })
     .select("id")
     .single();
   if (error) return { mesej: `Gagal simpan: ${error.message}` };

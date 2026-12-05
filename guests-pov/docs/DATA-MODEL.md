@@ -41,6 +41,8 @@ Admin sahaja. `id` → `auth.users`. Dicipta **manual** (tiada trigger daftar au
 | pin_hash | `scrypt$garam$hash`, PIN tidak disimpan |
 | upload_tutup_pada | tarikh majlis + 7 hari, 23:59 MYT |
 | simpan_hingga | **upload_tutup_pada + `tempoh_simpan_hari`**, 23:59 MYT (dikira selepas upload ditutup) |
+| token_bayar | 24 aksara rahsia, unik (`/bayar/[token]`); dijana semasa tempahan dicipta (migrasi 0011; pesanan lama diisi) |
+| resit_laluan, resit_dihantar_pada, kaedah_dipilih | resit diupload customer (`resit/{pesanan_id}/{uuid}.{ext}` dalam bucket `bayaran`); `kaedah_dipilih` = `bank` / `duitnow`. **Tidak** mengubah status, admin tetap sahkan bayaran |
 
 Kekangan `aktif_lengkap`: status `aktif` wajib ada bayaran, slug, token, PIN dan tarikh.
 
@@ -53,6 +55,12 @@ RLS: admin baca/tulis (admin_id = diri sendiri); anon tiada akses.
 
 `pesanan.benarkan_sokongan` (0009, lalai `false`): admin hanya boleh buka galeri bila tuan rumah benarkan.
 Kuki galeri berjenis: `c` customer (PIN, 7 hari) / `a` admin (1 jam, ditolak serta-merta jika kebenaran ditarik balik).
+
+### `tetapan_bayaran` (migrasi 0011)
+Satu baris sahaja (`id = 1`, check). `nama_bank`, `no_akaun`, `nama_pemegang`, `qr_laluan` (QR DuitNow dalam bucket
+`bayaran`, `tetapan/qr-{uuid}.{ext}`), `catatan`, `minit_qr` (1–60, lalai 5: pemasa paparan QR), `dikemas_pada`.
+RLS: admin baca/ubah; anon tiada akses. Halaman `/bayar/[token]` membacanya melalui service role selepas token disahkan.
+GRANT: authenticated SELECT/UPDATE (ditapis RLS admin), service_role ALL.
 
 ### `had_kadar`
 `(kunci, tetingkap) → kiraan`. Kunci = ruang + hash IP (HMAC; IP mentah tidak disimpan).
@@ -76,7 +84,13 @@ Migrasi 0006 membuang semuanya dan memberi semula hanya: `pakej` SELECT (anon, a
 | profil | – | baca sendiri | |
 | pesanan, gambar | – | semua jika admin | tetamu/galeri melalui route handler server (service role) selepas slug/token/PIN disahkan |
 | had_kadar | – | – | fungsi definer sahaja |
+| tetapan_bayaran | – | baca/ubah jika admin | halaman bayaran melalui route handler server (service role) |
 
 ## Storan
 Bucket `gambar-majlis` (peribadi, 100MB, jenis: jpeg/png/webp/heic/heif/mp4/mov). Had imej 15MB disemak di server.
 Upload melalui *signed upload URL* yang dijana server. Paparan melalui *signed URL* (1 jam). Admin boleh baca & padam.
+
+Bucket `bayaran` (peribadi, 5MB, jpeg/png/webp/pdf; migrasi 0011): `tetapan/qr-*` (QR DuitNow, diupload admin melalui
+sesi admin + RLS) dan `resit/{pesanan_id}/{uuid}.*` (resit customer melalui signed upload URL dari `/api/bayar/mula`,
+disahkan oleh `/api/bayar/sah`). Admin boleh baca/tulis/ubah/padam. QR dipapar kepada customer melalui signed URL
+yang tamat bersama pemasa (`minit_qr` + 1 minit).

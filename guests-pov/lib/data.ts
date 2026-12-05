@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { JenisMedia, Pakej, Pesanan } from "@/lib/jenis";
+import type { JenisMedia, Pakej, Pesanan, TetapanBayaran } from "@/lib/jenis";
 
 export async function dapatkanSemuaPakej(sb: SupabaseClient): Promise<Pakej[]> {
   const { data, error } = await sb.from("pakej").select("*").order("susunan");
@@ -21,7 +21,7 @@ export async function dapatkanPesanan(sb: SupabaseClient, id: string): Promise<P
 
 export async function cariPesananIkut(
   sb: SupabaseClient,
-  lajur: "slug_upload" | "token_galeri",
+  lajur: "slug_upload" | "token_galeri" | "token_bayar",
   nilai: string,
 ): Promise<Pesanan | null> {
   if (!/^[A-Za-z0-9]{6,40}$/.test(nilai)) return null;
@@ -50,4 +50,16 @@ export async function bakiMedia(sb: SupabaseClient, pakej: Pakej, pesananId: str
   const imej = pakej.had_gambar === null ? null : Math.max(0, pakej.had_gambar - (await kiraGambar(sb, pesananId, "imej")));
   const video = !bolehVideo ? 0 : pakej.had_video === null ? null : Math.max(0, pakej.had_video - (await kiraGambar(sb, pesananId, "video")));
   return { imej, video, bolehVideo };
+}
+
+/** Tetapan bayaran (satu baris). Admin: klien sesi (RLS); halaman bayaran: klien pentadbir. */
+export async function dapatkanTetapanBayaran(sb: SupabaseClient): Promise<TetapanBayaran | null> {
+  const { data, error } = await sb.from("tetapan_bayaran").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error(`Gagal baca tetapan bayaran: ${error.message}`);
+  return data as TetapanBayaran | null;
+}
+
+/** Tetapan dianggap lengkap jika ada akaun bank ATAU QR DuitNow. */
+export function tetapanLengkap(t: TetapanBayaran | null): boolean {
+  return !!t && ((!!t.nama_bank && !!t.no_akaun && !!t.nama_pemegang) || !!t.qr_laluan);
 }

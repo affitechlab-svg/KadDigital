@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { hashPin, janaPin, janaSlug, janaToken, sahkanKukiGaleri, sahkanPin, tandatanganKukiGaleri } from "@/lib/util/keselamatan";
 import { formatRinggit, formatTarikh, kiraTarikhPesanan } from "@/lib/util/tarikh";
-import { binaMesejHantar, huraiMesejTempahan, normalTelefon, pautanWhatsApp } from "@/lib/util/whatsapp";
+import { skemaMulaResit, skemaSahResit, skemaTetapanBayaran } from "@/lib/skema/bayar";
+import { binaMesejHantar, binaMesejInvois, huraiMesejTempahan, normalTelefon, pautanWhatsApp } from "@/lib/util/whatsapp";
 
 const RAHSIA = "x".repeat(40);
 
@@ -117,5 +118,50 @@ describe("WhatsApp", () => {
       expect(m).toContain(s);
     }
     expect(pautanWhatsApp("60123456789", "a b&c")).toBe("https://wa.me/60123456789?text=a%20b%26c");
+  });
+});
+
+describe("Invois & bayaran", () => {
+  const asas = {
+    namaCustomer: "Siti",
+    kodRujukan: "GP-1002",
+    tajukMajlis: "Aisyah & Hakim",
+    tarikhMajlis: "14 Mac 2027",
+    namaPakej: "Popular",
+    jumlah: formatRinggit(6900),
+    pautanBayar: "https://contoh.my/bayar/ABCDEFGHJKLMNPQRSTUVWXYZ",
+  };
+
+  it("invois: jumlah, bank, QR & pautan bayaran", () => {
+    const t = binaMesejInvois({ ...asas, bank: { nama: "Maybank", noAkaun: "5641 2345 6789", pemegang: "Guest's POV" }, adaQr: true });
+    expect(t).toContain("*Jumlah: RM69*");
+    expect(t).toContain("No akaun: 5641 2345 6789");
+    expect(t).toContain("Rujukan: GP-1002");
+    expect(t).toContain("DuitNow QR");
+    expect(t).toContain(asas.pautanBayar);
+  });
+
+  it("invois tanpa bank & QR: tiada seksyen bank", () => {
+    const t = binaMesejInvois({ ...asas, adaQr: false });
+    expect(t).not.toContain("Online Banking");
+    expect(t).not.toContain("DuitNow");
+    expect(t).toContain("upload resit");
+  });
+
+  it("skema resit: MIME, saiz & laluan disemak", () => {
+    const token = "A".repeat(24);
+    expect(skemaMulaResit.safeParse({ token, kaedah: "bank", jenis_mime: "application/pdf", saiz: 1000 }).success).toBe(true);
+    expect(skemaMulaResit.safeParse({ token, kaedah: "bank", jenis_mime: "image/gif", saiz: 1000 }).success).toBe(false);
+    expect(skemaMulaResit.safeParse({ token, kaedah: "bank", jenis_mime: "image/png", saiz: 6 * 1024 * 1024 }).success).toBe(false);
+    const id = "11111111-1111-1111-1111-111111111111";
+    expect(skemaSahResit.safeParse({ token, kaedah: "duitnow", laluan: `resit/${id}/${id}.jpg` }).success).toBe(true);
+    expect(skemaSahResit.safeParse({ token, kaedah: "duitnow", laluan: `../${id}/${id}.jpg` }).success).toBe(false);
+  });
+
+  it("skema tetapan: no akaun nombor sahaja, minit 1–60", () => {
+    const asasT = { nama_bank: "Maybank", no_akaun: "5641 2345", nama_pemegang: "X", catatan: "", minit_qr: "5" };
+    expect(skemaTetapanBayaran.safeParse(asasT).success).toBe(true);
+    expect(skemaTetapanBayaran.safeParse({ ...asasT, no_akaun: "abc" }).success).toBe(false);
+    expect(skemaTetapanBayaran.safeParse({ ...asasT, minit_qr: "0" }).success).toBe(false);
   });
 });

@@ -174,3 +174,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Baris "WhatsApp 011-3689 8377" di babak akhir dibuang; tagline "Satu QR. Ratusan kenangan." dinaikkan sedikit.
 - Diuji: bingkai akhir disemak (tiada nombor); video 30.0s.
 - Status: Siap.
+
+## 2026-12-05 — Invois & halaman bayaran (bank / DuitNow QR + pemasa 5 minit + resit)
+- Diminta: Templat invois kepada customer selepas tempahan, dengan maklumat bank & harga; pilihan Online Banking atau DuitNow QR dengan pemasa (seperti TikTok Shop); customer upload resit.
+- Dibuat: Halaman admin baharu **💳 Bayaran** (`/admin/tetapan`) untuk isi nama bank, no akaun, nama pemegang, catatan, upload gambar QR DuitNow dan minit pemasa. Di butiran tempahan (status baru): kotak "Invois & bayaran" dengan butang **Hantar invois via WhatsApp** (harga dari tempahan, bank, link bayaran) dan paparan resit. Halaman customer `/bayar/...`: ringkasan invois, tab Online Banking (butang Salin) / DuitNow QR (pemasa 5:00, QR kabur bila tamat, jana semula, simpan QR), upload resit. Lencana "🧾 Resit diterima" dalam senarai tempahan. Bayaran tetap disahkan oleh admin ("Tandakan dibayar").
+- Diuji: lint, typecheck, 24 ujian unit, build, ujian SQL (anon ditolak), ujian aliran penuh dalam pelayar (semua lulus), skrin 360/390px. Production: migrasi 0011 dijalankan, deploy Vercel, `/bayar/salah` 404, `/admin/tetapan` perlu log masuk.
+- Status: Siap. Pemilik perlu isi akaun bank & upload QR DuitNow di `/admin/tetapan`.

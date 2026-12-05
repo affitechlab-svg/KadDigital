@@ -54,7 +54,23 @@ export interface Pesanan {
   pin_hash: string | null;
   upload_tutup_pada: string | null;
   simpan_hingga: string | null;
+  token_bayar: string | null;
+  resit_laluan: string | null;
+  resit_dihantar_pada: string | null;
+  kaedah_dipilih: KaedahBayar | null;
   dicipta_pada: string;
+}
+
+export type KaedahBayar = "bank" | "duitnow";
+
+export interface TetapanBayaran {
+  nama_bank: string;
+  no_akaun: string;
+  nama_pemegang: string;
+  qr_laluan: string | null;
+  catatan: string;
+  minit_qr: number;
+  dikemas_pada: string;
 }
 
 export interface Gambar {

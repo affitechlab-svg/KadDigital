@@ -47,6 +47,8 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 ## G7 — Admin + ujian majlis sebenar ⬜ (SETERUSNYA — Prompt G7)
 - [x] Akaun admin dicipta (profil admin)
 - [ ] Semua AC [P] dalam `docs/ACCEPTANCE-CRITERIA.md` lulus (ujian majlis sebenar dari telefon)
+- [x] Invois & halaman bayaran (bank / DuitNow QR + pemasa + upload resit) — migrasi 0011 di production (2026-12-05)
+- [ ] Pemilik isi akaun bank + upload QR DuitNow di `/admin/tetapan`, uji bayaran sebenar
 
 ## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜
 

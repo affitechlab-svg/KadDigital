@@ -3,7 +3,7 @@ import http from "node:http";
 import { randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 54331);
-const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [] };
+const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [], tetapan_bayaran: [] };
 const storan = new Map(); // "bucket/path" -> Buffer
 const tokenUpload = new Map(); // token -> "bucket/path"
 let noPesanan = 1001;
@@ -16,6 +16,7 @@ db.pakej.push(
   { kod: "premium", nama: "Premium", harga_sen: 8900, had_gambar: null, had_video: 100, tempoh_simpan_hari: 180, boleh_video: true, slaid_maks: 0, kad_tema: true, susunan: 4 },
 );
 db.profil.push({ id: PENGGUNA.id, nama: "Admin", peranan: "admin" });
+db.tetapan_bayaran.push({ id: 1, nama_bank: "", no_akaun: "", nama_pemegang: "", qr_laluan: null, catatan: "", minit_qr: 5, dikemas_pada: new Date().toISOString() });
 
 const cors = {
   "access-control-allow-origin": "*",
@@ -56,7 +57,7 @@ function padan(baris, params) {
 function lalai(jadual, b) {
   const kini = new Date().toISOString();
   if (jadual === "pesanan")
-    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, dicipta_pada: kini, ...b };
+    return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, token_bayar: null, resit_laluan: null, resit_dihantar_pada: null, kaedah_dipilih: null, dicipta_pada: kini, ...b };
   if (jadual === "log_akses_galeri") return { id: randomUUID(), dicipta_pada: kini, ...b };
   if (jadual === "gambar") return { id: randomUUID(), laluan_kecil: null, caption: null, dipilih_slaid: false, disembunyi: false, dicipta_pada: kini, ...b };
   return b;
@@ -153,6 +154,9 @@ async function storage(req, res, laluan, url, isi) {
     const b = JSON.parse(isi.toString());
     return hantar(res, 200, b.paths.map((p) => ({ path: p, signedURL: `/object/sign/${m[1]}/${p}?token=palsu`, error: null })));
   }
+  if ((m = laluan.match(/^object\/sign\/([^/]+)\/(.+)$/)) && req.method === "POST") {
+    return hantar(res, 200, { signedURL: `/object/sign/${m[1]}/${m[2]}?token=palsu` });
+  }
   if ((m = laluan.match(/^object\/sign\/([^/]+)\/(.+)$/)) && req.method === "GET") {
     const d = storan.get(`${m[1]}/${decodeURIComponent(m[2])}`);
     return d ? hantar(res, 200, d, { "content-type": "image/jpeg" }) : hantar(res, 404, { message: "tiada" });
@@ -161,6 +165,11 @@ async function storage(req, res, laluan, url, isi) {
     const b = JSON.parse(isi.toString());
     for (const p of b.prefixes ?? []) storan.delete(`${m[1]}/${p}`);
     return hantar(res, 200, []);
+  }
+  if ((m = laluan.match(/^object\/([^/]+)\/(.+)$/)) && (req.method === "POST" || req.method === "PUT") && !["list", "sign", "upload"].includes(m[1])) {
+    const kunci = `${m[1]}/${decodeURIComponent(m[2])}`;
+    storan.set(kunci, ambilFailMultipart(req, isi));
+    return hantar(res, 200, { Key: kunci });
   }
   if ((m = laluan.match(/^object\/(?:authenticated\/)?([^/]+)\/(.+)$/)) && req.method === "GET") {
     const d = storan.get(`${m[1]}/${decodeURIComponent(m[2])}`);
@@ -176,7 +185,7 @@ http
     const isi = await badan(req);
     const p = url.pathname;
     try {
-      if (p === "/__keadaan") return hantar(res, 200, { pesanan: db.pesanan, gambar: db.gambar, storan: [...storan.keys()] });
+      if (p === "/__keadaan") return hantar(res, 200, { pesanan: db.pesanan, gambar: db.gambar, tetapan_bayaran: db.tetapan_bayaran, storan: [...storan.keys()] });
       if (p === "/__seed" && req.method === "POST") {
         const b = JSON.parse(isi.toString());
         for (const [k, v] of Object.entries(b)) db[k].push(...v.map((r) => lalai(k, r)));

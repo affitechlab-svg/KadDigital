@@ -1,5 +1,8 @@
 import type { KodPakej } from "@/lib/jenis";
 
+/** Nombor WhatsApp perniagaan Guest's POV (sama seperti landing page). */
+export const NO_WA_PERNIAGAAN = "601136898377";
+
 /** Tukar nombor tempatan kepada format wa.me: "012-345 6789" -> "60123456789". */
 export function normalTelefon(input: string): string | null {
   let d = input.replace(/[^0-9]/g, "");
@@ -102,6 +105,44 @@ export function binaMesejHantar(d: DataMesejHantar): string {
     `📌 Galeri disimpan sehingga ${d.tarikhSimpanHingga}. Sila muat turun ZIP sebelum tarikh itu.`,
     "",
     "Selamat bermajlis! — Guest's POV",
+  );
+  return baris.join("\n");
+}
+
+export interface DataMesejInvois {
+  namaCustomer: string;
+  kodRujukan: string;
+  tajukMajlis: string;
+  tarikhMajlis: string;
+  namaPakej: string;
+  jumlah: string; // contoh "RM10"
+  pautanBayar: string;
+  bank?: { nama: string; noAkaun: string; pemegang: string };
+  adaQr: boolean;
+}
+
+/** Invois selepas tempahan: harga, maklumat bayaran & pautan halaman bayaran (upload resit). */
+export function binaMesejInvois(d: DataMesejInvois): string {
+  const baris = [
+    `Assalamualaikum ${d.namaCustomer} 😊`,
+    "",
+    `Terima kasih kerana menempah Guest's POV! Berikut invois anda:`,
+    "",
+    `🧾 *Invois ${d.kodRujukan}*`,
+    `Majlis: ${d.tajukMajlis} (${d.tarikhMajlis})`,
+    `Pakej: ${d.namaPakej}`,
+    `*Jumlah: ${d.jumlah}*`,
+  ];
+  if (d.bank) {
+    baris.push("", "🏦 *Online Banking*", `Bank: ${d.bank.nama}`, `No akaun: ${d.bank.noAkaun}`, `Nama: ${d.bank.pemegang}`, `Rujukan: ${d.kodRujukan}`);
+  }
+  if (d.adaQr) baris.push("", "📱 *DuitNow QR* tersedia di halaman bayaran.");
+  baris.push(
+    "",
+    "Bayar & upload resit di sini:",
+    d.pautanBayar,
+    "",
+    "Selepas bayaran disahkan, kami hantar kad QR & pautan galeri majlis anda. Terima kasih! — Guest's POV",
   );
   return baris.join("\n");
 }

@@ -606,3 +606,14 @@
 - **Diuji:** bingkai 28.5s; grep 3689 = 0; ffprobe 30.0s
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 13:45] — Guest's POV: invois & halaman bayaran (bank / DuitNow QR + pemasa + resit)
+- **Fasa:** luar fasa (G7, Guest's POV)
+- **Buat apa:** Jadual `tetapan_bayaran` (satu baris) + halaman admin `/admin/tetapan`; templat invois WhatsApp `binaMesejInvois`; halaman customer `/bayar/[token]` (Online Banking + Salin, DuitNow QR dengan pemasa & signed URL pendek, upload resit dua langkah). Status bayaran kekal ditukar admin sahaja.
+- **Fail disentuh:** `guests-pov/supabase/migrations/20261205000011_bayaran.sql`, `guests-pov/app/admin/tindakan{,-bayaran}.ts`, `guests-pov/app/admin/(dalam)/{layout,page,tetapan/page,tempahan/[id]/page}.tsx`, `guests-pov/app/bayar/[token]/page.tsx`, `guests-pov/app/api/bayar/{qr,mula,sah}/route.ts`, `guests-pov/komponen/bayar/{PilihanBayar,PemasaQr,UploadResit}.tsx`, `guests-pov/komponen/admin/{KotakInvois,BorangTetapanBayaran}.tsx`, `guests-pov/lib/{bayar,data,jenis}.ts`, `guests-pov/lib/skema/bayar.ts`, `guests-pov/lib/util/{whatsapp,persekitaran,util.test}.ts`, `guests-pov/next.config.ts`, `guests-pov/e2e/{jalan-aliran,supabase-palsu}.mjs`, `guests-pov/supabase/tests/ujian-rls.sql`, `guests-pov/docs/{DATA-MODEL,PRD,ACCEPTANCE-CRITERIA}.md`, `guests-pov/{WORK-LOG,PROGRESS}.md`
+- **Migrasi DB:** `20261205000011_bayaran.sql` (jadual `tetapan_bayaran` + RLS/GRANT eksplisit; `pesanan.token_bayar/resit_laluan/resit_dihantar_pada/kaedah_dipilih`; bucket peribadi `bayaran` 5MB + polisi admin). Dijalankan di production.
+- **Env baru:** tiada (`serverActions.bodySizeLimit` 3mb dalam next.config untuk upload QR)
+- **Diuji:** lint/typecheck/24 unit/build lulus; `jalan-ujian-sql.sh` (anon ditolak, bukan admin 0 baris, satu baris sahaja, check kaedah); `pnpm test:aliran` lulus termasuk tetapan → invois → bayar (Salin, pemasa 5:00→tamat→jana semula) → resit → admin sahkan → "Bayaran telah disahkan"; 360px tiada scroll mendatar. Production: tiada pesanan tanpa token, anon tiada SELECT, `/bayar/<salah>` 404.
+- **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
+- **Belum siap / TODO:** pemilik isi akaun bank & upload QR DuitNow di production; uji bayaran sebenar.
+- **Beza dari dokumen:** pemasa QR hanya pada paparan (QR DuitNow statik tidak dibatalkan di bank) — dipersetujui pemilik.

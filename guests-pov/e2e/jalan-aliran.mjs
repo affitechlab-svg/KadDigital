@@ -61,6 +61,9 @@ try {
     await pj.screenshot({ path: f, type: "jpeg", quality: 85 });
     foto.push(f);
   }
+  await pj.setContent(`<body style="margin:0;background:#fff;display:grid;place-items:center;height:100vh"><div style="width:400px;height:400px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/40px 40px"></div></body>`);
+  const failQr = join(HASIL, "qr-duitnow.png");
+  await pj.screenshot({ path: failQr, type: "png" });
 
   // ---------- ADMIN ----------
   const admin = await b.newContext({ viewport: { width: 1280, height: 840 }, acceptDownloads: true });
@@ -77,6 +80,20 @@ try {
   await a.waitForURL(B + "/admin");
   lapor("log masuk admin");
 
+  // ---------- TETAPAN BAYARAN ----------
+  await a.click("text=💳 Bayaran");
+  await a.waitForURL(B + "/admin/tetapan");
+  await a.fill("#nama_bank", "Maybank");
+  await a.fill("#no_akaun", "5641 2345 6789");
+  await a.fill("#nama_pemegang", "Guest's POV Enterprise");
+  await a.fill("#catatan", "Letak kod tempahan sebagai rujukan.");
+  await a.setInputFiles('input[name="qr"]', failQr);
+  await a.click("text=Simpan tetapan bayaran");
+  await a.waitForSelector("text=Tetapan bayaran disimpan");
+  await a.reload();
+  semak((await a.inputValue("#nama_bank")) === "Maybank" && (await a.locator('img[alt="QR DuitNow"]').count()) === 1, "tetapan bayaran tidak disimpan");
+  lapor("tetapan bayaran: bank + QR DuitNow disimpan");
+
   await a.click("text=+ Tempahan");
   const mesej = ["*TEMPAHAN BAHARU — Guest's POV*", "", "*Pakej:* Popular (RM69)", "", "*Nama:* Siti Aminah", "*Telefon:* 012-345 6789", "", "*Jenis majlis:* Perkahwinan", "*Nama majlis:* Aisyah & Hakim", "*Tarikh:* 14 Mac 2027", "*Lokasi:* Dewan Seri Melati, Shah Alam", "*Anggaran tetamu:* 300 – 700", "", "*Catatan:* Tema sage green"].join("\n");
   await a.fill('textarea[aria-label="Mesej tempahan WhatsApp"]', mesej);
@@ -89,6 +106,55 @@ try {
   const idPesanan = a.url().split("/").pop();
   lapor("tempahan disimpan");
 
+  // ---------- INVOIS & HALAMAN BAYARAN ----------
+  const waInvois = await a.getAttribute('a:has-text("Hantar invois via WhatsApp")', "href");
+  const teksInvois = decodeURIComponent(waInvois.split("text=")[1]);
+  semak(waInvois.startsWith("https://wa.me/60123456789") && teksInvois.includes("RM69") && teksInvois.includes("5641 2345 6789") && teksInvois.includes("DuitNow"), "invois WhatsApp tidak lengkap");
+  const tokenBayar = teksInvois.match(/\/bayar\/([A-Za-z0-9]{24})/)[1];
+  lapor("invois WhatsApp: harga, bank, QR & pautan bayaran");
+
+  const telB = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await telB.grantPermissions(["clipboard-read", "clipboard-write"], { origin: B });
+  const by = await telB.newPage();
+  by.on("pageerror", (e) => ralatJs.push("bayar: " + e.message));
+  await by.clock.install();
+  await by.goto(B + "/bayar/" + tokenBayar);
+  semak((await by.textContent('[data-ujian="jumlah"]')).trim() === "RM69", "jumlah halaman bayaran salah");
+  await by.click('button[aria-label="Salin No akaun"]');
+  semak((await by.evaluate(() => navigator.clipboard.readText())) === "564123456789", "salin no akaun gagal");
+  lapor("halaman bayaran: jumlah RM69, bank & salin no akaun");
+  {
+    const c = await b.newContext({ viewport: { width: 360, height: 800 } });
+    const p360 = await c.newPage();
+    await p360.goto(B + "/bayar/" + tokenBayar);
+    semak((await p360.evaluate(() => document.documentElement.scrollWidth)) <= 360, "/bayar melebar pada 360px");
+    await p360.screenshot({ path: join(HASIL, "bayar-bank-360.png"), fullPage: true });
+    await c.close();
+  }
+  await by.click('role=tab[name="📱 DuitNow QR"]');
+  await by.click("text=Tunjuk QR DuitNow");
+  await by.waitForFunction(() => document.querySelector('[data-ujian="qr-duitnow"]')?.naturalWidth > 0);
+  semak((await by.textContent('[role="timer"]')).includes("5:00") || (await by.textContent('[role="timer"]')).includes("4:5"), "pemasa tidak bermula 5:00");
+  await by.screenshot({ path: join(HASIL, "bayar-qr-390.png") });
+  await by.clock.fastForward("05:01");
+  await by.waitForSelector("text=QR tamat tempoh");
+  await by.screenshot({ path: join(HASIL, "bayar-qr-tamat-390.png") });
+  await by.click("text=Jana semula QR");
+  await by.waitForSelector('[role="timer"]:has-text("⏱")');
+  lapor("DuitNow QR: pemasa 5:00 → tamat (kabur) → jana semula");
+  await by.setInputFiles('input[aria-label="Fail resit"]', foto[0]);
+  await by.click("text=Hantar resit");
+  await by.waitForSelector("text=Resit diterima");
+  await by.screenshot({ path: join(HASIL, "bayar-resit-390.png") });
+  const keadaan = await (await fetch("http://127.0.0.1:54331/__keadaan")).json();
+  const pb = keadaan.pesanan.find((x) => x.id === idPesanan);
+  semak(pb.status === "baru" && pb.kaedah_dipilih === "duitnow" && /^resit\//.test(pb.resit_laluan), "resit tidak direkod / status berubah");
+  semak((await fetch(B + "/bayar/" + "X".repeat(24))).status === 404, "token bayar salah tidak 404");
+  await a.reload();
+  await a.waitForSelector("text=🧾 Resit diterima");
+  semak((await a.locator('a:has-text("Lihat resit")').count()) >= 1, "admin tiada pautan resit");
+  lapor("resit: diupload customer, status kekal 'baru', admin nampak resit");
+
   await a.click("text=Tandakan dibayar & aktifkan");
   await a.waitForSelector("text=Pesanan diaktifkan");
   const pin = (await a.textContent("p.tracking-\\[0\\.3em\\]")).trim();
@@ -98,6 +164,9 @@ try {
   const slug = teks.match(/\/u\/([a-z2-9]{10})/)[1];
   const token = teks.match(/\/g\/([A-Za-z0-9]{24})/)[1];
   lapor("dibayar: PIN dipapar & mesej WhatsApp lengkap");
+  await by.goto(B + "/bayar/" + tokenBayar);
+  await by.waitForSelector("text=Bayaran telah disahkan");
+  lapor("halaman bayaran: papar 'Bayaran telah disahkan' selepas admin sahkan");
 
   await a.goto(B + `/admin/tempahan/${idPesanan}/kad`);
   await a.click('button:has-text("Emas Klasik")');
@@ -198,7 +267,7 @@ try {
   await g.waitForSelector("text=Buka galeri");
   lapor("kunci galeri: PIN diminta semula");
 
-  for (const u of ["/u/" + slug, "/kad/" + token, "/g/" + token, "/admin/masuk"]) {
+  for (const u of ["/u/" + slug, "/kad/" + token, "/g/" + token, "/bayar/" + tokenBayar, "/admin/masuk"]) {
     const c = await b.newContext({ viewport: { width: 360, height: 800 } });
     await c.addCookies(await tel.cookies());
     const p = await c.newPage();

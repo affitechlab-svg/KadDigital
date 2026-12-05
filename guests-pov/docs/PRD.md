@@ -30,8 +30,10 @@ Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **sel
 | `/admin/masuk` | Log masuk admin |
 | `/admin` | Senarai tempahan (tapis status, cari) + Proses tamat tempoh |
 | `/admin/tempahan/baru` | Tempahan baharu (tampal mesej WhatsApp → auto isi) |
-| `/admin/tempahan/[id]` | Butiran, Tandakan dibayar → PIN + mesej WhatsApp, Hantar semula |
+| `/admin/tetapan` | Tetapan bayaran: akaun bank, QR DuitNow, pemasa QR |
+| `/admin/tempahan/[id]` | Butiran, **Invois & bayaran** (hantar invois WhatsApp, lihat resit), Tandakan dibayar → PIN + mesej WhatsApp, Hantar semula |
 | `/admin/tempahan/[id]/kad` | Studio kad QR (tema, warna, teks, muat turun PNG/SVG) |
+| `/bayar/[token]` | Customer: invois, Online Banking (salin) / DuitNow QR (pemasa 5 min), upload resit |
 | `/kad/[token]` | Customer muat turun kad |
 | `/u/[slug]` | Tetamu upload (mobile) |
 | `/g/[token]` | Galeri (PIN) |
@@ -41,8 +43,10 @@ Landing page jualan berasingan: Blogger (`../landing/guests-pov/`).
 
 ## 5. Aliran utama
 1. Customer tempah di landing page, dan mesej tempahan masuk ke WhatsApp pemilik.
-2. Admin tampal mesej, simpan tempahan, terima bayaran, **Tandakan dibayar**.
-   Sistem jana link upload, link galeri dan PIN.
+2. Admin tampal mesej, simpan tempahan, tekan **Hantar invois via WhatsApp** (harga, bank, link halaman bayaran).
+   Customer bayar (Online Banking / DuitNow QR) dan upload resit di `/bayar/[token]`.
+   Admin semak wang masuk, kemudian **Tandakan dibayar**. Sistem jana link upload, link galeri dan PIN.
+   (Pemasa QR hanya menyembunyikan QR di halaman; QR DuitNow statik tidak dibatalkan di bank.)
 3. Admin tekan **Hantar via WhatsApp**: customer terima link kad, link upload, galeri dan PIN.
 4. Admin/customer pilih tema kad dan cetak kad meja A6 / standee A4.
 5. Hari majlis: tetamu scan, pilih gambar, tulis nama + caption, hantar.

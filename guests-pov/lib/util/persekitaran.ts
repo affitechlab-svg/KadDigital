@@ -13,4 +13,5 @@ export const pautan = {
   galeri: (token: string) => `${urlApp()}/g/${token}`,
   kad: (token: string) => `${urlApp()}/kad/${token}`,
   slaid: (token: string) => `${urlApp()}/s/${token}`,
+  bayar: (token: string) => `${urlApp()}/bayar/${token}`,
 };

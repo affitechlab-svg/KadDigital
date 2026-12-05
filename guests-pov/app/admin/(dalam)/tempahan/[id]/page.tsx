@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { batalPesanan } from "@/app/admin/tindakan";
 import { LencanaStatus } from "@/komponen/LencanaStatus";
+import { KotakInvois } from "@/komponen/admin/KotakInvois";
 import { PanelHantar } from "@/komponen/admin/PanelHantar";
-import { dapatkanPakej, dapatkanPesanan, kiraGambar } from "@/lib/data";
+import { dapatkanPakej, dapatkanPesanan, dapatkanTetapanBayaran, kiraGambar } from "@/lib/data";
+import { BUCKET_BAYARAN } from "@/lib/skema/bayar";
 import { skemaId } from "@/lib/skema/pesanan";
 import { ciptaKlienPelayan } from "@/lib/supabase/pelayan";
 import { pautan } from "@/lib/util/persekitaran";
@@ -36,6 +38,10 @@ export default async function ButiranTempahan({
   const pakej = await dapatkanPakej(sb, p.pakej_kod);
   const bilGambar = p.status === "baru" ? 0 : await kiraGambar(sb, p.id);
   const aktif = p.status === "aktif" && p.slug_upload && p.token_galeri;
+  const tetapan = p.status === "baru" ? await dapatkanTetapanBayaran(sb) : null;
+  const urlResit = p.resit_laluan
+    ? (await sb.storage.from(BUCKET_BAYARAN).createSignedUrl(p.resit_laluan, 3600)).data?.signedUrl ?? null
+    : null;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
@@ -65,6 +71,9 @@ export default async function ButiranTempahan({
           <Baris label="Anggaran tetamu">{p.anggaran_tetamu ?? "—"}</Baris>
           <Baris label="Catatan">{p.catatan ?? "—"}</Baris>
           <Baris label="Bayaran">{p.dibayar_pada ? `${p.kaedah_bayaran} · ${formatTarikh(p.dibayar_pada)}` : "Belum dibayar"}</Baris>
+          {p.resit_laluan && urlResit && (
+            <Baris label="Resit customer"><a className="underline" href={urlResit} target="_blank" rel="noopener noreferrer">Lihat resit</a></Baris>
+          )}
         </dl>
 
         {aktif && (
@@ -83,6 +92,7 @@ export default async function ButiranTempahan({
         {(p.status === "baru" || aktif) && (
           <PanelHantar key="panel-hantar" id={p.id} mod={p.status === "baru" ? "bayar" : "semula"} namaCustomer={p.nama_customer} />
         )}
+        {p.status === "baru" && <KotakInvois p={p} pakej={pakej} tetapan={tetapan} urlResit={urlResit} />}
         {p.status === "baru" && (
           <form action={batalPesanan}>
             <input type="hidden" name="id" value={p.id} />
