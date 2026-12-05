@@ -45,6 +45,7 @@ function padan(baris, params) {
     const sasar = r.join(".");
     const x = baris[k];
     if (op === "eq" && String(x) !== String(nilai(sasar)) && !(x === null && sasar === "null")) return false;
+    if (op === "not" && sasar === "is.null" && (x === null || x === undefined)) return false;
     if (op === "lt" && !(x !== null && String(x) < sasar)) return false;
     if (op === "in") {
       const senarai = sasar.replace(/^\(|\)$/g, "").split(",").map((s) => s.replace(/^"|"$/g, ""));

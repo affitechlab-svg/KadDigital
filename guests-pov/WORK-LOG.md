@@ -180,3 +180,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Halaman admin baharu **💳 Bayaran** (`/admin/tetapan`) untuk isi nama bank, no akaun, nama pemegang, catatan, upload gambar QR DuitNow dan minit pemasa. Di butiran tempahan (status baru): kotak "Invois & bayaran" dengan butang **Hantar invois via WhatsApp** (harga dari tempahan, bank, link bayaran) dan paparan resit. Halaman customer `/bayar/...`: ringkasan invois, tab Online Banking (butang Salin) / DuitNow QR (pemasa 5:00, QR kabur bila tamat, jana semula, simpan QR), upload resit. Lencana "🧾 Resit diterima" dalam senarai tempahan. Bayaran tetap disahkan oleh admin ("Tandakan dibayar").
 - Diuji: lint, typecheck, 24 ujian unit, build, ujian SQL (anon ditolak), ujian aliran penuh dalam pelayar (semua lulus), skrin 360/390px. Production: migrasi 0011 dijalankan, deploy Vercel, `/bayar/salah` 404, `/admin/tetapan` perlu log masuk.
 - Status: Siap. Pemilik perlu isi akaun bank & upload QR DuitNow di `/admin/tetapan`.
+
+## 2026-12-05 — Admin: tempat jelas untuk semak resit customer
+- Diminta: Bila customer dah bayar & upload resit, di mana nak semak?
+- Dibuat: Halaman utama admin kini papar banner hijau "🧾 N resit menunggu semakan" (tekan untuk semak). Tab tapisan baharu "🧾 Resit perlu disemak" (resit terbaru di atas). Dalam butiran tempahan, gambar resit terus dipapar dalam kotak "Invois & bayaran" (PDF: butang buka). Banner hilang selepas "Tandakan dibayar".
+- Diuji: lint, typecheck, 24 ujian unit, build, ujian aliran penuh (banner → tapisan → pratonton resit → sahkan → banner hilang). Deploy production.
+- Status: Siap.

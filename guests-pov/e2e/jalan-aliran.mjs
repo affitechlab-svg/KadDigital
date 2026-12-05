@@ -150,10 +150,17 @@ try {
   const pb = keadaan.pesanan.find((x) => x.id === idPesanan);
   semak(pb.status === "baru" && pb.kaedah_dipilih === "duitnow" && /^resit\//.test(pb.resit_laluan), "resit tidak direkod / status berubah");
   semak((await fetch(B + "/bayar/" + "X".repeat(24))).status === 404, "token bayar salah tidak 404");
-  await a.reload();
+  await a.goto(B + "/admin");
+  await a.waitForSelector("text=1 resit menunggu semakan");
+  await a.click("text=Semak sekarang");
+  await a.waitForURL(/status=resit/);
+  semak((await a.locator("ul > li").count()) === 1, "tapisan resit tidak tepat");
+  await a.click("text=Aisyah & Hakim");
+  await a.waitForURL(/tempahan\/[0-9a-f-]{36}$/);
   await a.waitForSelector("text=🧾 Resit diterima");
-  semak((await a.locator('a:has-text("Lihat resit")').count()) >= 1, "admin tiada pautan resit");
-  lapor("resit: diupload customer, status kekal 'baru', admin nampak resit");
+  await a.waitForFunction(() => document.querySelector('img[alt="Resit bayaran customer"]')?.naturalWidth > 0);
+  await a.screenshot({ path: join(HASIL, "admin-resit.png") });
+  lapor("resit: diupload customer, status kekal 'baru'; admin nampak banner, tapisan & pratonton resit");
 
   await a.click("text=Tandakan dibayar & aktifkan");
   await a.waitForSelector("text=Pesanan diaktifkan");
@@ -167,6 +174,13 @@ try {
   await by.goto(B + "/bayar/" + tokenBayar);
   await by.waitForSelector("text=Bayaran telah disahkan");
   lapor("halaman bayaran: papar 'Bayaran telah disahkan' selepas admin sahkan");
+  {
+    const s2 = await (await admin.newPage());
+    await s2.goto(B + "/admin");
+    semak((await s2.locator("text=resit menunggu semakan").count()) === 0, "banner resit masih ada selepas dibayar");
+    await s2.close();
+    lapor("admin: banner resit hilang selepas bayaran disahkan");
+  }
 
   await a.goto(B + `/admin/tempahan/${idPesanan}/kad`);
   await a.click('button:has-text("Emas Klasik")');

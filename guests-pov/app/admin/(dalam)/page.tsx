@@ -7,8 +7,9 @@ import { formatRinggit, formatTarikh } from "@/lib/util/tarikh";
 
 export const metadata = { title: "Tempahan" };
 
-const TAPIS: { nilai: StatusPesanan | "semua"; label: string }[] = [
+const TAPIS: { nilai: StatusPesanan | "semua" | "resit"; label: string }[] = [
   { nilai: "semua", label: "Semua" },
+  { nilai: "resit", label: "🧾 Resit perlu disemak" },
   { nilai: "baru", label: "Menunggu bayaran" },
   { nilai: "aktif", label: "Aktif" },
   { nilai: "tamat", label: "Tamat" },
@@ -22,12 +23,23 @@ export default async function SenaraiTempahan({
 }) {
   const { status = "semua", q = "", diproses } = await searchParams;
   const sb = await ciptaKlienPelayan();
-  let kueri = sb.from("pesanan").select("*").order("tarikh_majlis", { ascending: true }).limit(200);
-  if (status !== "semua" && TAPIS.some((t) => t.nilai === status)) kueri = kueri.eq("status", status);
+  let kueri = sb.from("pesanan").select("*").limit(200);
+  if (status === "resit") {
+    // Customer dah upload resit, admin belum sahkan bayaran. Resit terbaru di atas.
+    kueri = kueri.eq("status", "baru").not("resit_laluan", "is", null).order("resit_dihantar_pada", { ascending: false });
+  } else {
+    kueri = kueri.order("tarikh_majlis", { ascending: true });
+    if (status !== "semua" && TAPIS.some((t) => t.nilai === status)) kueri = kueri.eq("status", status);
+  }
   const cari = q.trim().replace(/[%,()]/g, "").slice(0, 40);
   if (cari) kueri = kueri.or(`nama_customer.ilike.%${cari}%,tajuk_majlis.ilike.%${cari}%,kod_rujukan.ilike.%${cari}%,telefon.ilike.%${cari}%`);
   const { data, error } = await kueri;
   const senarai = (data ?? []) as Pesanan[];
+  const { count: bilResit } = await sb
+    .from("pesanan")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "baru")
+    .not("resit_laluan", "is", null);
 
   return (
     <div className="flex flex-col gap-6">
@@ -43,6 +55,12 @@ export default async function SenaraiTempahan({
         </form>
       </div>
 
+      {!!bilResit && status !== "resit" && (
+        <Link href="/admin?status=resit" className="kad flex items-center justify-between gap-3 border-2 border-wa bg-pudina/60 font-bold" role="status">
+          <span>🧾 {bilResit} resit menunggu semakan</span>
+          <span className="shrink-0 text-sm underline">Semak sekarang →</span>
+        </Link>
+      )}
       {diproses !== undefined && (
         <p className="kad bg-pudina font-bold" role="status">{diproses} pesanan ditamatkan dan fail dipadam.</p>
       )}

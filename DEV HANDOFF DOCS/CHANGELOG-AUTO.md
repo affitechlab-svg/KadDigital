@@ -617,3 +617,13 @@
 - **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
 - **Belum siap / TODO:** pemilik isi akaun bank & upload QR DuitNow di production; uji bayaran sebenar.
 - **Beza dari dokumen:** pemasa QR hanya pada paparan (QR DuitNow statik tidak dibatalkan di bank) — dipersetujui pemilik.
+
+## [2026-12-05 14:10] — Guest's POV: banner & tapisan "Resit perlu disemak" + pratonton resit
+- **Fasa:** luar fasa (G7, Guest's POV)
+- **Buat apa:** `/admin` kira pesanan `status=baru` dengan `resit_laluan` tidak null → banner + tab `?status=resit` (susun `resit_dihantar_pada` desc). `KotakInvois` papar pratonton imej resit (signed URL 1 jam); PDF dibuka dalam tab baharu.
+- **Fail disentuh:** `guests-pov/app/admin/(dalam)/page.tsx`, `guests-pov/komponen/admin/KotakInvois.tsx`, `guests-pov/e2e/{jalan-aliran,supabase-palsu}.mjs`, `guests-pov/{WORK-LOG,PROGRESS}.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** lint/typecheck/24 unit/build lulus; `pnpm test:aliran` lulus (banner, tapisan 1 tempahan, pratonton resit dimuat, banner hilang selepas dibayar); deploy Vercel, `/admin` 307.
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

@@ -46,8 +46,16 @@ export function KotakInvois({ p, pakej, tetapan, urlResit }: Prop) {
           <p className="text-dakwat-lembut">
             {p.kaedah_dipilih === "duitnow" ? "DuitNow QR" : "Online Banking"} · {p.resit_dihantar_pada ? formatTarikh(p.resit_dihantar_pada) : ""}
           </p>
+          {urlResit && !p.resit_laluan.endsWith(".pdf") && (
+            <a href={urlResit} target="_blank" rel="noopener noreferrer" className="mt-2 block overflow-hidden rounded-xl border border-garis bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element -- signed URL Supabase (1 jam) */}
+              <img src={urlResit} alt="Resit bayaran customer" className="max-h-96 w-full object-contain" />
+            </a>
+          )}
           {urlResit && (
-            <a className="mt-1 inline-block underline" href={urlResit} target="_blank" rel="noopener noreferrer">Lihat resit</a>
+            <a className="mt-1 inline-block underline" href={urlResit} target="_blank" rel="noopener noreferrer">
+              {p.resit_laluan.endsWith(".pdf") ? "Buka resit (PDF)" : "Lihat resit saiz penuh"}
+            </a>
           )}
           <p className="mt-1 text-xs">Semak wang masuk di akaun bank, kemudian tekan &ldquo;Tandakan dibayar&rdquo;.</p>
         </div>
