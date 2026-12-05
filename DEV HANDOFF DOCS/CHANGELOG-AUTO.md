@@ -586,3 +586,13 @@
 - **Diuji:** contact sheet 13 bingkai pada mula ayat (silencedetect d=0.12); ffprobe 30.0s 1080×1920; volumedetect mean −16.4dB / max −1.3dB
 - **Belum siap / TODO:** video masih palet warna lama (pilihan pemilik)
 - **Beza dari dokumen:** tiada
+
+## [2026-12-05 00:24] — Video penerangan: tema Clay/Bone/Acid + foto sebenar (Guest's POV)
+- **Fasa:** luar fasa
+- **Buat apa:** Token warna explainer.html ditukar ke palet landing; penanda FOTO:nama dalam explainer.html diganti data URI dari ../gambar/*.jpg oleh jana-video.mjs; polaroid kek diganti walkway.
+- **Fail disentuh:** `landing/guests-pov/video/{explainer.html,jana-video.mjs,guests-pov-explainer-9x16.mp4}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** contact sheet 8 bingkai (2.5–28.5s); volumedetect max −1.3dB; MP4 5.2MB
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

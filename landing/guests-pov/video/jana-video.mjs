@@ -46,7 +46,11 @@ const peta = (t) => {
 const landing = readFileSync(join(SINI, "..", "index.html"), "utf8");
 const simbol = landing.match(/<svg width="0" height="0"[\s\S]*?<\/svg>\n/)?.[0];
 if (!simbol) throw new Error("Simbol SVG landing page tidak dijumpai");
-const html = readFileSync(join(SINI, "explainer.html"), "utf8").replace("<!--SIMBOL-->", simbol);
+// Gambar sebenar: FOTO:nama -> data URI dari ../gambar/nama.jpg
+const html = readFileSync(join(SINI, "explainer.html"), "utf8")
+  .replace("<!--SIMBOL-->", simbol)
+  .replace(/FOTO:([a-z]+)/g, (_, n) =>
+    "data:image/jpeg;base64," + readFileSync(join(SINI, "..", "gambar", `${n}.jpg`)).toString("base64"));
 
 rmSync(BINGKAI, { recursive: true, force: true });
 mkdirSync(BINGKAI, { recursive: true });

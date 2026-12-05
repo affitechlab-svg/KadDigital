@@ -162,3 +162,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Setiap babak video kini bertukar tepat ketika ayatnya disebut (Psst… → WhatsApp → logo → Satu/Dua/Tiga → kelebihan → RM10). Cip "Tak perlu app", "Kualiti asal", "Privasi terjamin" muncul ikut sebutan. Muzik latar kekal tetapi diperlahankan automatik bila suara bercakap.
 - Diuji: 13 bingkai pada permulaan setiap ayat disemak (babak betul); 1080×1920, 30.0s; purata −16dB, puncak −1.3dB.
 - Status: Siap.
+
+## 2026-12-05 — Video penerangan: tema baharu + gambar sebenar
+- Diminta: Tukar tema video ikut landing page dan guna gambar sebenar, bukan ilustrasi.
+- Dibuat: Warna video kini Clay Red / Bone White / Acid Green (butang "Tempah sekarang" hijau acid). Semua ilustrasi diganti gambar sebenar: 5 telefon di hook, gambar dalam group WhatsApp, skrin upload tetamu, dan 4 polaroid galeri (pelamin, reunion, keluarga, budak di walkway). Suara & penyegerakan kekal sama.
+- Diuji: 8 bingkai kunci disemak; 30.0s, puncak audio −1.3dB.
+- Status: Siap.
