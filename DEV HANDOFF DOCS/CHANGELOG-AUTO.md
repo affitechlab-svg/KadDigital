@@ -669,3 +669,13 @@
 - **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
 - **Belum siap / TODO:** production: URL blog untuk `ASAL_LANDING`; migrasi 0013 (+0012 kerana deploy membawa kod invois) dan deploy menunggu keputusan pemilik; pemilik upload XML baharu ke Blogger.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-06 11:45] — Guest's POV: leads ke production (tanpa invois)
+- **Fasa:** luar fasa (G7+, Guest's POV)
+- **Buat apa:** Migrasi 0013 dijalankan melalui Management API. Env Vercel `ASAL_LANDING=https://guestspov.blogspot.com` (production+preview). Deploy dari worktree sementara = HEAD tolak `git revert` commit invois db8be40 (konflik hanya pada fail dokumen/ujian, diambil versi HEAD), supaya kod invois (perlukan migrasi 0012) tidak dinaikkan.
+- **Fail disentuh:** `guests-pov/WORK-LOG.md`, `guests-pov/PROGRESS.md`, `DEV HANDOFF DOCS/CHANGELOG-AUTO.md`
+- **Migrasi DB:** `20261206000013_leads.sql` (production ✅); 0012 masih belum
+- **Env baru:** `ASAL_LANDING` (production)
+- **Diuji:** worktree: typecheck, 32 unit, build lulus. Production: anon tiada SELECT `lead`/`lawatan_harian`, tiada EXECUTE `tambah_lawatan`, RLS aktif; `/api/lawatan` Origin asing 403, Origin blog 200 (baris ujian dipadam); `/admin/masuk` 200.
+- **Belum siap / TODO:** Deploy seterusnya dari branch akan membawa kod invois, jadi jalankan migrasi 0012 dahulu (perlu izin pemilik) atau ulang cara worktree.
+- **Beza dari dokumen:** tiada

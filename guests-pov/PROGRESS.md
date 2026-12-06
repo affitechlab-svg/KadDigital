@@ -53,7 +53,9 @@ Legenda: ✅ Siap · 🔄 Dalam proses · ⬜ Belum
 - [ ] Invois: migrasi 0012 di production + deploy (menunggu izin pemilik)
 - [ ] Pemilik isi akaun bank + upload QR DuitNow di `/admin/tetapan`, uji bayaran sebenar
 - [x] Leads landing page + lawatan ikut akaun (`?dari=`) + `/admin/leads` (kod siap & diuji, 2026-12-06)
-- [ ] Leads: migrasi 0013 + env `ASAL_LANDING` (URL blog) + deploy di production; upload XML baharu ke Blogger
+- [x] Leads: migrasi 0013 + env `ASAL_LANDING` + deploy di production (tanpa invois, 2026-12-06)
+- [ ] Pemilik upload XML baharu ke Blogger + link `?dari=` di bio setiap akaun
+- [ ] ⚠️ Deploy seterusnya dari branch membawa kod invois: jalankan migrasi 0012 dahulu
 
 ## G8 — Domain sendiri (pilihan) ⬜ · G9 — Naik taraf pelan sebelum pelanggan berbayar ⬜
 

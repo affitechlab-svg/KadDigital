@@ -210,3 +210,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: (1) Lead disimpan bila orang isi borang tempahan di landing page, walaupun tak tekan Hantar dalam WhatsApp. (2) Pautan khas setiap akaun (`?dari=tiktok`, `ig`, `fb`, `wa-status`, atau nama sendiri), lawatan dikira ikut akaun (tanpa data peribadi). (3) Admin menu baharu **📇 Leads**: jadual lawatan & leads ikut akaun, senarai leads dengan lencana H-n (berapa hari lagi majlis), butang "Follow up WhatsApp", status & nota, "Cipta tempahan" (borang terisi), padam. Banner "lead baharu" di halaman utama admin. Nota PDPA di borang landing. Pelawat yang hanya melihat tidak boleh dikenal pasti (undang-undang & teknikal).
 - Diuji: lint, typecheck, 32 ujian unit, build, ujian SQL (anon ditolak, bukan admin 0 baris, admin tak boleh tambah terus), ujian aliran penuh (landing sebenar → lawatan & lead → admin follow up → cipta tempahan). XML Blogger dijana semula (sah, ASCII).
 - Status: Kod siap & di-push. BELUM di production: perlu URL blog (env `ASAL_LANDING`) dan keputusan pemilik kerana deploy turut membawa kod invois (migrasi 0012 belum dijalankan).
+
+## 2026-12-06 — Leads LIVE di production (tanpa invois)
+- Diminta: Pemilik beri URL blog https://guestspov.blogspot.com.
+- Dibuat: Database leads dipasang di production (migrasi 0013). URL blog ditetapkan di Vercel. Deploy versi Leads SAHAJA (kod invois diasingkan dan tidak dinaikkan kerana invois masih ditangguh).
+- Diuji: data dari laman lain ditolak (403); lawatan dari blog diterima (200, baris ujian dipadam semula); orang awam tiada akses jadual leads; `/admin/masuk` 200.
+- Status: Siap. Pemilik perlu upload XML baharu ke Blogger dan letak link `?dari=` di bio setiap akaun.
