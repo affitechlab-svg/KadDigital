@@ -1,0 +1,106 @@
+<!-- Kit dikongsi video konten TikTok (disuntik oleh jana-konten.mjs di tempat <!--KIT-->). -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+/* Palet: ivory, blush, champagne gold, sage + warna jenama (Clay Red, Acid Green) */
+:root{--ivory:#fbf4ea;--blush:#f2d3cf;--blush2:#e8b4ae;--emas:#c9a46a;--emas2:#e9cf9c;--sage:#a8b796;--sage2:#7f9170;--ink:#1c1a17;--coral:#c15334;--acid:#b6ff2e;--coklat:#6b4f3a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ivory)}
+body{font-family:Nunito,sans-serif;color:var(--ink)}
+#pentas{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf2 0%,var(--ivory) 45%,var(--blush) 100%)}
+.abs{position:absolute}
+.babak{position:absolute;inset:0}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(233,207,156,.85),rgba(233,207,156,0) 70%)}
+/* Kapsyen atas (zon selamat: mula 250px) */
+.pil{left:50%;top:250px;width:max-content;white-space:nowrap;max-width:960px;text-align:center;background:rgba(255,255,255,.95);border-radius:44px;padding:22px 44px;font-family:Fredoka,sans-serif;font-weight:700;font-size:56px;line-height:1.12;letter-spacing:-.01em;box-shadow:0 18px 40px -18px rgba(40,22,10,.45)}
+.pil b{color:var(--coral)}
+.besar{left:0;right:0;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:-.03em}
+.besar b{color:var(--coral)}
+.cip{left:50%;width:max-content;background:var(--ink);color:#fff;border-radius:999px;padding:14px 34px;font-family:Fredoka,sans-serif;font-weight:600;font-size:44px}
+.cip.acid{background:var(--acid);color:var(--ink)}
+/* Telefon */
+.fon{width:520px;height:1000px;border-radius:72px;background:var(--ink);padding:16px;box-shadow:0 40px 80px -30px rgba(40,22,10,.6)}
+.skrin{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#fffaf3}
+.gb{border-radius:14px;background-size:cover;background-position:center}
+/* Kad penutup */
+#penutup{opacity:0;background:radial-gradient(ellipse at 50% 42%,#fffaf2 0%,var(--ivory) 50%,var(--blush) 100%)}
+.foto{position:absolute;inset:0;overflow:hidden;opacity:0}
+.foto i{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+.foto b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.55) 0%,rgba(20,14,10,0) 28%,rgba(20,14,10,0) 62%,rgba(20,14,10,.6) 100%)}
+#pFoto{opacity:.6}
+#pFoto i{filter:blur(16px) saturate(1.1);inset:-40px}
+#pFoto b{background:linear-gradient(180deg,rgba(251,244,234,.55),rgba(251,244,234,.75))}
+#pJenama{left:0;right:0;top:600px;display:flex;flex-direction:column;align-items:center;gap:26px}
+#pJenama svg{width:230px;height:230px;filter:drop-shadow(0 24px 40px rgba(193,83,52,.35))}
+.wordmark{font-family:Fredoka,sans-serif;font-weight:700;font-size:120px;letter-spacing:-.03em}
+.wordmark b{color:var(--coral)}
+#pTag{left:0;right:0;top:1040px;text-align:center;font-family:Caveat,cursive;font-size:76px;color:var(--coklat)}
+#pCta{left:50%;top:1200px;width:max-content;background:var(--coral);color:#fff;border-radius:999px;padding:22px 54px;font-family:Fredoka,sans-serif;font-weight:700;font-size:58px;box-shadow:0 20px 40px -18px rgba(193,83,52,.7)}
+#pBio{left:0;right:0;top:1340px;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:44px;color:var(--coklat)}
+</style>
+<script>
+const $ = (id) => document.getElementById(id);
+const had = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lancar = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const keluar = (x) => 1 - Math.pow(1 - x, 3);
+const fasa = (t, a, b) => had((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.6 ? lerp(0, 1.08, keluar(x / 0.6)) : lerp(1.08, 1, (x - 0.6) / 0.4));
+/** Elemen "pop" masuk pada a, pudar keluar pada b. asas = transform tambahan (cth translateX(-50%)). */
+function tunjuk(el, t, a, b = 99, asas = "") {
+  if (typeof el === "string") el = $(el);
+  const s = pop(fasa(t, a, a + 0.4)) * (1 - fasa(t, b - 0.15, b));
+  el.style.opacity = had(s * 2);
+  el.style.transform = `${asas} scale(${s || 0.001})`;
+  return s;
+}
+/** Lapisan gambar sebenar penuh skrin (di belakang kandungan). opsyen: {kabur, kelabu, gelap} */
+function binaFoto(id, foto, o = {}) {
+  let lapis = $("lapisFoto");
+  if (!lapis) {
+    $("pentas").insertAdjacentHTML("afterbegin", '<div class="babak" id="lapisFoto"></div>');
+    lapis = $("lapisFoto");
+  }
+  const tapis = [o.kabur ? `blur(${o.kabur}px)` : "", o.kelabu ? `grayscale(${o.kelabu})` : ""].join(" ").trim();
+  lapis.insertAdjacentHTML("beforeend", `<div class="foto" id="${id}"><i style="background-image:url(${foto});${tapis ? `filter:${tapis};inset:-40px;` : ""}"></i><b style="${o.gelap ? `background:rgba(20,14,10,${o.gelap})` : ""}"></b></div>`);
+}
+/** Ken Burns: masuk pada a (silang 0.3s), keluar pada b. gerak = [zum0, zum1, posX0%, posX1%].
+ *  Gambar landskap diisi penuh skrin menegak, jadi pan mendatar (background-position-x) menunjukkan lebih banyak gambar. */
+function renderFoto(t, id, a, b, gerak = [1, 1.12, 50, 50]) {
+  const el = $(id);
+  el.style.opacity = fasa(t, a, a + 0.3) * (1 - fasa(t, b, b + 0.3));
+  const x = fasa(t, a, b + 0.3);
+  const [z0, z1, p0, p1] = gerak;
+  el.firstElementChild.style.transform = `scale(${lerp(z0, z1, x)})`;
+  el.firstElementChild.style.backgroundPosition = `${lerp(p0, p1, x)}% 50%`;
+}
+function binaLatar(induk) {
+  induk.insertAdjacentHTML("afterbegin", `<div class="babak">${Array.from({ length: 14 }, (_, i) => {
+    const s = 60 + ((i * 37) % 130);
+    return `<div class="bokeh" id="bk${i}" style="width:${s}px;height:${s}px"></div>`;
+  }).join("")}</div>`);
+}
+function renderLatar(t) {
+  for (let i = 0; i < 14; i++) {
+    const el = $("bk" + i);
+    if (!el) return;
+    el.style.left = (i * 173) % 1080 + "px";
+    el.style.top = ((i * 311) % 1920) - ((t * (14 + (i % 5) * 6)) % 200) + "px";
+    el.style.opacity = 0.3 + 0.3 * Math.sin(t * 2 + i);
+  }
+}
+/** Kad penutup jenama (logo + tagline + CTA "DM Guest'POV"). */
+function binaPenutup(tag, cta, bio = "Link di bio 👆", foto = "") {
+  $("pentas").insertAdjacentHTML("beforeend", `<div class="babak" id="penutup">${foto ? `<div class="foto" id="pFoto"><i style="background-image:url(${foto})"></i><b></b></div>` : ""}
+    <div class="abs" id="pJenama"><svg viewBox="0 0 48 48"><use href="#logo-mark"/></svg><div class="wordmark">Guest'<b>POV</b></div></div>
+    <div class="abs" id="pTag">${tag}</div><div class="abs" id="pCta">${cta}</div><div class="abs" id="pBio">${bio}</div></div>`);
+}
+function renderPenutup(t, m) {
+  $("penutup").style.opacity = fasa(t, m, m + 0.3);
+  if ($("pFoto")) $("pFoto").firstElementChild.style.transform = `scale(${1 + 0.08 * fasa(t, m, m + 4)})`;
+  tunjuk("pJenama", t, m + 0.1);
+  tunjuk("pTag", t, m + 0.5);
+  const c = tunjuk("pCta", t, m + 0.9, 99, "translateX(-50%)");
+  if (t > m + 1.4) $("pCta").style.transform = `translateX(-50%) scale(${c * (1 + 0.03 * Math.sin((t - m) * 7))})`;
+  tunjuk("pBio", t, m + 1.3);
+}
+</script>

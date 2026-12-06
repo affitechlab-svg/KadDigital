@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Muzik latar lembut & emosi (disintesis sendiri, bebas hak cipta) untuk video konten 10s.
 
-Guna:  python3 muzik-lembut.py keluaran.wav [saat]
+Guna:  python3 muzik-lembut.py keluaran.wav [saat] [saat_kilauan]
 Gaya:  piano lembut ~76 BPM, kord F–Dm–Bb–C, pad hangat, kilauan loceng pada babak photobook (5.5s).
 """
 import sys
@@ -14,6 +14,7 @@ KADAR = 44100
 SAAT = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0
 KELUAR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("muzik.wav")
 BEAT = 60 / 76
+KILAU = float(sys.argv[3]) if len(sys.argv) > 3 else 5.5  # saat kilauan loceng (babak jenama)
 
 n = int(SAAT * KADAR)
 kiri = np.zeros(n)
@@ -67,8 +68,8 @@ for b in range(int(SAAT / panjang_kord) + 1):
 
 # Kilauan masuk photobook (5.5s) dan nada akhir
 for k, m in enumerate([77, 81, 84, 89]):
-    tambah(loceng(m, 2.0), 5.5 + k * 0.09, pan=-0.4 + k * 0.27)
-tambah(loceng(84, 2.5), 8.4, pan=0.2)
+    tambah(loceng(m, 2.0), KILAU + k * 0.09, pan=-0.4 + k * 0.27)
+tambah(loceng(84, 2.5), KILAU + 2.9, pan=0.2)
 
 stereo = np.stack([kiri, kanan], axis=1)
 t = np.arange(n) / KADAR

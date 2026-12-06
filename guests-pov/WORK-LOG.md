@@ -216,3 +216,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Database leads dipasang di production (migrasi 0013). URL blog ditetapkan di Vercel. Deploy versi Leads SAHAJA (kod invois diasingkan dan tidak dinaikkan kerana invois masih ditangguh).
 - Diuji: data dari laman lain ditolak (403); lawatan dari blog diterima (200, baris ujian dipadam semula); orang awam tiada akses jadual leads; `/admin/masuk` 200.
 - Status: Siap. Pemilik perlu upload XML baharu ke Blogger dan letak link `?dari=` di bio setiap akaun.
+
+## 2026-12-06 — 3 konten TikTok + Facebook (Harga RM10, Tak perlu app, Galeri telefon tetamu)
+- Diminta: 3 konten seterusnya dari kalendar yang paling tarik lead, post penuh, video + suara, jadual TikTok 8–10 malam, senarai dalam Google Sheets. Kemudian: video guna lebih banyak gambar sebenar; video A sebut "serendah RM10" sahaja; jadual juga di Facebook.
+- Dibuat: Konten #15 (harga), #6 (tak perlu app), #1 (gambar dalam telefon tetamu, tanpa angka 80% yang tiada sumber). Suara Aisyah (ElevenLabs), video dibina di sini dengan gambar majlis sebenar penuh skrin (Higgsfield connector baca sahaja & 0 kredit). Teks post dalam `landing/guests-pov/konten/tiktok-batch-1.md`. Dijadual: TikTok @guestpov1 + Facebook "Guest's POV", 7/8/9 Dis 8:30 malam (Facebook guna link `?dari=fb` untuk jejak leads). Google Sheets "Guest'POV — Kalendar Konten" dicipta.
+- Diuji: setiap video 1080×1920, 30fps, 9–13.5s, < 8MB, puncak audio −1.5dB; 6 post berstatus "scheduled" dalam Zernio; Sheets dibaca semula.
+- Status: Siap. Kredit ElevenLabs: 3 jana suara × 2 take.

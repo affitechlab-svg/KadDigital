@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Guest'POV · Tak perlu app</title>
+<!--KIT-->
+<style>
+#app{left:340px;top:620px;width:400px;height:400px;border-radius:96px;background:linear-gradient(160deg,#8fb4ff,#4d6fd8);display:flex;align-items:center;justify-content:center;font-size:190px;box-shadow:0 30px 60px -24px rgba(30,40,90,.6)}
+#muat{left:0;right:0;top:1090px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:52px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#bar{left:290px;top:1180px;width:500px;height:26px;border-radius:13px;background:#e6dccd;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#4d6fd8}
+#pangkah{left:300px;top:580px;width:480px;height:480px}
+#cop{left:0;right:0;top:1300px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:170px;color:var(--acid);letter-spacing:-.04em;text-shadow:0 8px 30px rgba(0,0,0,.55)}
+#fonB{left:280px;top:480px}
+.layar{position:absolute;inset:0;opacity:0}
+#l1{background:url(FOTO:reunion) 40% 50%/cover}
+#qrkad{position:absolute;left:90px;top:250px;width:310px;padding:26px;border-radius:26px;background:var(--ivory);text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;color:var(--coklat)}
+#qr{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin-bottom:14px}
+#qr i{aspect-ratio:1;background:var(--ink);border-radius:2px}
+#qr i.k{background:transparent}
+#bingkai{position:absolute;left:70px;top:230px;width:350px;height:430px;border:8px solid var(--acid);border-radius:30px}
+#garis{position:absolute;left:80px;width:330px;height:6px;background:var(--acid);box-shadow:0 0 18px var(--acid)}
+#l2{padding:90px 22px 22px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:200px;gap:14px;background:#fffaf3}
+#l2 .gb{position:relative}
+#l2 .gb b{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;opacity:0}
+#l3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px;background:#fffaf3;text-align:center}
+#butang{background:var(--coral);color:#fff;border-radius:999px;padding:22px 60px;font-family:Fredoka,sans-serif;font-weight:700;font-size:46px}
+#kemajuan{width:380px;height:22px;border-radius:11px;background:#eadfcf;overflow:hidden}
+#kemajuan i{display:block;height:100%;width:0;background:var(--sage2)}
+#berjaya{font-family:Fredoka,sans-serif;font-weight:700;font-size:50px;color:var(--sage2)}
+#langkah{left:50%;top:1500px}
+#mak{left:0;right:0;top:1330px;text-align:center;font-family:Caveat,cursive;font-size:110px;color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<!--SIMBOL-->
+<div id="pentas">
+  <div class="abs pil" id="k1">Tetamu kena <b>download app</b> ke? 🤔</div>
+  <div class="abs" id="app">📲</div>
+  <div class="abs" id="muat">Memuat turun app… <span id="pc">0</span>%</div>
+  <div class="abs" id="bar"><i id="barI"></i></div>
+  <svg class="abs" id="pangkah" viewBox="0 0 100 100"><path id="px1" d="M15 15 L85 85" stroke="#c15334" stroke-width="11" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="px2" d="M85 15 L15 85" stroke="#c15334" stroke-width="11" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <div class="abs" id="cop">TAK PAYAH! 🙅‍♀️</div>
+
+  <div class="abs pil" id="k3">Terus dari kamera telefon 📱</div>
+  <div class="abs fon" id="fonB"><div class="skrin">
+    <div class="layar" id="l1"><div id="qrkad"><div id="qr"></div>Scan untuk upload 📸</div><div id="bingkai"></div><div id="garis"></div></div>
+    <div class="layar" id="l2"></div>
+    <div class="layar" id="l3"><div style="font-family:Fredoka,sans-serif;font-weight:700;font-size:44px">6 gambar dipilih</div><div id="butang">⬆ Upload</div><div id="kemajuan"><i id="kemI"></i></div><div id="berjaya">✅ Berjaya dihantar!</div></div>
+  </div></div>
+  <div class="abs cip" id="langkah"><span id="langkahT"></span></div>
+
+  <div class="abs pil" id="k4">Semua umur boleh guna 💕</div>
+  <div class="abs" id="mak">Mak cik pun boleh! 💕</div>
+</div>
+<script>
+window.KONTEN = { saat: 13, mulaSuara: 0.4, kilau: 9.5 };
+binaLatar($("pentas"));
+binaFoto("f1", "FOTO:rujukan", { gelap: 0.35 });
+binaFoto("f2", "FOTO:pelamin", { kabur: 14 });
+binaFoto("f3", "FOTO:keluarga");
+binaPenutup("Tak perlu app. Scan &amp; upload je.", "💬 DM Guest'POV sekarang", "Link di bio 👆", "FOTO:selfie");
+// Corak QR hiasan (bukan QR sebenar)
+const PENJURU = (r, c) => [[0, 0], [0, 9], [9, 0]].some(([a, b]) => r >= a && r < a + 4 && c >= b && c < b + 4);
+$("qr").innerHTML = Array.from({ length: 169 }, (_, i) => {
+  const r = Math.floor(i / 13), c = i % 13;
+  const isi = PENJURU(r, c) ? !(r % 9 === 1 && c % 9 >= 1 && c % 9 <= 2) || (r % 9 === 1 && c % 9 === 1) : (r * 7 + c * 11 + r * c) % 3 === 0;
+  return `<i class="${isi ? "" : "k"}"></i>`;
+}).join("");
+const FOTO = ["FOTO:pelamin", "FOTO:selfie", "FOTO:keluarga", "FOTO:reunion", "FOTO:walkway", "FOTO:lepak"];
+$("l2").innerHTML = FOTO.map((f, i) => `<div class="gb" style="background-image:url(${f})"><b id="tk${i}">✓</b></div>`).join("");
+const LANGKAH = [[4.6, "① Scan QR"], [5.9, "② Pilih gambar"], [6.9, "③ Tekan upload"]];
+
+window.render = function (t) {
+  renderLatar(t);
+  // Babak 1: soalan + app memuat turun perlahan (0.3–4.6)
+  renderFoto(t, "f1", 0, 4.5, [1.0, 1.18, 50, 50]);
+  renderFoto(t, "f2", 4.5, 7.85, [1.1, 1.2, 35, 65]);
+  tunjuk("k1", t, 0.3, 3.3, "translateX(-50%)");
+  const a = tunjuk("app", t, 0.5, 4.6);
+  $("app").style.transform += ` rotate(${t > 3.3 ? -6 * Math.sin((t - 3.3) * 20) * (1 - fasa(t, 3.3, 3.9)) : 0}deg)`;
+  const pc = Math.floor(2 + 9 * fasa(t, 0.8, 3.2));
+  $("pc").textContent = pc;
+  $("barI").style.width = pc + "%";
+  $("muat").style.opacity = $("bar").style.opacity = a * (1 - fasa(t, 3.2, 3.4));
+  $("px1").style.strokeDashoffset = 1 - keluar(fasa(t, 3.3, 3.55));
+  $("px2").style.strokeDashoffset = 1 - keluar(fasa(t, 3.5, 3.75));
+  $("pangkah").style.opacity = 1 - fasa(t, 4.45, 4.6);
+  tunjuk("cop", t, 3.4, 4.6);
+  // Babak 2: telefon 3 langkah (4.6–7.95)
+  tunjuk("k3", t, 4.7, 7.95, "translateX(-50%)");
+  const f = keluar(fasa(t, 4.6, 5.0)) * (1 - fasa(t, 7.8, 7.95));
+  $("fonB").style.opacity = f;
+  $("fonB").style.transform = `translateY(${(1 - f) * 140}px)`;
+  $("l1").style.opacity = t < 5.9 ? 1 : 0;
+  $("garis").style.top = 250 + 400 * (0.5 + 0.5 * Math.sin(t * 5)) + "px";
+  $("bingkai").style.borderColor = t > 5.4 ? "#ffffff" : "var(--acid)";
+  $("l2").style.opacity = t >= 5.9 && t < 6.9 ? 1 : 0;
+  for (let i = 0; i < 6; i++) tunjuk("tk" + i, t, 6.0 + i * 0.12);
+  $("l3").style.opacity = t >= 6.9 ? 1 : 0;
+  $("kemI").style.width = 100 * fasa(t, 7.15, 7.65) + "%";
+  $("berjaya").style.opacity = fasa(t, 7.6, 7.7);
+  const L = [...LANGKAH].reverse().find(([m]) => t >= m);
+  if (L && t < 7.95) {
+    $("langkahT").textContent = L[1];
+    tunjuk("langkah", t, L[0], 7.95, "translateX(-50%)");
+  } else $("langkah").style.opacity = 0;
+  // Babak 3: mak cik (7.95–9.5)
+  tunjuk("k4", t, 8.0, 9.5, "translateX(-50%)");
+  renderFoto(t, "f3", 7.85, 9.4, [1.05, 1.2, 45, 60]);
+  tunjuk("mak", t, 8.1, 9.5);
+  // Penutup (9.5–13)
+  renderPenutup(t, 9.5);
+};
+render(0);
+</script>
+</body>
+</html>

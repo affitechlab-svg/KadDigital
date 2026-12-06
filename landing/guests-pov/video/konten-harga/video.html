@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Guest'POV · Harga pakej</title>
+<!--KIT-->
+<style>
+.pol{position:absolute;width:300px;padding:16px 16px 22px;background:#fff;border-radius:10px;box-shadow:0 22px 40px -20px rgba(40,22,10,.6)}
+.pol i{display:block;height:280px;border-radius:6px;background-size:cover;background-position:center}
+#tanya{left:0;right:0;top:880px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:300px;color:var(--emas)}
+#rm10{top:700px;font-size:150px;line-height:1.05;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+#rm10 em{display:block;font-style:normal;font-size:330px;color:var(--acid);letter-spacing:-.05em}
+</style>
+</head>
+<body>
+<!--SIMBOL-->
+<div id="pentas">
+  <div class="babak" id="b1">
+    <div class="abs pil" id="k1">Berapa kos nak kumpul <b>SEMUA</b><br>gambar tetamu majlis? 🤔</div>
+  </div>
+  <div class="abs besar" id="rm10">Serendah<em>RM10</em>je! 💸</div>
+  <div class="abs cip acid" id="cip" style="top:1490px">✅ Tak perlu app · QR siap hari ini</div>
+</div>
+<script>
+window.KONTEN = { saat: 9, mulaSuara: 0.4, kilau: 5.9, segmen: [[0, 5.1, 0.4], [8.55, 10.8, 6.0]] };
+binaLatar($("pentas"));
+// Gambar majlis sebenar penuh skrin (Ken Burns)
+binaFoto("f1", "FOTO:pelamin");
+binaFoto("f2", "FOTO:reunion");
+binaFoto("f3", "FOTO:selfie");
+binaFoto("f4", "FOTO:keluarga", { gelap: 0.45 });
+binaPenutup("Satu QR. Semua kenangan.", "💬 DM Guest'POV sekarang", "Link di bio 👆", "FOTO:walkway");
+
+window.render = function (t) {
+  renderLatar(t);
+  // Babak 1: soalan (0.3–3.7)
+  const k1 = tunjuk("k1", t, 0.3, 3.7, "translateX(-50%)");
+  renderFoto(t, "f1", 0, 1.3, [1.05, 1.15, 30, 60]);
+  renderFoto(t, "f2", 1.3, 2.5, [1.15, 1.05, 70, 40]);
+  renderFoto(t, "f3", 2.5, 3.7, [1.05, 1.15, 40, 65]);
+  // Babak 2: RM10 (3.75–5.6)
+  renderFoto(t, "f4", 3.7, 5.7, [1.05, 1.22, 50, 45]);
+  tunjuk("rm10", t, 3.75, 5.9);
+  tunjuk("cip", t, 4.6, 5.9, "translateX(-50%)");
+  // Penutup (5.9–9)
+  renderPenutup(t, 5.9);
+};
+render(0);
+</script>
+</body>
+</html>

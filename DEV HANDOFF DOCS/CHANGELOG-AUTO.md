@@ -679,3 +679,13 @@
 - **Diuji:** worktree: typecheck, 32 unit, build lulus. Production: anon tiada SELECT `lead`/`lawatan_harian`, tiada EXECUTE `tambah_lawatan`, RLS aktif; `/api/lawatan` Origin asing 403, Origin blog 200 (baris ujian dipadam); `/admin/masuk` 200.
 - **Belum siap / TODO:** Deploy seterusnya dari branch akan membawa kod invois, jadi jalankan migrasi 0012 dahulu (perlu izin pemilik) atau ulang cara worktree.
 - **Beza dari dokumen:** tiada
+
+## [2026-12-06 22:55] — Guest's POV: 3 video konten pendek + penjana dikongsi + jadual TikTok/Facebook
+- **Fasa:** luar fasa (pemasaran Guest's POV)
+- **Buat apa:** Penjana dikongsi `video/jana-konten.mjs` + `video/kit-konten.html` (gaya, bokeh, lapisan gambar sebenar Ken Burns `binaFoto`/`renderFoto`, kad penutup, segmen suara `KONTEN.segmen`). 3 video `konten-{harga,tanpa-app,telefon-tetamu}/video.html`. `muzik-lembut.py` terima masa kilauan (arg 3). Post dijadual melalui Zernio (TikTok 6b1560cd…, Facebook 6b15648e…) untuk 7–9 Dis 20:30 MYT; Google Sheets kalendar konten.
+- **Fail disentuh:** `landing/guests-pov/video/{jana-konten.mjs,kit-konten.html}`, `landing/guests-pov/video/konten-sudut/muzik-lembut.py`, `landing/guests-pov/video/konten-{harga,tanpa-app,telefon-tetamu}/{video.html,suara.mp3,*.mp4}`, `landing/guests-pov/konten/tiktok-batch-1.md`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** tiada
+- **Env baru:** tiada
+- **Diuji:** ffprobe (1080×1920, 30fps, 9/13/13.5s, AAC, < 8MB), volumedetect puncak −1.5dB, contact sheet visual; Zernio `posts_list` 6 scheduled; Sheets dibaca semula.
+- **Belum siap / TODO:** tiada
+- **Beza dari dokumen:** tiada

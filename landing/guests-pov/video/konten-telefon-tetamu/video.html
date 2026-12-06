@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Guest'POV · Gambar dalam telefon tetamu</title>
+<!--KIT-->
+<style>
+#fonC{left:280px;top:500px}
+#galeri{position:absolute;inset:0;background:#fffaf3}
+#kepala{position:absolute;left:0;right:0;top:0;height:150px;padding:70px 34px 0;background:rgba(255,250,243,.96);z-index:2;font-family:Fredoka,sans-serif;font-weight:700;font-size:40px;display:flex;justify-content:space-between}
+#kepala small{font-weight:500;font-size:28px;color:var(--coklat);align-self:end}
+#gulung{position:absolute;left:12px;right:12px;top:160px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#gulung .gb{height:156px;border-radius:6px}
+#kabus{position:absolute;inset:0;background:rgba(40,36,32,0);z-index:1}
+#cipTak{left:50%;top:1530px}
+#album{position:absolute;inset:0;z-index:5;background:#fffaf3;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:40px}
+#album h5{font-family:Fredoka,sans-serif;font-weight:700;font-size:46px}
+#album .kosong{width:300px;height:300px;border:6px dashed #d8c9b4;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:150px}
+#album p{font-family:Fredoka,sans-serif;font-weight:700;font-size:80px;color:var(--coral)}
+#album small{font-family:Nunito;font-weight:800;font-size:32px;color:var(--coklat)}
+.fonKecil{position:absolute;width:200px;height:380px;border-radius:34px;background:var(--ink);padding:8px}
+.fonKecil i{display:block;width:100%;height:100%;border-radius:28px;background-size:cover;background-position:center}
+#buku{left:300px;top:640px;width:480px;height:640px;border-radius:24px;background:linear-gradient(160deg,#f6e3c4,#e9cf9c 55%,#d8b47c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:0 0 70px 20px rgba(233,200,140,.5),0 40px 70px -30px rgba(40,22,10,.7)}
+#buku svg{width:150px;height:150px;margin-bottom:16px}
+#buku h3{font-family:Fredoka,sans-serif;font-weight:700;font-size:62px;line-height:1.05}
+#buku em{font-family:Caveat,cursive;font-style:normal;font-size:58px;color:var(--coral)}
+#buku small{font-family:Fredoka,sans-serif;font-weight:600;font-size:30px;color:var(--coklat);margin-top:16px}
+.terbang{position:absolute;width:150px;padding:9px 9px 14px;background:#fff;border-radius:8px;box-shadow:0 16px 30px -14px rgba(40,22,10,.7)}
+.terbang i{display:block;height:140px;border-radius:5px;background-size:cover;background-position:center}
+</style>
+</head>
+<body>
+<!--SIMBOL-->
+<div id="pentas">
+  <div class="abs pil" id="k1">Cuba tengok galeri telefon anda 📱</div>
+  <div class="abs pil" id="k2">Berapa banyak gambar majlis<br><b>tak pernah dibuka semula?</b></div>
+  <div class="abs pil" id="k3">Tuan rumah? Dapat <b>0</b> 😢</div>
+  <div class="abs fon" id="fonC"><div class="skrin">
+    <div id="galeri"><div id="kepala">Galeri<small id="bil">Terbaru</small></div><div id="gulung"></div><div id="kabus"></div></div>
+    <div id="album"><h5>📁 Album Majlis Kami</h5><div class="kosong">🖼️</div><p>0 gambar</p><small>Semua masih dalam telefon tetamu…</small></div>
+  </div></div>
+  <div class="abs cip" id="cipTak">😶 Tersimpan… tak pernah dibuka</div>
+
+  <div class="babak" id="b4">
+    <div class="abs pil" id="k4">Dengan Guest'POV, semua masuk<br><b>1 photobook</b> 📖</div>
+    <div id="kecil"></div>
+    <div class="abs" id="buku"><svg viewBox="0 0 48 48"><use href="#logo-mark"/></svg><h3>Photobook<br>Majlis</h3><em>by guest</em><small>dari telefon semua tetamu</small></div>
+    <div id="terbang"></div>
+  </div>
+</div>
+<script>
+window.KONTEN = { saat: 13.5, mulaSuara: 0.4, kilau: 9.3 };
+binaLatar($("pentas"));
+binaFoto("f1", "FOTO:lepak", { kabur: 12 });
+binaFoto("f2", "FOTO:pelamin", { kelabu: 1, gelap: 0.35 });
+["FOTO:selfie", "FOTO:reunion", "FOTO:walkway", "FOTO:keluarga"].forEach((f, i) => binaFoto("fb" + i, f, { kabur: 5, gelap: 0.15 }));
+binaPenutup("Satu QR. Semua kenangan.", "💬 DM Guest'POV sekarang", "Link di bio 👆", "FOTO:pelamin");
+const FOTO = ["FOTO:pelamin", "FOTO:selfie", "FOTO:keluarga", "FOTO:reunion", "FOTO:walkway", "FOTO:lepak"];
+// Galeri panjang: gambar majlis bercampur, ditapis berbeza supaya nampak banyak
+const TAPIS = ["none", "saturate(.7)", "hue-rotate(-12deg)", "brightness(1.08)", "sepia(.25)", "contrast(1.1)"];
+$("gulung").innerHTML = Array.from({ length: 60 }, (_, i) =>
+  `<div class="gb" style="background-image:url(${FOTO[(i * 5 + Math.floor(i / 6)) % 6]});filter:${TAPIS[(i * 7) % 6]};background-position:${(i * 37) % 100}% ${(i * 53) % 100}%"></div>`).join("");
+const KECIL = [[60, 470, -8], [820, 520, 9], [70, 1330, 7], [810, 1300, -7]];
+$("kecil").innerHTML = KECIL.map(([x, y, r], i) => `<div class="fonKecil" id="fk${i}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><i style="background-image:url(${FOTO[i]})"></i></div>`).join("");
+$("terbang").innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="terbang" id="tb${i}"><i style="background-image:url(${FOTO[i % 6]})"></i></div>`).join("");
+
+window.render = function (t) {
+  renderLatar(t);
+  // Babak 1–2: galeri penuh, bergulung (0.3–6.6)
+  renderFoto(t, "f1", 0, 6.4, [1.05, 1.2, 30, 70]);
+  renderFoto(t, "f2", 6.4, 9.1, [1.0, 1.12, 45, 55]);
+  for (let i = 0; i < 4; i++) renderFoto(t, "fb" + i, 9.1 + i * 0.6, 9.7 + i * 0.6, [1.1, 1.2, 40, 60]);
+  tunjuk("k1", t, 0.3, 2.55, "translateX(-50%)");
+  tunjuk("k2", t, 2.6, 6.6, "translateX(-50%)");
+  const f = keluar(fasa(t, 0.2, 0.7)) * (1 - fasa(t, 9.0, 9.3));
+  $("fonC").style.opacity = f;
+  $("fonC").style.transform = `translateY(${(1 - f) * 140}px)`;
+  const g = lancar(fasa(t, 2.6, 6.2));
+  $("gulung").style.transform = `translateY(${-g * 1250}px)`;
+  $("bil").textContent = t < 2.6 ? "Terbaru" : `${Math.round(lerp(1, 18, g))} minggu lalu`;
+  $("kabus").style.background = `rgba(40,36,32,${0.45 * fasa(t, 4.4, 5.6)})`;
+  tunjuk("cipTak", t, 4.7, 6.6, "translateX(-50%)");
+  // Babak 3: album tuan rumah kosong (6.6–9.2)
+  tunjuk("k3", t, 6.7, 9.2, "translateX(-50%)");
+  $("album").style.opacity = fasa(t, 6.6, 6.9);
+  // Babak 4: semua masuk satu photobook (9.2–11.6)
+  $("b4").style.opacity = fasa(t, 9.2, 9.4) * (1 - fasa(t, 11.6, 11.8));
+  tunjuk("k4", t, 9.35, 11.6, "translateX(-50%)");
+  KECIL.forEach((_, i) => tunjuk("fk" + i, t, 9.25 + i * 0.08, 11.6, `rotate(${KECIL[i][2]}deg)`));
+  tunjuk("buku", t, 9.4, 11.6);
+  for (let i = 0; i < 12; i++) {
+    const [x0, y0] = KECIL[i % 4];
+    const t0 = 9.6 + i * 0.12;
+    const k = lancar(fasa(t, t0, t0 + 0.6));
+    const el = $("tb" + i);
+    el.style.opacity = t < t0 ? 0 : 1 - fasa(t, t0 + 0.45, t0 + 0.6);
+    el.style.transform = `translate(${lerp(x0 + 25, 465, k)}px,${lerp(y0 + 110, 1120, k) - 160 * Math.sin(k * Math.PI)}px) rotate(${lerp(i % 2 ? 14 : -14, 0, k)}deg) scale(${lerp(1, 0.4, k)})`;
+  }
+  // Penutup (11.6–13.5)
+  renderPenutup(t, 11.6);
+};
+render(0);
+</script>
+</body>
+</html>
