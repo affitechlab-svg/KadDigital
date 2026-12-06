@@ -44,6 +44,13 @@ Tanda ✅ hanya selepas diuji. **[T]** = diuji dengan Supabase tiruan/tempatan �
 - [x] [T] Tuan rumah boleh padam gambar; "Kunci galeri" memaksa PIN semula.
 - [ ] [P] Diuji di production dari telefon.
 
+## AC-5c Leads & sumber pelawat
+- [x] [T] Landing: lawatan dikira sekali setiap sesi ikut `?dari=`; hantar borang → lead disimpan (telefon dinormalkan, sumber) dan WhatsApp masih dibuka.
+- [x] [T] `/api/lead` dari Origin asing ditolak 403; perangkap bot (`laman`) ditolak; had 5/jam/IP.
+- [x] [T] Admin: banner lead baharu, kad H-n + sumber, follow up WhatsApp, status & nota disimpan, "Cipta tempahan" isi borang dari lead.
+- [x] [T] SQL: anon tiada akses `lead`/`lawatan_harian`/`tambah_lawatan`; bukan admin 0 baris; admin tidak boleh insert terus.
+- [ ] [P] Env `ASAL_LANDING` = URL blog sebenar; XML baharu diupload ke Blogger; lead pertama dari telefon.
+
 ## AC-6 Keselamatan
 - [x] [P] RLS aktif 5/5 jadual. anon/authenticated tidak boleh panggil `simpan_gambar` / `semak_had_kadar`.
 - [x] [T] Kunci rahsia tiada dalam bundle pelayar.

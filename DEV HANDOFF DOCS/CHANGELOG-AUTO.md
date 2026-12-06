@@ -658,3 +658,14 @@
 - **Diuji:** ffprobe 1080×1920/30fps/17.0s/AAC, 2.8MB; volumedetect puncak −1.3dB; contact sheet pratonton + MP4 akhir; tiada ralat JS.
 - **Belum siap / TODO:** tiada
 - **Beza dari dokumen:** tiada (pelan asal ±15s; jadi 17s supaya suara penuh muat)
+
+## [2026-12-06 11:20] — Guest's POV: leads dari landing page + lawatan ikut sumber/akaun
+- **Fasa:** luar fasa (G7+, Guest's POV)
+- **Buat apa:** Jadual `lead` + `lawatan_harian` + RPC `tambah_lawatan`. `POST /api/lead` & `/api/lawatan` (text/plain sendBeacon, semak Origin `ASAL_LANDING`, Zod, had kadar, perangkap bot). Landing: sumber dari `?dari=`/`utm_source`/referrer (sessionStorage), beacon lawatan sekali sesi, beacon lead semasa hantar borang, nota PDPA. Admin `/admin/leads` (ringkasan sumber 7/30 hari, pautan per akaun, kad lead, follow up WhatsApp `binaMesejSusulan`, status/nota, padam), banner di `/admin`, `/admin/tempahan/baru?lead=` isi borang & tanda `jadi_tempahan`.
+- **Fail disentuh:** `guests-pov/supabase/migrations/20261206000013_leads.sql`, `guests-pov/app/api/{lead,lawatan}/route.ts`, `guests-pov/app/admin/tindakan-lead.ts`, `guests-pov/app/admin/tindakan.ts`, `guests-pov/app/admin/(dalam)/{layout.tsx,page.tsx,leads/page.tsx,tempahan/baru/page.tsx}`, `guests-pov/komponen/admin/{KadLead,JadualSumber,PautanSumber,ButangSahkan,BorangTempahan}.tsx`, `guests-pov/lib/{lead.ts,lead.test.ts,jenis.ts,skema/lead.ts,util/sumber.ts,util/landing.ts,util/tarikh.ts,util/whatsapp.ts,util/persekitaran.ts}`, `guests-pov/e2e/{jalan-aliran,supabase-palsu}.mjs`, `guests-pov/supabase/tests/ujian-rls.sql`, `guests-pov/.env.example`, `guests-pov/docs/{DATA-MODEL,PRD,ACCEPTANCE-CRITERIA}.md`, `landing/guests-pov/index.html`, `landing/guests-pov/blogger/{guests-pov-blogger.xml,README.md}`, `guests-pov/WORK-LOG.md`
+- **Migrasi DB:** `20261206000013_leads.sql` (belum dijalankan di production)
+- **Env baru:** `ASAL_LANDING` (URL blog landing; dipisah koma)
+- **Diuji:** lint/typecheck/32 unit/build lulus; SQL 18–20 (anon ditolak x3, bukan admin 0, admin baca/ubah, insert & RPC ditolak, kekangan); `pnpm test:aliran` lulus termasuk landing sebenar di port 3200.
+- **Dokumen dikemas kini:** `guests-pov/docs/DATA-MODEL.md`, `guests-pov/docs/PRD.md`, `guests-pov/docs/ACCEPTANCE-CRITERIA.md`
+- **Belum siap / TODO:** production: URL blog untuk `ASAL_LANDING`; migrasi 0013 (+0012 kerana deploy membawa kod invois) dan deploy menunggu keputusan pemilik; pemilik upload XML baharu ke Blogger.
+- **Beza dari dokumen:** tiada

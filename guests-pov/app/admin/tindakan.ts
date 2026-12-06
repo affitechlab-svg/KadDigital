@@ -31,6 +31,9 @@ export async function ciptaPesanan(_k: KeadaanBorang, fd: FormData): Promise<Kea
     .select("id")
     .single();
   if (error) return { mesej: `Gagal simpan: ${error.message}` };
+  // Tempahan dicipta dari lead (/admin/leads) → tandakan lead itu "jadi tempahan".
+  const lead = skemaId.safeParse(fd.get("lead_id"));
+  if (lead.success) await sb.from("lead").update({ status: "jadi_tempahan" }).eq("id", lead.data);
   redirect(`/admin/tempahan/${data.id}`);
 }
 

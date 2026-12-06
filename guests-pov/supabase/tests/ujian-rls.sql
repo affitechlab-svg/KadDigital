@@ -82,3 +82,27 @@ select no_invois as kekal from pesanan where id = '33333333-3333-3333-3333-33333
 \echo '--- 17. kiraan_invois: anon & authenticated ditolak (jangka ralat x2)'
 set role anon; select * from kiraan_invois; reset role;
 set role authenticated; select * from kiraan_invois; reset role;
+\echo '--- 18. lead & lawatan_harian: anon ditolak (jangka ralat x3); bukan admin 0 baris'
+set role service_role;
+insert into lead (pakej_kod,nama_customer,telefon,sumber) values ('mini','Lead A','60123456789','tiktok');
+select tambah_lawatan('tiktok'); select tambah_lawatan('tiktok'); select tambah_lawatan('ig');
+reset role;
+set role anon; select count(*) from lead; reset role;
+set role anon; select count(*) from lawatan_harian; reset role;
+set role anon; select tambah_lawatan('spam'); reset role;
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+select count(*) as bukan_admin_lead from lead;
+select count(*) as bukan_admin_lawatan from lawatan_harian;
+reset role; reset request.jwt.claim.sub;
+\echo '--- 19. admin: baca lead (1), lawatan tiktok=2 ig=1, ubah status, tidak boleh insert/panggil tambah_lawatan (jangka ralat x2)'
+set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+select count(*) as admin_lead from lead;
+select sumber, bil from lawatan_harian order by sumber;
+update lead set status = 'dihubungi' where nama_customer = 'Lead A';
+select status from lead where nama_customer = 'Lead A';
+insert into lead (pakej_kod,nama_customer,telefon) values ('mini','X','60123456789');
+select tambah_lawatan('ig');
+reset role; reset request.jwt.claim.sub;
+\echo '--- 20. kekangan lead: status & sumber tidak sah (jangka ralat x2)'
+update lead set status = 'dibayar' where nama_customer = 'Lead A';
+insert into lead (pakej_kod,nama_customer,telefon,sumber) values ('mini','X','601','Tik Tok!');

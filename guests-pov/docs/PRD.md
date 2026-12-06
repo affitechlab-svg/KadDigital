@@ -30,6 +30,7 @@ Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **sel
 | `/admin/masuk` | Log masuk admin |
 | `/admin` | Senarai tempahan (tapis status, cari) + Proses tamat tempoh |
 | `/admin/tempahan/baru` | Tempahan baharu (tampal mesej WhatsApp → auto isi) |
+| `/admin/leads` | Leads dari borang landing page (follow up WhatsApp, status, nota, cipta tempahan, padam) + lawatan & leads ikut akaun/sumber + pautan `?dari=` setiap akaun |
 | `/admin/tetapan` | Tetapan bayaran: akaun bank, QR DuitNow, pemasa QR |
 | `/admin/tempahan/[id]` | Butiran, **Invois & bayaran** (hantar invois WhatsApp, lihat resit), Tandakan dibayar → PIN + mesej WhatsApp, Hantar semula |
 | `/admin/tempahan/[id]/kad` | Studio kad QR (tema, warna, teks, muat turun PNG/SVG) |
@@ -40,7 +41,9 @@ Upload ditutup 7 hari selepas tarikh majlis. Tempoh simpanan galeri dikira **sel
 | `/g/[token]` | Galeri (PIN) |
 | `/s/[token]` | Slaid skrin dewan (Premium) |
 
-Landing page jualan berasingan: Blogger (`../landing/guests-pov/`).
+Landing page jualan berasingan: Blogger (`../landing/guests-pov/`). Landing menghantar kiraan lawatan (`POST /api/lawatan`,
+tanpa data peribadi) dan lead bila borang dihantar (`POST /api/lead`), hanya dari Origin dalam env `ASAL_LANDING`.
+Pelawat yang hanya melihat **tidak** dikenal pasti (PDPA); hanya yang isi borang sendiri menjadi lead.
 
 ## 5. Aliran utama
 1. Customer tempah di landing page, dan mesej tempahan masuk ke WhatsApp pemilik.

@@ -40,6 +40,7 @@ export default async function SenaraiTempahan({
     .select("id", { count: "exact", head: true })
     .eq("status", "baru")
     .not("resit_laluan", "is", null);
+  const { count: bilLead } = await sb.from("lead").select("id", { count: "exact", head: true }).eq("status", "baru");
 
   return (
     <div className="flex flex-col gap-6">
@@ -59,6 +60,12 @@ export default async function SenaraiTempahan({
         <Link href="/admin?status=resit" className="kad flex items-center justify-between gap-3 border-2 border-wa bg-pudina/60 font-bold" role="status">
           <span>🧾 {bilResit} resit menunggu semakan</span>
           <span className="shrink-0 text-sm underline">Semak sekarang →</span>
+        </Link>
+      )}
+      {!!bilLead && (
+        <Link href="/admin/leads?status=baru" className="kad flex items-center justify-between gap-3 border-2 border-koral bg-pic/50 font-bold" role="status">
+          <span>📇 {bilLead} lead baharu belum dihubungi</span>
+          <span className="shrink-0 text-sm underline">Follow up →</span>
         </Link>
       )}
       {diproses !== undefined && (

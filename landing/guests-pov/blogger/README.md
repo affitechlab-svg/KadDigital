@@ -37,6 +37,12 @@ dalam XML semasa dijana (dikecilkan ke 760px), jadi tak perlu upload gambar bera
 Untuk tukar gambar: ganti fail `.jpg` dalam `../gambar/` (nama sama), kemudian jana semula XML.
 Saiz XML ±670KB. Kalau Blogger menolak kerana terlalu besar, kecilkan gambar dalam `jana-xml.py` (760 → 600).
 
+## Jejak akaun & leads
+Landing page mengira lawatan ikut akaun dan menyimpan lead bila borang dihantar (lihat admin **📇 Leads**).
+Guna pautan khas setiap akaun di bio/post, contohnya `https://BLOG-ANDA.blogspot.com/?dari=tiktok`, `?dari=ig`,
+`?dari=fb`, `?dari=wa-status`. Pautan sedia salin ada di `/admin/leads`. URL blog mesti ditetapkan dalam env
+Vercel `ASAL_LANDING` (cth `https://BLOG-ANDA.blogspot.com`), jika tidak lead ditolak.
+
 ## Nota developer
 - `guests-pov-blogger.xml` **dijana automatik** daripada `../index.html`:
   `python3 landing/guests-pov/blogger/jana-xml.py` (skrip gagal jika hasil mengandungi aksara bukan-ASCII).

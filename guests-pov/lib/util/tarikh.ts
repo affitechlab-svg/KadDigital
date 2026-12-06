@@ -43,3 +43,13 @@ export function formatSaiz(bait: number): string {
   if (bait >= 1024 ** 2) return `${(bait / 1024 ** 2).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bait / 1024))} KB`;
 }
+
+/** Tarikh hari ini di Malaysia (`YYYY-MM-DD`), dengan anjakan hari pilihan. */
+export function hariIniMy(tambahHari = 0, kini = new Date()): string {
+  return new Date(kini.getTime() + OFSET_MY_MS + tambahHari * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Bilangan hari dari hari ini (MYT) ke `tarikh` (`YYYY-MM-DD`). Negatif = sudah lepas. */
+export function hariLagi(tarikh: string, kini = new Date()): number {
+  return Math.round((Date.parse(`${tarikh}T00:00:00Z`) - Date.parse(`${hariIniMy(0, kini)}T00:00:00Z`)) / 86_400_000);
+}

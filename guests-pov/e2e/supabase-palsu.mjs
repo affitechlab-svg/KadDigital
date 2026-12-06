@@ -3,7 +3,7 @@ import http from "node:http";
 import { randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 54331);
-const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [], tetapan_bayaran: [] };
+const db = { pakej: [], profil: [], pesanan: [], gambar: [], log_akses_galeri: [], tetapan_bayaran: [], lead: [], lawatan_harian: [] };
 const storan = new Map(); // "bucket/path" -> Buffer
 const tokenUpload = new Map(); // token -> "bucket/path"
 let noPesanan = 1001;
@@ -55,6 +55,7 @@ function padan(baris, params) {
     if (op === "eq" && String(x) !== String(nilai(sasar)) && !(x === null && sasar === "null")) return false;
     if (op === "not" && sasar === "is.null" && (x === null || x === undefined)) return false;
     if (op === "lt" && !(x !== null && String(x) < sasar)) return false;
+    if (op === "gte" && !(x !== null && x !== undefined && String(x) >= sasar.slice(0, String(x).length))) return false;
     if (op === "in") {
       const senarai = sasar.replace(/^\(|\)$/g, "").split(",").map((s) => s.replace(/^"|"$/g, ""));
       if (!senarai.includes(String(x))) return false;
@@ -67,6 +68,7 @@ function lalai(jadual, b) {
   const kini = new Date().toISOString();
   if (jadual === "pesanan")
     return { id: randomUUID(), kod_rujukan: `GP-${noPesanan++}`, status: "baru", dibayar_pada: null, kaedah_bayaran: null, tema_kod: "pastel-ceria", gaya_qr: "kotak", benarkan_sokongan: false, warna: {}, teks_kad: {}, slug_upload: null, token_galeri: null, pin_hash: null, upload_tutup_pada: null, simpan_hingga: null, anggaran_tetamu: null, catatan: null, token_bayar: null, no_invois: null, invois_pada: null, resit_laluan: null, resit_dihantar_pada: null, kaedah_dipilih: null, dicipta_pada: kini, ...b };
+  if (jadual === "lead") return { id: randomUUID(), status: "baru", nota_admin: "", jenis_majlis: "", tajuk_majlis: "", lokasi: "", tarikh_majlis: null, anggaran_tetamu: null, catatan: null, sumber: "terus", kempen: null, dicipta_pada: kini, dikemas_kini_pada: kini, ...b };
   if (jadual === "log_akses_galeri") return { id: randomUUID(), dicipta_pada: kini, ...b };
   if (jadual === "gambar") return { id: randomUUID(), laluan_kecil: null, caption: null, dipilih_slaid: false, disembunyi: false, dicipta_pada: kini, ...b };
   return b;
@@ -133,6 +135,13 @@ function rest(req, res, jadual, params, isi) {
 
 function rpc(res, nama, a) {
   if (nama === "semak_had_kadar") return hantar(res, 200, true);
+  if (nama === "tambah_lawatan") {
+    const tarikh = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const r = db.lawatan_harian.find((x) => x.tarikh === tarikh && x.sumber === a.p_sumber);
+    if (r) r.bil += 1;
+    else db.lawatan_harian.push({ tarikh, sumber: a.p_sumber, bil: 1 });
+    return hantar(res, 204);
+  }
   if (nama === "simpan_gambar") {
     const p = db.pesanan.find((x) => x.slug_upload === a.p_slug);
     if (!p || p.status !== "aktif") return hantar(res, 400, { message: "UPLOAD_DITUTUP" });
@@ -200,7 +209,7 @@ http
     const isi = await badan(req);
     const p = url.pathname;
     try {
-      if (p === "/__keadaan") return hantar(res, 200, { pesanan: db.pesanan, gambar: db.gambar, tetapan_bayaran: db.tetapan_bayaran, storan: [...storan.keys()] });
+      if (p === "/__keadaan") return hantar(res, 200, { pesanan: db.pesanan, gambar: db.gambar, tetapan_bayaran: db.tetapan_bayaran, lead: db.lead, lawatan_harian: db.lawatan_harian, storan: [...storan.keys()] });
       if (p === "/__seed" && req.method === "POST") {
         const b = JSON.parse(isi.toString());
         for (const [k, v] of Object.entries(b)) db[k].push(...v.map((r) => lalai(k, r)));

@@ -149,6 +149,25 @@ export function binaMesejInvois(d: DataMesejInvois): string {
   return baris.join("\n");
 }
 
+export interface DataMesejSusulan {
+  namaCustomer: string;
+  tajukMajlis: string;
+  tarikhMajlis: string | null; // sudah diformat, cth "14 Mac 2027"
+  namaPakej: string;
+}
+
+/** Follow up lead dari landing page yang isi borang tetapi belum tentu hantar WhatsApp. */
+export function binaMesejSusulan(d: DataMesejSusulan): string {
+  const majlis = [d.tajukMajlis, d.tarikhMajlis ? `(${d.tarikhMajlis})` : ""].filter(Boolean).join(" ");
+  return [
+    `Assalamualaikum ${d.namaCustomer} 😊`,
+    "",
+    `Saya dari Guest's POV. Terima kasih kerana berminat dengan pakej *${d.namaPakej}*${majlis ? ` untuk majlis ${majlis}` : ""}.`,
+    "",
+    "Nak saya teruskan tempahan? QR boleh siap hari ini juga. Ada apa-apa soalan, tanya je ya!",
+  ].join("\n");
+}
+
 export function pautanWhatsApp(telefon: string, mesej: string): string {
   return `https://wa.me/${telefon}?text=${encodeURIComponent(mesej)}`;
 }

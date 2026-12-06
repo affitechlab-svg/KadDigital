@@ -204,3 +204,9 @@ Log ringkas untuk pemilik. Entri terbaru di bawah. Sejarah penuh sebelum 2026-12
 - Dibuat: Video 17s: kalendar H-2 + chat jurugambar "dah penuh" → "Psst… hack nak jimat" → logo → tetamu scan QR → galeri terisi → "Jimat", "Kenangan tetap ada", "Dari RM10 · QR siap hari ini". Suara Aisyah Lifestyle (2 take, guna take 2), muzik ceria dijana sendiri.
 - Diuji: 1080×1920, 30fps, 17.0s, 2.8MB, puncak audio −1.3dB; semakan bingkai setiap babak.
 - Status: Siap. Fail: `landing/guests-pov/video/konten-last-minit/guests-pov-last-minit-9x16.mp4`.
+
+## 2026-12-06 — Jejak leads & akaun mana bawa pelawat landing page
+- Diminta: Nak tahu siapa view landing page dari akaun mana, dan leads untuk follow up.
+- Dibuat: (1) Lead disimpan bila orang isi borang tempahan di landing page, walaupun tak tekan Hantar dalam WhatsApp. (2) Pautan khas setiap akaun (`?dari=tiktok`, `ig`, `fb`, `wa-status`, atau nama sendiri), lawatan dikira ikut akaun (tanpa data peribadi). (3) Admin menu baharu **📇 Leads**: jadual lawatan & leads ikut akaun, senarai leads dengan lencana H-n (berapa hari lagi majlis), butang "Follow up WhatsApp", status & nota, "Cipta tempahan" (borang terisi), padam. Banner "lead baharu" di halaman utama admin. Nota PDPA di borang landing. Pelawat yang hanya melihat tidak boleh dikenal pasti (undang-undang & teknikal).
+- Diuji: lint, typecheck, 32 ujian unit, build, ujian SQL (anon ditolak, bukan admin 0 baris, admin tak boleh tambah terus), ujian aliran penuh (landing sebenar → lawatan & lead → admin follow up → cipta tempahan). XML Blogger dijana semula (sah, ASCII).
+- Status: Kod siap & di-push. BELUM di production: perlu URL blog (env `ASAL_LANDING`) dan keputusan pemilik kerana deploy turut membawa kod invois (migrasi 0012 belum dijalankan).

@@ -95,3 +95,30 @@ export interface Gambar {
   disembunyi: boolean;
   dicipta_pada: string;
 }
+
+export type StatusLead = "baru" | "dihubungi" | "jadi_tempahan" | "tak_jadi";
+
+export interface Lead {
+  id: string;
+  pakej_kod: KodPakej;
+  nama_customer: string;
+  telefon: string;
+  jenis_majlis: string;
+  tajuk_majlis: string;
+  tarikh_majlis: string | null;
+  lokasi: string;
+  anggaran_tetamu: string | null;
+  catatan: string | null;
+  sumber: string;
+  kempen: string | null;
+  status: StatusLead;
+  nota_admin: string;
+  dicipta_pada: string;
+  dikemas_kini_pada: string;
+}
+
+export interface LawatanHarian {
+  tarikh: string;
+  sumber: string;
+  bil: number;
+}

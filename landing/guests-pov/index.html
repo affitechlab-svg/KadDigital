@@ -874,6 +874,8 @@ footer.site .logo{margin-bottom:12px}
       <button type="submit" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hantar tempahan melalui WhatsApp</button>
       <p class="form-sent" id="tempah-siap" hidden>✅ Butiran tempahan dah siap. Kalau WhatsApp tak terbuka, <a id="pautan-wa" href="#" target="_blank" rel="noopener">tekan di sini untuk buka WhatsApp</a>.</p>
       <p class="form-note">Tempahan hanya sah selepas anda tekan <b>Hantar</b> dalam WhatsApp dan kami sahkan.</p>
+      <p class="form-note">🔒 Maklumat anda disimpan oleh Guest's POV untuk menghubungi anda berkaitan tempahan ini sahaja.</p>
+      <input type="text" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     </form>
   </div>
 </section>
@@ -947,6 +949,38 @@ footer.site .logo{margin-bottom:12px}
 
 <script>
   var NOMBOR_WA = "601136898377";
+  // Jejak sumber pelawat (akaun media sosial) & lead. Tiada kuki; tiada data peribadi untuk lawatan.
+  var URL_API = "https://guests-pov.vercel.app";
+  function normalSumber(v, maks) {
+    var s = String(v || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, maks || 30).replace(/-+$/, "");
+    return s || null;
+  }
+  function tekaSumber() {
+    var r = "";
+    try { r = new URL(document.referrer).hostname; } catch (e) { return "terus"; }
+    if (!r || r === location.hostname) return "terus";
+    var peta = [["instagram", "ig"], ["facebook", "fb"], ["fb.", "fb"], ["tiktok", "tiktok"], ["threads", "threads"], ["whatsapp", "wa"], ["google", "google"], ["t.co", "x"], ["twitter", "x"], ["youtube", "youtube"]];
+    for (var i = 0; i < peta.length; i++) if (r.indexOf(peta[i][0]) !== -1) return peta[i][1];
+    return normalSumber(r.replace(/^www\./, "").split(".")[0]) || "lain";
+  }
+  var JEJAK = (function () {
+    var q = new URLSearchParams(location.search), simpan = null;
+    try { simpan = JSON.parse(sessionStorage.getItem("gp_sumber") || "null"); } catch (e) { simpan = null; }
+    var dari = normalSumber(q.get("dari") || q.get("utm_source"));
+    var j = dari ? { sumber: dari, kempen: normalSumber(q.get("utm_campaign"), 40) } : (simpan || { sumber: tekaSumber(), kempen: null });
+    var baru = !simpan;
+    try { sessionStorage.setItem("gp_sumber", JSON.stringify(j)); } catch (e) { /* mod peribadi */ }
+    j.baru = baru;
+    return j;
+  })();
+  function hantarJejak(laluan, data) {
+    var badan = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(URL_API + laluan, new Blob([badan], { type: "text/plain" }))) return;
+    } catch (e) { /* teruskan ke fetch */ }
+    try { fetch(URL_API + laluan, { method: "POST", body: badan, mode: "no-cors", keepalive: true }); } catch (e) { /* abai */ }
+  }
+  if (JEJAK.baru) hantarJejak("/api/lawatan", { sumber: JEJAK.sumber });
 
   function linkWa(mesej) {
     return "https://wa.me/" + NOMBOR_WA + "?text=" + encodeURIComponent(mesej);
@@ -1026,6 +1060,11 @@ footer.site .logo{margin-bottom:12px}
     if (v("catatan")) baris.push("", "*Catatan:* " + v("catatan"));
     baris.push("", "Mohon sahkan tempahan saya. Terima kasih!");
 
+    hantarJejak("/api/lead", {
+      pakej_kod: r.value.toLowerCase(), nama_customer: v("nama"), telefon: v("telefon"), jenis_majlis: v("jenis"),
+      tajuk_majlis: v("tajuk"), tarikh_majlis: v("tarikh"), lokasi: v("lokasi"), anggaran_tetamu: v("tetamu"),
+      catatan: v("catatan"), sumber: JEJAK.sumber, kempen: JEJAK.kempen, laman: v("laman")
+    });
     var url = linkWa(baris.join("\n"));
     document.getElementById("pautan-wa").href = url;
     document.getElementById("tempah-siap").hidden = false;

@@ -69,11 +69,22 @@ Medan kepala invois (migrasi 0012): `nama_perniagaan` (lalai "Guest's POV"), `no
 `(tahun, akhir)`: nombor invois terakhir setiap tahun. Tiada GRANT kepada anon/authenticated; hanya pencetus
 `beri_no_invois()` (security definer, `before insert or update on pesanan`) & service_role.
 
+### `lead` (migrasi 0013)
+Pelawat landing page yang **isi borang tempahan sendiri** (disimpan sebelum dibawa ke WhatsApp, melalui `POST /api/lead`).
+`id, pakej_kod (mini|asas|popular|premium), nama_customer, telefon (60…), jenis_majlis, tajuk_majlis, tarikh_majlis date,
+lokasi, anggaran_tetamu, catatan, sumber (^[a-z0-9-]{1,30}$, lalai 'terus'), kempen, status (baru|dihubungi|jadi_tempahan|tak_jadi),
+nota_admin, dicipta_pada, dikemas_kini_pada`. Tempahan dicipta dari lead (`/admin/tempahan/baru?lead=id`) → status `jadi_tempahan`.
+
+### `lawatan_harian` (migrasi 0013)
+`(tarikh, sumber) → bil`. Kiraan lawatan landing page (sekali setiap sesi pelayar) ikut sumber/akaun (`?dari=`, `utm_source`
+atau teka dari referrer). **Tiada IP, kuki atau data peribadi.** Ditulis hanya oleh `tambah_lawatan()`.
+
 ### `had_kadar`
 `(kunci, tetingkap) → kiraan`. Kunci = ruang + hash IP (HMAC; IP mentah tidak disimpan).
 
 ## Fungsi
 - `eh_admin()`: pengguna semasa ada `profil` admin.
+- `tambah_lawatan(sumber)` (0013): tambah 1 pada `lawatan_harian` hari ini (waktu Malaysia). Security definer, **service_role sahaja.**
 - `semak_had_kadar(kunci, had, saat)`: tetingkap tetap, atomik. **service_role sahaja.**
 - `simpan_gambar(slug, nama, caption, fail jsonb)` (dikemas kini 0007: `caption` dibaca dari **setiap item** `fail`; parameter `caption` = lalai jika item kosong): kunci baris pesanan (`for update`), semak status/tarikh tutup/kuota/video/laluan, kemudian insert. Ralat: `UPLOAD_DITUTUP`, `KUOTA_PENUH`, `VIDEO_TIDAK_DIBENARKAN`, `LALUAN_TIDAK_SAH`. **service_role sahaja.**
 
@@ -92,6 +103,8 @@ Migrasi 0006 membuang semuanya dan memberi semula hanya: `pakej` SELECT (anon, a
 | pesanan, gambar | – | semua jika admin | tetamu/galeri melalui route handler server (service role) selepas slug/token/PIN disahkan |
 | had_kadar, kiraan_invois | – | – | fungsi definer sahaja |
 | tetapan_bayaran | – | baca/ubah jika admin | halaman bayaran melalui route handler server (service role) |
+| lead | – | baca/ubah/padam jika admin | insert hanya oleh `/api/lead` (service role, Origin `ASAL_LANDING`, had 5/jam) |
+| lawatan_harian | – | baca jika admin | tulis hanya melalui `tambah_lawatan` (service role) |
 
 ## Storan
 Bucket `gambar-majlis` (peribadi, 100MB, jenis: jpeg/png/webp/heic/heif/mp4/mov). Had imej 15MB disemak di server.

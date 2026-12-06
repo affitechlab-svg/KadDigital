@@ -18,9 +18,9 @@ function Medan({ nama, label, ralat, children }: { nama: string; label: string; 
   );
 }
 
-export function BorangTempahan({ pakej }: { pakej: Pakej[] }) {
+export function BorangTempahan({ pakej, awal, leadId }: { pakej: Pakej[]; awal?: HasilHurai; leadId?: string }) {
   const [keadaan, tindakan, sibuk] = useActionState<KeadaanBorang, FormData>(ciptaPesanan, {});
-  const [nilai, setNilai] = useState<HasilHurai>({ pakej_kod: "popular" });
+  const [nilai, setNilai] = useState<HasilHurai>({ pakej_kod: "popular", ...awal });
   const [kunciBorang, setKunciBorang] = useState(0);
   const [infoHurai, setInfoHurai] = useState<string | null>(null);
   const tampal = useRef<HTMLTextAreaElement>(null);
@@ -48,6 +48,7 @@ export function BorangTempahan({ pakej }: { pakej: Pakej[] }) {
       </details>
 
       <form key={kunciBorang} action={tindakan} className="kad flex flex-col gap-4" noValidate>
+        {leadId && <input type="hidden" name="lead_id" value={leadId} />}
         <fieldset className="flex flex-col gap-2">
           <legend className="label">Pakej</legend>
           <div className="grid gap-2 sm:grid-cols-3">

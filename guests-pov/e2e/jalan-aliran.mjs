@@ -6,7 +6,8 @@
 // Guna:  pnpm test:aliran      (akan build semula app dengan env ujian)
 import { chromium } from "@playwright/test";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +21,7 @@ const ENV = {
   SUPABASE_SERVICE_ROLE_KEY: "ujian",
   RAHSIA_APP: "rahsia-ujian-yang-panjang-sekali-0123456789",
   NEXT_PUBLIC_URL_APP: B,
+  ASAL_LANDING: "http://localhost:3200",
 };
 const lapor = (...a) => console.log("✔", ...a);
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -303,6 +305,71 @@ try {
   await g.click("text=🔒 Kunci galeri");
   await g.waitForSelector("text=Buka galeri");
   lapor("kunci galeri: PIN diminta semula");
+
+  // --- Leads & sumber: landing page sebenar (URL_API ditukar ke app ujian) di http://localhost:3200 ---
+  const asing = await fetch(B + "/api/lead", { method: "POST", headers: { origin: "https://jahat.com", "content-type": "text/plain" }, body: "{}" });
+  semak(asing.status === 403, `lead dari asal asing tidak ditolak (${asing.status})`);
+  lapor("lead: asal (Origin) asing ditolak 403");
+  const htmlLanding = readFileSync(join(AKAR, "..", "landing", "guests-pov", "index.html"), "utf8").replace('var URL_API = "https://guests-pov.vercel.app";', `var URL_API = "${B}";`);
+  const pelayanLanding = createServer((_q, r) => { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); r.end(htmlLanding); }).listen(3200);
+  try {
+    const kL = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await kL.route(/wa\.me|fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    const lp = await kL.newPage();
+    const ralatLanding = [];
+    lp.on("pageerror", (e) => ralatLanding.push(e.message));
+    await lp.goto("http://localhost:3200/?dari=TikTok-Akaun2", { waitUntil: "domcontentloaded" });
+    await lp.reload({ waitUntil: "domcontentloaded" }); // sesi sama: tidak dikira dua kali
+    const keadaan = async () => (await fetch("http://127.0.0.1:54331/__keadaan")).json();
+    let ks = await keadaan();
+    for (let i = 0; i < 20 && !ks.lawatan_harian.length; i++) { await tunggu(250); ks = await keadaan(); }
+    semak(ks.lawatan_harian.length === 1 && ks.lawatan_harian[0].sumber === "tiktok-akaun2" && ks.lawatan_harian[0].bil === 1, "lawatan tidak dikira betul: " + JSON.stringify(ks.lawatan_harian));
+    lapor("landing: lawatan dikira sekali setiap sesi ikut ?dari= (tiktok-akaun2)");
+
+    const lusa = new Date(Date.now() + 8 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10);
+    await lp.check('input[name="pakej"][value="Mini"]', { force: true });
+    await lp.fill("#f-nama", "Lead Last Minit");
+    await lp.fill("#f-tel", "011-2233 4455");
+    await lp.selectOption("#f-jenis", { index: 1 });
+    await lp.fill("#f-tajuk", "Farah & Danial");
+    await lp.fill("#f-tarikh", lusa);
+    await lp.fill("#f-lokasi", "Dewan Seri Melati");
+    await lp.click("#borang-tempah button[type=submit]");
+    for (let i = 0; i < 20 && !ks.lead.length; i++) { await tunggu(250); ks = await keadaan(); }
+    semak(ks.lead.length === 1, "lead tidak disimpan");
+    semak(ks.lead[0].sumber === "tiktok-akaun2" && ks.lead[0].telefon === "601122334455" && ks.lead[0].pakej_kod === "mini", "lead salah: " + JSON.stringify(ks.lead[0]));
+    semak(ralatLanding.length === 0, "Ralat JS landing: " + ralatLanding.join(" | "));
+    lapor("landing: hantar borang → lead disimpan (sumber, telefon dinormalkan, pakej Mini)");
+    await kL.close();
+
+    await a.goto(B + "/admin");
+    await a.waitForSelector("text=1 lead baharu belum dihubungi");
+    await a.click("text=Follow up →");
+    await a.waitForSelector("[data-ujian=lead]");
+    const kad = a.locator("[data-ujian=lead]").first();
+    semak((await kad.innerText()).includes("H-2") && (await kad.innerText()).includes("tiktok-akaun2"), "kad lead tiada H-2/sumber");
+    const wa = await kad.locator("text=💬 Follow up WhatsApp").getAttribute("href");
+    semak(wa.startsWith("https://wa.me/601122334455?text=") && decodeURIComponent(wa).includes("*Mini* untuk majlis Farah & Danial"), "pautan follow up salah: " + wa);
+    await a.goto(B + "/admin/leads");
+    const jadual = await a.locator("[data-ujian=jadual-sumber]").innerText();
+    semak(/tiktok-akaun2\s+1\s+1\s+1\s+0\s+100%/.test(jadual.replace(/📍\s*/g, "")), "jadual sumber salah: " + jadual);
+    lapor("admin: banner lead, kad H-2 + sumber, follow up WhatsApp, jadual ikut akaun (1 lawatan → 1 lead)");
+    await a.selectOption("[data-ujian=lead] select[name=status]", "dihubungi");
+    await a.fill("[data-ujian=lead] input[name=nota_admin]", "call balik petang");
+    await a.click("[data-ujian=lead] >> text=Simpan");
+    await a.waitForFunction(() => !document.body.innerText.includes("lead baharu"), null, { timeout: 5000 }).catch(() => {});
+    ks = await keadaan();
+    semak(ks.lead[0].status === "dihubungi" && ks.lead[0].nota_admin === "call balik petang", "status lead tidak disimpan");
+    await a.click("[data-ujian=lead] >> text=+ Cipta tempahan");
+    await a.waitForSelector("text=Diisi daripada lead Lead Last Minit");
+    semak((await a.inputValue("#f-nama_customer")) === "Lead Last Minit" && (await a.inputValue("#f-tarikh_majlis")) === lusa, "borang tempahan tidak diisi dari lead");
+    lapor("admin: status & nota lead disimpan; 'Cipta tempahan' isi borang dari lead");
+    await a.screenshot({ path: join(HASIL, "admin-tempahan-dari-lead.png") });
+    await a.goto(B + "/admin/leads");
+    await a.screenshot({ path: join(HASIL, "admin-leads.png"), fullPage: true });
+  } finally {
+    pelayanLanding.close();
+  }
 
   for (const u of ["/u/" + slug, "/kad/" + token, "/g/" + token, "/bayar/" + tokenBayar, "/admin/masuk"]) {
     const c = await b.newContext({ viewport: { width: 360, height: 800 } });
